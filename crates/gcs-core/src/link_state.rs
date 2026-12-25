@@ -18,6 +18,10 @@ const RECONNECT_BACKOFF: &[Duration] = &[
     Duration::from_secs(5),
 ];
 
+/// Longest delay for a serial port. Trying one costs nothing, and the pilot who
+/// plugged the cable in again is waiting.
+const SERIAL_RECONNECT_MAX: Duration = Duration::from_secs(1);
+
 /// What a call changed, for the caller to act on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Transition {
@@ -40,6 +44,7 @@ pub struct LinkStateMachine {
     failures: usize,
     /// Whether a failure should be retried (not for a finished replay).
     retry_failures: bool,
+    longest_retry: Duration,
 }
 
 impl LinkStateMachine {
@@ -51,7 +56,13 @@ impl LinkStateMachine {
             retry_at: None,
             failures: 0,
             retry_failures: true,
+            longest_retry: Duration::MAX,
         }
+    }
+
+    /// For a serial port: tries again at least every second.
+    pub fn retry_like_serial(&mut self) {
+        self.longest_retry = SERIAL_RECONNECT_MAX;
     }
 
     pub fn state(&self) -> LinkState {
@@ -96,7 +107,7 @@ impl LinkStateMachine {
             self.state = LinkState::Disconnected;
             return;
         }
-        let delay = RECONNECT_BACKOFF[self.failures.min(RECONNECT_BACKOFF.len() - 1)];
+        let delay = RECONNECT_BACKOFF[self.failures.min(RECONNECT_BACKOFF.len() - 1)].min(self.longest_retry);
         self.failures += 1;
         self.retry_at = Some(now + delay);
         self.state = LinkState::Reconnecting;
@@ -195,6 +206,21 @@ mod tests {
         sm.heartbeat(t0);
         sm.failed(t0);
         assert_eq!(sm.retry_in(t0), Some(ms(500)));
+    }
+
+    #[test]
+    fn a_serial_port_is_tried_every_second() {
+        let t0 = Instant::now();
+        let mut sm = LinkStateMachine::new(DEFAULT_HEARTBEAT_TIMEOUT);
+        sm.retry_like_serial();
+        sm.open(true);
+        sm.failed(t0);
+        assert_eq!(sm.retry_in(t0), Some(ms(500)));
+        for _ in 0..10 {
+            sm.tick(t0 + ms(1_000_000));
+            sm.failed(t0);
+            assert_eq!(sm.retry_in(t0), Some(ms(1000)));
+        }
     }
 
     #[test]

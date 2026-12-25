@@ -609,6 +609,9 @@ impl Core {
 
     fn open_link(&mut self, id: LinkId, request: LinkRequest) {
         let mut sm = LinkStateMachine::new(self.config.heartbeat_timeout);
+        if matches!(request.config, LinkConfig::Serial { .. }) {
+            sm.retry_like_serial();
+        }
         // A replay that reached its end should stay finished.
         sm.open(!matches!(request.config, LinkConfig::Replay { .. }));
         let name = request
@@ -697,7 +700,10 @@ impl Core {
 
     fn failed(&mut self, id: LinkId, error: String, now: Instant) {
         if let Some(link) = self.links.get_mut(&id) {
-            tracing::warn!(link = id, %error, "link failed");
+            // A serial port that is unplugged fails every second.
+            if link.error.as_ref() != Some(&error) {
+                tracing::warn!(link = id, %error, "link failed");
+            }
             link.sm.failed(now);
             link.error = Some(error);
             self.forget_commands(id);
