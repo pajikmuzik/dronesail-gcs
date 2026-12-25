@@ -99,6 +99,10 @@ jobs:
       matrix:
         os: [windows-2022, windows-latest]
     steps:
+      # The free space of a Full HD laptop at 150 %, which is what Windows sets on most of them.
+      - if: matrix.os == 'windows-2022'
+        shell: powershell
+        run: Set-DisplayResolution -Width 1280 -Height 720 -Force
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with: { name: installers-windows-x64, path: installers }
@@ -109,7 +113,7 @@ jobs:
           if ($p.ExitCode -ne 0) { throw "setup ended with $($p.ExitCode)" }
           $dir = "$env:LOCALAPPDATA\DroneSail GCS"
           Get-ChildItem $dir
-          python tools/installers/try_start.py --shot windows.png "$dir\dronesail-gcs.exe"
+          python tools/installers/try_start.py --shot windows.png --fits "DroneSail GCS" "$dir\dronesail-gcs.exe"
           if ($LASTEXITCODE -ne 0) { exit 1 }
           Start-Process "$dir\uninstall.exe" -ArgumentList '/S' -Wait
           Start-Sleep 5
