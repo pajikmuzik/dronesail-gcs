@@ -1,0 +1,152 @@
+name: Installers
+
+# Builds the installers, installs them on a clean machine and starts the app.
+# Publishes nothing: the files are kept with the run for a few days.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/m9-**']
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macos-arm64, os: macos-latest, bundles: 'app,dmg' }
+          - { name: windows-x64, os: windows-latest, bundles: nsis }
+          # The oldest Ubuntu with WebKitGTK 4.1: what is built here also runs
+          # on newer systems, but not the other way round (ADR 0032).
+          - { name: linux-x64, os: ubuntu-22.04, bundles: 'deb,appimage' }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Linux system libraries for Tauri
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev libudev-dev file xdg-utils
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run tauri build -- --bundles ${{ matrix.bundles }}
+      - name: Collect the installers under names without spaces
+        shell: bash
+        run: |
+          mkdir installers
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          cd target/release/bundle
+          for file in dmg/*.dmg nsis/*-setup.exe appimage/*.AppImage deb/*.deb; do
+            [ -e "$file" ] || continue
+            case "$file" in
+              *-setup.exe) end='-setup.exe' ;;
+              *) end=".${file##*.}" ;;
+            esac
+            cp "$file" "$GITHUB_WORKSPACE/installers/DroneSail-GCS_${version}_${{ matrix.name }}${end}"
+          done
+          ls -l "$GITHUB_WORKSPACE/installers"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.name }}
+          path: installers/*
+          if-no-files-found: error
+          retention-days: 14
+
+  try-macos:
+    name: Install and start (macOS)
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: installers-macos-arm64, path: installers }
+      - run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg installers/*.dmg
+          cp -R "/tmp/dmg/DroneSail GCS.app" /Applications/
+          hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 "/Applications/DroneSail GCS.app"
+          python3 tools/installers/try_start.py --shot macos.png \
+            "/Applications/DroneSail GCS.app/Contents/MacOS/dronesail-gcs"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: picture-macos, path: '*.png', retention-days: 14 }
+
+  try-windows:
+    name: Install and start (${{ matrix.os }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: installers-windows-x64, path: installers }
+      - shell: pwsh
+        run: |
+          $setup = Get-Item installers/*-setup.exe
+          $p = Start-Process $setup -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "setup ended with $($p.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\DroneSail GCS"
+          Get-ChildItem $dir
+          python tools/installers/try_start.py --shot windows.png "$dir\dronesail-gcs.exe"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Start-Process "$dir\uninstall.exe" -ArgumentList '/S' -Wait
+          Start-Sleep 5
+          if (Test-Path "$dir\dronesail-gcs.exe") { throw 'the uninstaller left the app behind' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
+
+  try-linux:
+    name: Install and start (${{ matrix.os }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: installers-linux-x64, path: installers }
+      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick
+      # The AppImage first: the .deb installs WebKitGTK, which would hide a
+      # library missing in the AppImage.
+      - name: AppImage
+        run: |
+          chmod +x installers/*.AppImage
+          xvfb-run -a -s '-screen 0 1440x900x24' python3 tools/installers/try_start.py \
+            --shot appimage.png installers/*.AppImage --appimage-extract-and-run
+      - name: .deb
+        if: always()
+        run: |
+          dpkg-deb --info installers/*.deb
+          sudo apt-get install -y ./installers/*.deb
+          xvfb-run -a -s '-screen 0 1440x900x24' python3 tools/installers/try_start.py \
+            --shot deb.png dronesail-gcs
+          sudo apt-get remove -y dronesail-gcs || dpkg -l | grep -i drone
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
