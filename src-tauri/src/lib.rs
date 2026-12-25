@@ -141,17 +141,6 @@ fn app_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     Ok(menu)
 }
 
-// TEMPORARY-DIAGNOSIS
-const DIAGNOSIS: &str = r#"
-window.__diag = [];
-const note = (k, x) => window.__diag.push(k + ' ' + (x && x.stack ? x.message + ' @ ' + x.stack : String(x)).slice(0, 700));
-addEventListener('error', (e) => note('error', e.error || e.message || (e.target && (e.target.src || e.target.href))), true);
-addEventListener('unhandledrejection', (e) => note('rejection', e.reason && e.reason.stack ? e.reason : JSON.stringify(e.reason)));
-addEventListener('securitypolicyviolation', (e) => note('csp', e.violatedDirective + ' ' + e.blockedURI));
-for (const k of ['error', 'warn']) { const old = console[k]; console[k] = (...a) => { note(k, a.map((x) => (x && x.stack) || String(x)).join(' ')); old(...a); }; }
-requestAnimationFrame(() => note('raf', 'ran'));
-"#;
-
 pub fn run() {
     let start = start_time::StartTime::now();
     let builder = specta_builder();
@@ -163,12 +152,6 @@ pub fn run() {
             app.exit(0);
         }
     });
-    // TEMPORARY-DIAGNOSIS
-    let app = app.plugin(
-        tauri::plugin::Builder::<tauri::Wry, ()>::new("diagnosis")
-            .js_init_script(DIAGNOSIS)
-            .build(),
-    );
     app.plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .invoke_handler(builder.invoke_handler())
@@ -246,19 +229,6 @@ pub fn run() {
                 "DroneSail GCS started"
             );
             app.manage(start);
-            let handle = app.handle().clone();
-            std::thread::spawn(move || {
-                for _ in 0..3 {
-                    std::thread::sleep(std::time::Duration::from_secs(8));
-                    if let Some(window) = handle.get_webview_window("main") {
-                        let sent = window.eval_with_callback(
-                            "JSON.stringify({s:document.readyState,v:document.visibilityState,app:document.getElementById('app')?.innerHTML.length,ua:navigator.userAgent,log:window.__diag})",
-                            |state| tracing::info!(%state, "DIAGNOSIS"),
-                        );
-                        tracing::info!(?sent, "DIAGNOSIS sent");
-                    }
-                }
-            });
             Ok(())
         })
         .build(tauri::generate_context!())

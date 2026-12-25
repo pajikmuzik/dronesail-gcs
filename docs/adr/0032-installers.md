@@ -21,6 +21,7 @@ Pilots should be able to use the app without building it. There is no paid certi
 ## Consequences
 - An ad-hoc signature changes with every version, so macOS may ask for its permissions (Documents, local network) again after an update.
 - When GitHub drops its Ubuntu 22.04 machines, the build has to move into a container or the oldest supported system changes.
+- The Linux machines at GitHub have no system language (`LANG=C`), so every build is also tried that way. The first try found an empty window there, because WebKitGTK then reports the invalid language "C" (`src/app/systemLanguage.ts`).
 - The machines at GitHub have no serial port, radio or real graphics card. That needs a test on real computers.
 
 ## References

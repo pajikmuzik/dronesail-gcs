@@ -1,3 +1,4 @@
+import './app/systemLanguage'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import 'maplibre-gl/dist/maplibre-gl.css'
