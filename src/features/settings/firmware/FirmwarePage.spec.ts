@@ -66,6 +66,14 @@ const file = (r: FirmwareRelease | null, id = 1, board_id = 1063): FirmwareFile 
   ext_image_bytes: 0,
   release: r,
 })
+const BOARD_FOUND: Extract<FlashStatus, { state: 'done' }>['board'] = {
+  port: 'usb1',
+  board_id: 1063,
+  board_rev: 0,
+  bootloader_rev: 5,
+  flash_bytes: 1_966_080,
+  ext_flash_bytes: 0,
+}
 const usb = (name: string, patch: Partial<SerialPortInfo> = {}): SerialPortInfo => ({
   name,
   usb_vid: 0x1209,
@@ -371,6 +379,31 @@ describe('FirmwarePage', () => {
     firmware.pickedPlatform = 'CubeOrangePlus'
     await flushPromises()
     expect(wrapper.text()).not.toContain(folder)
+  })
+
+  it('points at the OK button when a locked control is pressed', async () => {
+    const { wrapper } = await mountPage()
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    const fieldset = wrapper.get('fieldset').element
+    vi.spyOn(fieldset, 'getBoundingClientRect').mockReturnValue(new DOMRect(100, 100, 200, 50))
+    const click = async (x: number) => {
+      await wrapper.get('[data-testid="firmware-page"]').trigger('click', { clientX: x, clientY: 120 })
+      await flushPromises()
+    }
+    await click(150)
+    expect(scroll).not.toHaveBeenCalled()
+
+    status({ state: 'done', dry_run: true, restarted: true, board: BOARD_FOUND })
+    await flushPromises()
+    await click(900)
+    expect(scroll).not.toHaveBeenCalled()
+
+    await click(150)
+    const box = wrapper.get('[data-testid="flash-progress"]')
+    expect(box.classes()).toContain('blink')
+    expect(scroll).toHaveBeenCalledOnce()
+    expect(document.activeElement).toBe(wrapper.get('[data-testid="flash-dismiss"]').element)
   })
 
   it('keeps the keyboard at the flash and speaks its steps', async () => {

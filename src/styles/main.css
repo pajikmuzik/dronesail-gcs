@@ -85,6 +85,26 @@
   }
 }
 
+/*
+ * Points at something the user has to deal with first: three blinks, under
+ * three a second. Without motion it is a steady ring for as long as it is set.
+ */
+@utility blink {
+  box-shadow: 0 0 0 3px var(--accent);
+  animation: blink 0.45s steps(1, end) 3;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes blink {
+  0% {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
 @layer base {
   /*
    * Scrollbars take their own room, never lie on top of the content. macOS
