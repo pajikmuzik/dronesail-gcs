@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { RouterView, useRoute, useRouter } from 'vue-router'
 import MapRegion from './MapRegion.vue'
 import VehicleLayer from '@/features/live/VehicleLayer.vue'
@@ -20,7 +20,7 @@ import { useTuneStore } from '@/stores/tune'
  * optional right panel, plus the floating dock (centred on the page). The log
  * view has its plots left, a smaller map right and its timeline below both.
  * Settings renders as a layer above the grid, so the map stays mounted
- * underneath.
+ * underneath, at its size.
  */
 const route = useRoute()
 const router = useRouter()
@@ -31,8 +31,22 @@ useTuneStore()
 const mode = computed(() => route.meta.mode)
 /** The log view and the area screen use the map for something else. */
 const borrowed = computed(() => mode.value === 'log' || mode.value === 'area')
-const hasLeft = computed(() => route.matched.some((r) => r.components?.left))
-const hasRight = computed(() => route.matched.some((r) => r.components?.right))
+const has = (view: 'left' | 'right') => route.matched.some((r) => r.components?.[view])
+/**
+ * The columns beside the map. Settings has none of its own and keeps those
+ * from before: the map under it must not change its size, which would show it
+ * across the whole window for a moment and build its picture anew.
+ */
+const beside = ref({ left: true, right: true })
+watch(
+  () => route.fullPath,
+  () => {
+    if (mode.value !== 'settings') beside.value = { left: has('left'), right: has('right') }
+  },
+  { immediate: true, flush: 'sync' },
+)
+const hasLeft = computed(() => beside.value.left)
+const hasRight = computed(() => beside.value.right)
 const hasBottom = computed(() => route.matched.some((r) => r.components?.bottom))
 /** The plots of a log get more room than its map. */
 const LOG_COLUMNS = 'minmax(0, 1.9fr) minmax(0, 1fr)'
@@ -125,16 +139,11 @@ useShortcuts({
       <div class="pointer-events-auto"><Dock /></div>
     </div>
     <RouterView v-slot="{ Component }" name="overlay">
-      <Transition
-        enter-from-class="opacity-0 scale-[0.99]"
-        leave-to-class="opacity-0 scale-[0.99]"
-        enter-active-class="transition duration-[var(--dur-base)] ease-[var(--ease-out)]"
-        leave-active-class="transition duration-[var(--dur-fast)]"
-      >
-        <div v-if="Component" class="absolute inset-0 z-[var(--z-overlay)] bg-canvas">
-          <component :is="Component" @close="closeSettings" />
-        </div>
-      </Transition>
+      <!-- At once, without a fade: the side panels are already gone, and one
+           would see the map alone behind it. -->
+      <div v-if="Component" class="absolute inset-0 z-[var(--z-overlay)] bg-canvas">
+        <component :is="Component" @close="closeSettings" />
+      </div>
     </RouterView>
     <SafetyNotice />
     <FirstRunGuide />

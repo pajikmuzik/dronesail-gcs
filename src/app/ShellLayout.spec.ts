@@ -88,6 +88,26 @@ function press(key: string, init: KeyboardEventInit = {}) {
 describe('ShellLayout', () => {
   beforeEach(() => mapConstructed.mockClear())
 
+  it('keeps the size of the map under Settings', async () => {
+    const { router, wrapper } = await mountApp('/live')
+    const columns = () => wrapper.get('main').element.parentElement!.style.gridTemplateColumns
+    const live = columns()
+    expect(live).toContain('--panel-left')
+    await router.push('/settings/connection')
+    await flushPromises()
+    expect(columns()).toBe(live)
+    expect(wrapper.findAll('aside')).toHaveLength(2)
+    // From a place without a left panel too.
+    await router.push('/map-area')
+    await flushPromises()
+    const area = columns()
+    expect(area).not.toBe(live)
+    await router.push('/settings/connection')
+    await flushPromises()
+    expect(columns()).toBe(area)
+    wrapper.unmount()
+  })
+
   it('creates the map exactly once across Live, Plan and Settings', async () => {
     const { router, wrapper } = await mountApp('/live')
     expect(wrapper.find('[data-testid="map-controls"]').exists()).toBe(true)
