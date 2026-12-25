@@ -155,3 +155,46 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
+
+  # Temporary: why the page doesn't show on Linux.
+  diagnose:
+    name: Diagnose (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions: { actions: read, contents: read }
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: plain, set: 'A=1', wm: '' }
+          - { name: window-manager, set: 'A=1', wm: openbox }
+          - { name: no-dmabuf, set: 'WEBKIT_DISABLE_DMABUF_RENDERER=1', wm: '' }
+          - { name: no-compositing, set: 'WEBKIT_DISABLE_COMPOSITING_MODE=1', wm: '' }
+          - { name: software, set: 'LIBGL_ALWAYS_SOFTWARE=1', wm: '' }
+          - { name: no-dmabuf-wm, set: 'WEBKIT_DISABLE_DMABUF_RENDERER=1', wm: openbox }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: installers-linux-x64
+          path: installers
+          run-id: 51795294725
+          github-token: ${{ github.token }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick dbus x11-utils openbox ./installers/*.deb
+          cat > look.sh <<'X'
+          [ -n "$WM" ] && { $WM & sleep 2; }
+          python3 tools/installers/try_start.py --wait 45 --shot try.png dronesail-gcs &
+          t=$!
+          sleep 25
+          echo "--- windows"; xwininfo -root -tree | head -40
+          echo "--- processes"; ps -eo pid,ppid,stat,etimes,pcpu,wchan:20,args | grep -iE "webkit|dronesail|bwrap" | grep -v grep
+          wait $t
+          X
+          WM='${{ matrix.wm }}' env ${{ matrix.set }} xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- bash look.sh
+      - if: always()
+        run: sudo dmesg | tail -20
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'diagnose-${{ matrix.name }}', path: '*.png' }

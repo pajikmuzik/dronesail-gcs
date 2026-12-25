@@ -17,7 +17,6 @@ import tempfile
 import threading
 import time
 
-START_S = 120
 SETTLE_S = 5
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
@@ -48,6 +47,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--shot", help="save a picture of the screen here")
     parser.add_argument("--needs-map", action="store_true", help="fail when the map didn't start")
+    parser.add_argument("--wait", type=int, default=120, help="seconds to wait for the start")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
 
@@ -68,7 +68,7 @@ def main():
 
         threading.Thread(target=read, daemon=True).start()
         try:
-            end = time.monotonic() + START_S
+            end = time.monotonic() + args.wait
             started = None
             while started is None and time.monotonic() < end and app.poll() is None:
                 time.sleep(0.2)
@@ -88,7 +88,7 @@ def main():
 
     print("\n".join(lines[-40:]))
     if started is None:
-        sys.exit(f"FAILED: not started within {START_S} s" if code is None else f"FAILED: ended before it started, exit code {code}")
+        sys.exit(f"FAILED: not started within {args.wait} s" if code is None else f"FAILED: ended before it started, exit code {code}")
     if code is not None:
         sys.exit(f"FAILED: ended by itself after the start, exit code {code}")
     if "map_ms" not in started:
