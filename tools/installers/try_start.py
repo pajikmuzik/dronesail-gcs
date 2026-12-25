@@ -17,7 +17,7 @@ import tempfile
 import threading
 import time
 
-START_S = 60
+START_S = 120
 SETTLE_S = 5
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 

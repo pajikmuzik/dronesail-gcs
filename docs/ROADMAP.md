@@ -20,15 +20,9 @@ The code and the [decisions](adr/README.md) use these numbers.
 | M7 | Polish | Name, offline maps, first-start guide, user guide, speed |
 | M7.1 | Tests on a real drone | On a bench, see [What was tested](user/tested.md) |
 | M7.2 | First setup | A guide through the first setup of a multicopter, with QuickTune |
+| M8 | Going public | Licence, safety notice, **Report a bug**, README and guides, this repository |
 
-## Now: M8, going public
-
-- Licence GPL-3.0-or-later, a list of all third-party packages, and a check that rejects licences that don't fit
-- A safety notice at the first start
-- **Report a bug** in Settings
-- README and user guide with pictures, contributing guide, code of conduct, security policy
-
-## Next: M9, first alpha release
+## Now: M9, first alpha release
 
 - Installers for macOS (Apple Silicon), Windows and Linux (64-bit), with checksums
 - Updates from inside the app. Never offered or installed while a vehicle is armed, a board is being flashed, or a calibration, motor test or transfer is running. The check at start can be turned off

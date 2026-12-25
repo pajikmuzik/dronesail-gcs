@@ -131,22 +131,27 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
         with: { name: installers-linux-x64, path: installers }
-      - run: sudo apt-get update && sudo apt-get install -y xvfb imagemagick
+      # A screen, and the graphics libraries that every desktop has. An AppImage
+      # always takes those from the system, because they belong to its driver.
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick dbus libegl1 libgl1 libgles2 libgl1-mesa-dri
       # The AppImage first: the .deb installs WebKitGTK, which would hide a
       # library missing in the AppImage.
       - name: AppImage
         run: |
           chmod +x installers/*.AppImage
-          xvfb-run -a -s '-screen 0 1440x900x24' python3 tools/installers/try_start.py \
+          xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- python3 tools/installers/try_start.py \
             --shot appimage.png installers/*.AppImage --appimage-extract-and-run
       - name: .deb
         if: always()
         run: |
           dpkg-deb --info installers/*.deb
           sudo apt-get install -y ./installers/*.deb
-          xvfb-run -a -s '-screen 0 1440x900x24' python3 tools/installers/try_start.py \
+          xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- python3 tools/installers/try_start.py \
             --shot deb.png dronesail-gcs
-          sudo apt-get remove -y dronesail-gcs || dpkg -l | grep -i drone
+          sudo apt-get remove -y drone-sail-gcs
+          ! command -v dronesail-gcs
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
