@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DroneSail GCS — design directions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 48px 80px; font-family: ui-sans-serif, -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif; background: #f4f4f2; color: #1b1b1a; }
+  h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .lead { color: #5b5b57; margin: 0 0 40px; max-width: 860px; line-height: 1.55; }
+  section { margin-bottom: 64px; }
+  .dir-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .dir-head h2 { margin: 0; font-size: 21px; font-weight: 600; }
+  .dir-head .tag { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: #e7e6e1; color: #45443f; }
+  .dir-desc { margin: 0 0 16px; color: #5b5b57; max-width: 980px; line-height: 1.55; font-size: 15px; }
+  .specs { display: flex; flex-wrap: wrap; gap: 24px; margin: 0 0 18px; font-size: 13px; color: #45443f; }
+  .specs .sw { display: inline-flex; align-items: center; gap: 6px; }
+  .specs .dot { width: 16px; height: 16px; border-radius: 5px; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+  .frames { display: grid; grid-template-columns: 1fr; gap: 28px; max-width: 1180px; }
+  .cap { font-size: 12px; color: #6b6b66; margin: 8px 2px 0; }
+  
+</style>
+</head>
+<body>
+<h1>DroneSail GCS — three design directions</h1>
+<p class="lead">Each direction shows the same Live view (HUD, messages and actions on the left, the map in the middle, telemetry tiles on the right, the floating dock at the bottom) in light and dark themes. All three follow the same rules: one accent colour, red/amber/green reserved for status, unknown values shown as "—", and stale values greyed out with their age. Pick one, or mix parts (for example "B's type with A's colours").</p>
+
+<div id="root"></div>
+
+<script>
+const DIRS = [
+  {
+    id: 'A', name: 'Calm graphite', tag: 'quiet, Apple-like',
+    desc: 'Neutral graphite and white with one cobalt accent. Soft 12 px radius, hairline separators instead of borders, frosted glass only on the dock. SF/Inter for text and tabular figures for numbers. The most restrained option: the map and the instruments carry the colour.',
+    font: "-apple-system, 'SF Pro Text', Inter, system-ui, sans-serif",
+    num: "-apple-system, 'SF Pro Display', Inter, system-ui, sans-serif",
+    radius: 12, tileRadius: 10, dockRadius: 999, glass: true, labelCase: 'none', numWeight: 500,
+    light: { bg:'#eceeef', panel:'#ffffff', panel2:'#f5f6f7', text:'#17191c', muted:'#6b7178', line:'rgba(20,24,28,.08)', accent:'#2f62f5', accentSoft:'rgba(47,98,245,.10)', map:'#e4e7e4', road:'#ffffff', water:'#cfdbe6', park:'#d7e3d2', sky:'#7fa7dc', ground:'#9a8f7d', dock:'rgba(255,255,255,.72)' },
+    dark:  { bg:'#0f1113', panel:'#181b1e', panel2:'#1f2327', text:'#eef0f2', muted:'#8b939b', line:'rgba(255,255,255,.07)', accent:'#5b86ff', accentSoft:'rgba(91,134,255,.16)', map:'#1b1f22', road:'#2a2f34', water:'#16232f', park:'#1a261d', sky:'#2c4f80', ground:'#4a4236', dock:'rgba(30,34,38,.72)' },
+  },
+  {
+    id: 'B', name: 'Field instrument', tag: 'high contrast, sunlight-readable',
+    desc: 'Built for bright field use: very high contrast, large tabular monospace values, small caps labels, a squarer 6 px radius and a solid (not glass) dock with a crisp shadow. Violet accent so it never collides with the status colours. Feels like an avionics display: denser and more technical.',
+    font: 'Inter, -apple-system, system-ui, sans-serif',
+    num: "'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace",
+    radius: 6, tileRadius: 4, dockRadius: 10, glass: false, labelCase: 'uppercase', numWeight: 600,
+    light: { bg:'#f7f6f2', panel:'#ffffff', panel2:'#f0efe9', text:'#0b0b0c', muted:'#55544f', line:'rgba(0,0,0,.16)', accent:'#6a4cf5', accentSoft:'rgba(106,76,245,.12)', map:'#ebe9e2', road:'#ffffff', water:'#c9d6e2', park:'#d9e2cf', sky:'#6f9bd8', ground:'#8c7c62', dock:'#ffffff' },
+    dark:  { bg:'#050506', panel:'#101012', panel2:'#17171a', text:'#ffffff', muted:'#a3a3ad', line:'rgba(255,255,255,.14)', accent:'#9a85ff', accentSoft:'rgba(154,133,255,.18)', map:'#111214', road:'#26272b', water:'#0f1a24', park:'#12201a', sky:'#1d3c66', ground:'#3d3428', dock:'#17171a' },
+  },
+  {
+    id: 'C', name: 'Nordic air', tag: 'soft, spacious',
+    desc: 'Cool slate with a teal accent, generous 20 px radius, pill-shaped controls and more breathing room. Glass on the dock and on the side panels floating over the map, so the map runs edge to edge behind everything. The friendliest option, and it uses the most space.',
+    font: "Inter, -apple-system, system-ui, sans-serif",
+    num: "Inter, -apple-system, system-ui, sans-serif",
+    radius: 20, tileRadius: 16, dockRadius: 999, glass: true, floating: true, labelCase: 'none', numWeight: 600,
+    light: { bg:'#e9eef1', panel:'rgba(255,255,255,.78)', panel2:'rgba(240,245,247,.9)', text:'#0f1d24', muted:'#5f7480', line:'rgba(15,29,36,.07)', accent:'#0f9f8f', accentSoft:'rgba(15,159,143,.12)', map:'#dfe7e6', road:'#ffffff', water:'#c3dbe4', park:'#cfe3d3', sky:'#86b6d6', ground:'#a2967f', dock:'rgba(255,255,255,.7)' },
+    dark:  { bg:'#0b1418', panel:'rgba(19,32,38,.78)', panel2:'rgba(26,42,49,.85)', text:'#e8f2f4', muted:'#86a0aa', line:'rgba(255,255,255,.07)', accent:'#2dd4bf', accentSoft:'rgba(45,212,191,.15)', map:'#122026', road:'#1d3038', water:'#0c2530', park:'#10291f', sky:'#24506b', ground:'#44402f', dock:'rgba(19,32,38,.7)' },
+  },
+];
+
+const STATUS = {
+  light: { ok:'#1f9d55', warn:'#c27803', bad:'#d1323a', okSoft:'rgba(31,157,85,.12)', warnSoft:'rgba(194,120,3,.13)', badSoft:'rgba(209,50,58,.12)' },
+  dark:  { ok:'#3ccf7d', warn:'#f2b33d', bad:'#ff5c61', okSoft:'rgba(60,207,125,.15)', warnSoft:'rgba(242,179,61,.16)', badSoft:'rgba(255,92,97,.16)' },
+};
+
+const ic = {
+  gear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
+  plug: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
+};
+
+function hud(t, s, d) {
+  return `<div style="position:relative;flex:1.25;min-height:0;border-radius:${d.tileRadius}px;overflow:hidden;background:${t.ground}">
+    <div style="position:absolute;inset:-60%;transform:rotate(-9deg);">
+      <div style="height:50%;background:${t.sky}"></div><div style="height:50%;background:${t.ground}"></div>
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.9)"></div>
+    </div>
+    ${[-20,-10,10,20].map(p=>`<div style="position:absolute;left:50%;top:${50 - p*1.6}%;width:${Math.abs(p)===10?22:30}%;transform:translateX(-50%) rotate(-9deg);border-top:1px ${p<0?'dashed':'solid'} rgba(255,255,255,.65)"></div>`).join('')}
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px">
+      <div style="width:34px;height:3px;background:#ffd23f;border-radius:2px"></div><div style="width:7px;height:7px;background:#ffd23f;border-radius:50%"></div><div style="width:34px;height:3px;background:#ffd23f;border-radius:2px"></div>
+    </div>
+    <div style="position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.38);color:#fff;font:${d.numWeight} 13px/1 ${d.num};padding:6px 7px;border-radius:${Math.min(d.tileRadius,8)}px;font-variant-numeric:tabular-nums">5.2<span style="font-size:9px;opacity:.7"> m/s</span></div>
+    <div style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.38);color:#fff;font:${d.numWeight} 13px/1 ${d.num};padding:6px 7px;border-radius:${Math.min(d.tileRadius,8)}px;font-variant-numeric:tabular-nums">24.3<span style="font-size:9px;opacity:.7"> m</span></div>
+    <div style="position:absolute;left:0;right:0;top:6px;text-align:center;color:#fff;font:${d.numWeight} 11px/1 ${d.num};opacity:.92">270 · <b>274°</b> · 280</div>
+    <div style="position:absolute;left:8px;bottom:8px;color:#fff;font:600 10px/1 ${d.font};background:${s.okSoft.replace(/[\d.]+\)$/,'.85)')};padding:4px 7px;border-radius:999px;text-transform:${d.labelCase}">Loiter</div>
+  </div>`;
+}
+
+function messages(t, s, d) {
+  const rows = [
+    ['12:04:31', 'EKF3 IMU0 is using GPS', t.muted],
+    ['12:04:28', 'GPS 1: 3D fix, 14 sats', t.muted],
+    ['12:03:59', 'PreArm: Battery 1 below minimum ×3', s.warn],
+    ['12:03:12', 'Crash: disarming', s.bad],
+  ];
+  return `<div style="flex:1;min-height:0;background:${t.panel2};border-radius:${d.tileRadius}px;padding:9px 10px;overflow:hidden">
+    <div style="font:600 10px/1 ${d.font};color:${t.muted};text-transform:${d.labelCase === 'uppercase' ? 'uppercase' : 'none'};letter-spacing:${d.labelCase==='uppercase'?'.06em':'0'};margin-bottom:7px">Messages</div>
+    ${rows.map(r=>`<div style="display:flex;gap:7px;font:400 10.5px/1.55 ${d.font};color:${r[2]===t.muted?t.text:r[2]};white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="color:${t.muted};font-family:${d.num};font-size:10px">${r[0]}</span>${r[1]}</div>`).join('')}
+  </div>`;
+}
+
+function actions(t, s, d) {
+  const b = (label, kind) => {
+    const col = kind==='danger' ? s.bad : kind==='primary' ? t.accent : t.text;
+    const bg = kind==='danger' ? s.badSoft : kind==='primary' ? t.accentSoft : t.panel2;
+    return `<div style="height:30px;display:flex;align-items:center;justify-content:center;border-radius:${d.radius>=16?999:Math.max(d.tileRadius-2,4)}px;background:${bg};color:${col};font:600 10.5px/1 ${d.font};text-transform:${d.labelCase}">${label}</div>`;
+  };
+  return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+    ${b('Arm','primary')}${b('Takeoff')}${b('Land')}${b('Start mission')}${b('Reboot')}${b('E-stop','danger')}
+  </div>`;
+}
+
+function tile(t, s, d, label, value, unit, opts={}) {
+  const stale = opts.stale, none = value === '—';
+  return `<div style="background:${t.panel2};border-radius:${d.tileRadius}px;padding:8px 9px;min-width:0;opacity:${stale?.55:1}">
+    <div style="display:flex;justify-content:space-between;font:600 9.5px/1 ${d.font};color:${t.muted};text-transform:${d.labelCase};letter-spacing:${d.labelCase==='uppercase'?'.06em':'0'}"><span>${label}</span>${stale?`<span style="font-weight:500">8 s</span>`:''}${opts.dot?`<span style="width:6px;height:6px;border-radius:50%;background:${opts.dot}"></span>`:''}</div>
+    <div style="margin-top:6px;font:${d.numWeight} 17px/1 ${d.num};color:${none?t.muted:(opts.color||t.text)};font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${value}${unit && !none?`<span style="font-size:10px;color:${t.muted};font-weight:500"> ${unit}</span>`:''}</div>
+    ${opts.sub?`<div style="margin-top:4px;font:500 9.5px/1 ${d.font};color:${t.muted}">${opts.sub}</div>`:''}
+  </div>`;
+}
+
+function mapLayer(t, d) {
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+    <rect width="400" height="300" fill="${t.map}"/>
+    <path d="M0 210 C70 190 120 230 190 215 S320 170 400 190 L400 300 L0 300Z" fill="${t.water}"/>
+    <rect x="250" y="40" width="90" height="70" rx="8" fill="${t.park}"/>
+    <rect x="40" y="60" width="60" height="45" rx="6" fill="${t.park}"/>
+    <path d="M-10 130 L410 95" stroke="${t.road}" stroke-width="9"/>
+    <path d="M150 -10 L185 310" stroke="${t.road}" stroke-width="7"/>
+    <path d="M-10 40 L230 170 L410 150" stroke="${t.road}" stroke-width="4" fill="none"/>
+    <path d="M300 -10 L280 200" stroke="${t.road}" stroke-width="4"/>
+    <path d="M120 175 C150 140 170 150 200 120 S250 90 262 102" stroke="${t.accent}" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="0"/>
+    <circle cx="120" cy="175" r="9" fill="${t.panel === undefined ? '#fff' : '#fff'}" stroke="${t.accent}" stroke-width="2"/>
+    <text x="120" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="${t.accent}" font-family="system-ui">H</text>
+    <g transform="translate(262 102) rotate(50)"><path d="M0 -12 L8 9 L0 4 L-8 9Z" fill="${t.accent}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></g>
+    <circle cx="315" cy="150" r="6" fill="none" stroke="${t.accent}" stroke-width="2" stroke-dasharray="3 2"/>
+  </svg>`;
+}
+
+function dock(t, s, d) {
+  const glass = d.glass ? `backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);` : '';
+  const shadow = d.glass ? '0 8px 30px rgba(0,0,0,.18), 0 0 0 1px ' + t.line : '0 2px 0 rgba(0,0,0,.08), 0 10px 24px rgba(0,0,0,.20), 0 0 0 1px ' + t.line;
+  const pr = d.dockRadius === 999 ? 999 : d.dockRadius - 4;
+  return `<div style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:5px;border-radius:${d.dockRadius}px;background:${t.dock};${glass}box-shadow:${shadow};z-index:5">
+    <div style="display:flex;background:${t.panel2};border-radius:${pr}px;padding:3px">
+      <div style="padding:0 13px;height:32px;display:flex;align-items:center;border-radius:${pr}px;font:600 11.5px/1 ${d.font};color:${t.muted}">Plan</div>
+      <div style="padding:0 13px;height:32px;display:flex;align-items:center;border-radius:${pr}px;font:600 11.5px/1 ${d.font};color:${t.text};background:${t.panel};box-shadow:0 1px 3px rgba(0,0,0,.14)">Live</div>
+    </div>
+    <div style="height:38px;padding:0 16px;display:flex;align-items:center;gap:8px;border-radius:${pr}px;background:${t.accent};color:#fff;font:600 12px/1 ${d.font}">
+      <span style="width:8px;height:8px;border-radius:50%;background:${s.ok};box-shadow:0 0 0 2px rgba(255,255,255,.85)"></span>Copter · SITL<span style="opacity:.75;font-weight:500;font-family:${d.num};font-size:11px">98%</span>
+    </div>
+    <div style="width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:${pr}px;color:${t.text};background:${t.panel2}">${ic.gear}</div>
+  </div>`;
+}
+
+function frame(d, mode) {
+  const t = d[mode], s = STATUS[mode];
+  const panelGlass = d.floating ? `backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 6px 24px rgba(0,0,0,.12), 0 0 0 1px ${t.line};` : `box-shadow:0 0 0 1px ${t.line};`;
+  const left = `<div style="display:flex;flex-direction:column;gap:8px;min-height:0;background:${t.panel};border-radius:${d.radius}px;padding:8px;${panelGlass}">${hud(t,s,d)}${messages(t,s,d)}${actions(t,s,d)}</div>`;
+  const right = `<div style="display:flex;flex-direction:column;gap:7px;min-height:0;background:${t.panel};border-radius:${d.radius}px;padding:8px;${panelGlass}">
+      <div style="height:30px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:${d.radius>=16?999:d.tileRadius}px;background:${s.okSoft};color:${s.ok};font:700 12px/1 ${d.font};letter-spacing:.04em;text-transform:uppercase"><span style="width:7px;height:7px;border-radius:50%;background:${s.ok}"></span>Disarmed</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0">
+        ${tile(t,s,d,'Altitude','24.3','m',{sub:'rel · 312 m MSL'})}
+        ${tile(t,s,d,'Ground speed','5.2','m/s')}
+        ${tile(t,s,d,'GPS','3D fix','',{sub:'14 sats · HDOP 0.7',dot:s.ok})}
+        ${tile(t,s,d,'EKF','OK','',{dot:s.ok,color:s.ok})}
+        ${tile(t,s,d,'Battery','15.8','V',{sub:'72 % · 11.4 A',dot:s.warn})}
+        ${tile(t,s,d,'RC signal','—','',{stale:true})}
+        ${tile(t,s,d,'Mode','Loiter','')}
+        ${tile(t,s,d,'Heading','274','°')}
+      </div>
+      <div style="font:500 9.5px/1.4 ${d.num};color:${t.muted};padding:2px 3px">35.36292° S &nbsp; 149.16256° E</div>
+    </div>`;
+  const center = d.floating ? '' : `<div style="position:relative;min-height:0;border-radius:${d.radius}px;overflow:hidden;box-shadow:0 0 0 1px ${t.line}">${mapLayer(t,d)}</div>`;
+  const grid = d.floating
+    ? `<div style="position:absolute;inset:0">${mapLayer(t,d)}</div>
+       <div style="position:absolute;inset:12px 12px 62px;display:grid;grid-template-columns:27% 1fr 24%;gap:12px">${left}<div></div>${right}</div>`
+    : `<div style="position:absolute;inset:10px 10px 62px;display:grid;grid-template-columns:27% 1fr 24%;gap:10px">${left}${center}${right}</div>`;
+  return `<div><div style="position:relative;aspect-ratio:16/10.5;border-radius:14px;overflow:hidden;background:${t.bg};font-family:${d.font};color:${t.text};box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 40px rgba(0,0,0,.10)">
+      ${grid}${dock(t,s,d)}
+    </div><div class="cap">${mode === 'light' ? 'Light' : 'Dark'} theme</div></div>`;
+}
+
+function specs(d) {
+  const sw = (c, n) => `<span class="sw"><span class="dot" style="background:${c}"></span>${n}</span>`;
+  return `<div class="specs">
+    ${sw(d.light.accent,'Accent '+d.light.accent)} ${sw(d.dark.accent,'Accent (dark) '+d.dark.accent)}
+    ${sw(d.light.bg,'Canvas')} ${sw(d.dark.bg,'Canvas (dark)')}
+    <span>Radius ${d.radius} / ${d.tileRadius} px</span>
+    <span>Numbers: ${d.num.split(',')[0].replace(/'/g,'')}</span>
+    <span>Labels: ${d.labelCase === 'uppercase' ? 'small caps' : 'sentence case'}</span>
+    <span>Dock: ${d.glass ? 'frosted glass' : 'solid + shadow'}</span>
+    <span>Panels: ${d.floating ? 'floating over full-bleed map' : 'docked beside the map'}</span>
+  </div>`;
+}
+
+document.getElementById('root').innerHTML = DIRS.map(d => `
+  <section>
+    <div class="dir-head"><h2>${d.id} — ${d.name}</h2><span class="tag">${d.tag}</span></div>
+    <p class="dir-desc">${d.desc}</p>
+    ${specs(d)}
+    <div class="frames">${frame(d,'light')}${frame(d,'dark')}</div>
+  </section>`).join('');
+</script>
+</body>
+</html>

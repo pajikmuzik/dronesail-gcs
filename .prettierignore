@@ -1,0 +1,14 @@
+dist
+node_modules
+target
+src-tauri/target
+src-tauri/gen
+src-tauri/icons
+src/bindings
+docs/design
+package-lock.json
+*.md
+# Written by tools/fixtures/record_tlog.py
+crates/*/tests/fixtures
+# Written by tools/licences/generate.mjs
+src/assets/third-party.json

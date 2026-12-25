@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problems and their solutions
+    url: https://github.com/pajikmuzik/dronesail-gcs/blob/main/docs/user/problems.md
+    about: Look here first when something doesn't connect, arm or show up.
+  - name: Security problem
+    url: https://github.com/pajikmuzik/dronesail-gcs/security/advisories/new
+    about: Report it privately, not as an issue.

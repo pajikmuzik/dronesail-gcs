@@ -1,0 +1,62 @@
+name: Test report
+description: You tried the app on a vehicle, radio or system. "Everything worked" is useful too.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please follow the safety rules in [Testing on a real drone](https://github.com/pajikmuzik/dronesail-gcs/blob/main/docs/DRONE_TESTING.md). Propellers off on the bench. You test at your own risk.
+  - type: markdown
+    attributes:
+      value: |
+        **Everything here is public.** The app's log can name places you flew to, folders and network addresses. Telemetry recordings (`.tlog`) and vehicle logs (`.bin`) contain positions. Look through every file and screenshot before you attach it, and never post keys or passwords.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → Report a bug shows it. If you built the app yourself, add the commit.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: system-version
+    attributes:
+      label: Version of the operating system
+      placeholder: macOS 26, Windows 11, Ubuntu 24.04 …
+  - type: textarea
+    id: vehicle
+    attributes:
+      label: Vehicle and links
+      description: Type and frame, flight controller, ArduPilot version, receiver or radio, and how it was connected.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: What you tried, and what happened
+      description: One line for each step, with pass, fail or skipped. Open a bug report as well for what failed.
+      placeholder: |
+        - Connect over USB: pass
+        - Motor test, all four motors, stop button: pass
+        - Compass calibration: skipped, no GPS
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - On the bench only
+        - In flight
+        - In the simulator
+    validations:
+      required: true

@@ -1,0 +1,3671 @@
+{
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "revert": "Revert",
+    "unsaved": "Unsaved changes",
+    "dismiss": "Dismiss",
+    "increase": "Increase",
+    "decrease": "Decrease"
+  },
+  "hold": {
+    "ariaLabel": "{action} — press and hold to confirm",
+    "holding": "Keep holding…"
+  },
+  "tile": {
+    "age": "{seconds} s ago"
+  },
+  "shell": {
+    "leftPanel": "Left panel",
+    "rightPanel": "Right panel"
+  },
+  "map": {
+    "noBaseMap": "No base map loaded",
+    "failedTitle": "The map couldn't start",
+    "failedDescription": "This usually means WebGL isn't available. Check the graphics drivers, then restart DroneSail GCS.",
+    "home": "Home",
+    "homeLetter": "H",
+    "guidedTarget": "Guided target",
+    "follow": "Follow vehicle",
+    "layers": {
+      "title": "Map layer",
+      "osm": "OpenStreetMap",
+      "osmHint": "Worldwide street map",
+      "sentinel2016": "Sentinel-2 cloudless 2016",
+      "sentinelHint": "Worldwide satellite imagery, about 10 m detail",
+      "offline": "Offline map",
+      "offlineHint": "The areas you downloaded, and a world overview",
+      "plain": "Plain",
+      "plainHint": "No map, only a background",
+      "customHint": "Your own tile source"
+    },
+    "menu": {
+      "title": "Map actions",
+      "flyHere": "Fly here",
+      "atAltitude": "At {alt} {unit} above home",
+      "coordinates": "{lat}, {lon}"
+    }
+  },
+  "offlineMaps": {
+    "title": "Offline areas",
+    "description": "Maps of the places you fly, for use without internet. Streets, buildings, water and names, down to street level.",
+    "add": "Download an area",
+    "idle": "No download is running.",
+    "running": "Downloading {name}",
+    "preparing": "Preparing…",
+    "progress": "{done} of {total}",
+    "progressLabel": "Map download",
+    "done": "{name} is ready for offline use",
+    "cancelled": "{name} was not downloaded: you cancelled it",
+    "failed": "{name} wasn't downloaded",
+    "notStarted": "The download didn't start",
+    "notDeleted": "The area wasn't deleted",
+    "actionFailed": "Offline maps didn't respond",
+    "emptyTitle": "No areas yet",
+    "empty": "Without internet, the map shows only a world overview. Download the place you fly before you leave.",
+    "column": {
+      "name": "Name",
+      "ground": "On the ground",
+      "date": "Downloaded",
+      "size": "Size"
+    },
+    "delete": {
+      "label": "Delete {name}",
+      "title": "Delete {name}?",
+      "description": "The map of this area is removed from this computer. You can download it again.",
+      "confirm": "Delete area"
+    },
+    "source": {
+      "label": "Download from",
+      "placeholder": "Protomaps' newest world map",
+      "hint": "Leave empty for Protomaps, or enter the address of your own PMTiles file.",
+      "invalid": "Use an address that starts with https://."
+    },
+    "area": {
+      "title": "Download an area",
+      "badge": "The frame shows what will be downloaded",
+      "hint": "Move and zoom the map until the place you fly is inside the frame.",
+      "name": "Name",
+      "defaultName": "Area {n}",
+      "nameRequired": "Enter a name.",
+      "ground": "On the ground",
+      "size": "Download size",
+      "measuring": "Measuring…",
+      "free": "Free on this computer",
+      "download": "Download",
+      "about": "Maps come from Protomaps, made from OpenStreetMap data. An area is downloaded once and stays until you delete it."
+    },
+    "error": {
+      "bad_area": "An area can't cross the 180° meridian. Move the map to one side of it.",
+      "too_large": "Too large: one area can have up to {size}. Zoom in.",
+      "empty": "The map has nothing in this area. Check the address under Download from, or move the map.",
+      "not_enough_space": "Not enough free space: {needed} are needed, {free} are free.",
+      "network": "The map publisher can't be reached. Check the internet connection. ({message})",
+      "bad_source": "The address doesn't lead to a map this app can use. ({message})",
+      "source_changed": "The publisher replaced the map in the meantime. Try again.",
+      "file": "Reading or writing on this computer failed. ({message})",
+      "busy": "Another area is being downloaded. Wait until it is done.",
+      "not_found": "This area no longer exists."
+    }
+  },
+  "dock": {
+    "ariaLabel": "Main navigation",
+    "switchToPlan": "Switch to Plan",
+    "switchToLive": "Switch to Live",
+    "connect": "Connect",
+    "settings": "Settings",
+    "connecting": "Connecting…",
+    "waitingForVehicle": "Waiting for vehicle",
+    "linkLost": "Link lost"
+  },
+  "connect": {
+    "title": "Connections",
+    "subtitle": "Connect to one vehicle over serial, UDP, TCP or SITL.",
+    "typeAriaLabel": "Link type",
+    "type": {
+      "serial": "Serial",
+      "udp": "UDP",
+      "tcp": "TCP",
+      "sitl": "SITL"
+    },
+    "port": "Port",
+    "baud": "Baud rate",
+    "noSerialPorts": "No serial ports found",
+    "searchingPorts": "Looking for serial ports…",
+    "refreshPorts": "Refresh serial ports",
+    "portHint": {
+      "flight_controller": "flight controller",
+      "telemetry_radio": "telemetry radio"
+    },
+    "serialHint": "SiK and RFD900 radios usually use 57600; USB to a flight controller usually 115200.",
+    "udpModeAriaLabel": "Mode",
+    "udpMode": {
+      "listen": "Listen",
+      "connect": "Connect to host"
+    },
+    "udpListenHint": "Waits for the vehicle to send. SITL, MAVProxy and companion computers usually use 14550.",
+    "udpConnectHint": "Sends to the vehicle first, for a companion computer or radio that waits for the GCS.",
+    "host": "Host",
+    "sitlPreset": "SITL preset",
+    "sitlHint": "Connects to a simulator (SITL) that is already running.",
+    "sitl": {
+      "tcp5760": "TCP 127.0.0.1:5760 (SITL without MAVProxy)",
+      "udp14550": "UDP :14550 (SITL with MAVProxy output)"
+    },
+    "lowBandwidth": "Low-bandwidth link (ELRS, slow radios)",
+    "lowBandwidthShort": "Low-bandwidth telemetry",
+    "connect": "Connect",
+    "save": "Save",
+    "noActiveLinks": "No active links",
+    "disconnect": "Disconnect",
+    "state": {
+      "disconnected": "Disconnected",
+      "connecting": "Connecting",
+      "awaiting_heartbeat": "Waiting for heartbeat",
+      "connected": "Connected",
+      "link_lost": "Link lost",
+      "reconnecting": "Reconnecting"
+    },
+    "stats": {
+      "quality": "Link quality",
+      "received": "Received",
+      "sent": "Sent",
+      "rssi": "RSSI local / remote"
+    },
+    "quietFor": "No data for {seconds} s",
+    "retryIn": "Retrying in {seconds} s.",
+    "recording": "Recording telemetry log ({size})",
+    "savedProfiles": "Saved connections",
+    "noProfilesHint": "None yet. Fill in the form and press Save to keep a connection for one-click reuse.",
+    "forget": "Forget {name}",
+    "warnings": {
+      "duplicateGcs": "Another ground station on {link} uses system id {id}, like this one. The vehicle cannot tell them apart: change the id in Settings → Preferences or on the other GCS.",
+      "streamFallback": "Vehicle {id} on {link} does not accept per-message rates; it was asked for all telemetry at a fixed rate instead."
+    },
+    "outputs": {
+      "title": "Forwarding",
+      "description": "Sends all vehicle traffic to another tool, such as QGroundControl or MAVProxy, and passes its replies back. Off unless you add an output.",
+      "add": "Start forwarding",
+      "remove": "Stop forwarding",
+      "counts": "{sent} sent · {received} received",
+      "target": "UDP → {host}:{port}"
+    },
+    "errors": {
+      "subscribe": "Can't follow the connection state",
+      "ports": "Can't list serial ports",
+      "open": "Can't open the connection",
+      "close": "Can't close the connection",
+      "output": "Can't change forwarding",
+      "sitl": "Could not start the simulator"
+    },
+    "advanced": "Advanced",
+    "advancedHint": "Several links at once and forwarding to other tools are in Settings.",
+    "listenPortShort": "Listen port",
+    "tcpHint": "SITL without MAVProxy listens on TCP 5760.",
+    "sitlMode": {
+      "running": "Running",
+      "start": "Start new"
+    },
+    "sitlModeLabel": "Simulator",
+    "sitlVehicle": "Vehicle",
+    "sitlVehicles": {
+      "copter": "Copter",
+      "plane": "Plane",
+      "quad_plane": "QuadPlane",
+      "rover": "Rover"
+    },
+    "sitlNoBuild": "No SITL build",
+    "sitlDefaults": "Default parameters",
+    "sitlStartHint": "Runs on this computer. Disconnecting stops it. Folder: {dir}",
+    "sitlNotFoundHint": "No ArduPilot SITL build found. Build one from ArduPilot's source, or set its folder in Settings.",
+    "startSitl": "Start SITL",
+    "sitlStopped": "Simulator stopped",
+    "sitlOwned": "Simulator started by DroneSail GCS on TCP {port}. Disconnecting stops it."
+  },
+  "safety": {
+    "title": "Before you use this app",
+    "alpha": "This is alpha software. It can have faults, also in functions that worked before.",
+    "pilot": "The pilot is always responsible for the vehicle, for people and property around it, and for the rules where it flies.",
+    "radio": "Keep an RC transmitter ready to take over. This app must never be the only way to control a vehicle.",
+    "propellers": "Take the propellers off before you set up or test a vehicle on the ground.",
+    "warranty": "You use the app at your own risk. It comes without any warranty.",
+    "liability": "As far as the law allows, the author and contributors are not responsible for any injury, damage or loss that comes from using this app or a vehicle controlled with it.",
+    "understand": "I understand"
+  },
+  "report": {
+    "open": "Report a bug",
+    "title": "Report a bug",
+    "intro": "Bugs are reported on GitHub, in your browser. You need a free GitHub account. The app itself sends nothing.",
+    "write": "Write what you did, what happened and what you expected. Add the vehicle, its ArduPilot version and your operating system.",
+    "version": "App version",
+    "privacy": "Reports are public. The app's log can name places you flew to, folders and network addresses. Telemetry recordings and vehicle logs contain positions. Look through a file before you attach it.",
+    "help": "DroneSail GCS was developed to help other pilots. Any help with development and testing is appreciated.",
+    "logs": "Open log folder",
+    "page": "Open GitHub",
+    "logsFailed": "Couldn't open the log folder",
+    "pageFailed": "Couldn't open the browser"
+  },
+  "guide": {
+    "progress": "Step {step} of {steps}",
+    "skip": "Skip",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "connect": {
+      "title": "Connect a vehicle",
+      "wayLabel": "How the vehicle is connected",
+      "usb": "USB cable",
+      "radio": "Radio",
+      "network": "Network",
+      "simulator": "Simulator",
+      "usbHint": "Take the propellers off. Connect the flight controller to this computer with a USB cable, choose its port and press Connect.",
+      "radioHint": "Plug the telemetry radio into this computer and power the vehicle. Choose the port of the radio and press Connect.",
+      "networkHint": "For WiFi telemetry or a companion computer. Join the same network as the vehicle and press Connect. The app then waits for the vehicle to send.",
+      "simulatorHint": "Try the app without a vehicle: ArduPilot's simulator flies a virtual one on this computer. Choose the vehicle and press Start SITL. SITL is ArduPilot's name for the simulator.",
+      "simulatorMissing": "The simulator (SITL) is part of ArduPilot and does not come with this app. Build it from ArduPilot's source code; the user guide shows how. The app looks for it in the folder “ardupilot” in your home folder, or in the one you set in Settings → Connection and links. If a simulator is already running, choose Running and press Connect.",
+      "waiting": "The connection is open. Waiting for the vehicle…",
+      "connected": "The vehicle is connected."
+    },
+    "check": {
+      "title": "Check the vehicle",
+      "intro": "This is what the vehicle reports now. GPS needs a view of the sky and up to a few minutes.",
+      "noVehicle": "Nothing is connected yet. Go back to connect a vehicle, or go on and do it later.",
+      "vehicle": "Vehicle",
+      "firmware": "ArduPilot {version}",
+      "arming": "Arming",
+      "propellers": "Keep the propellers off until everything works. A new vehicle also needs its frame type, calibration and remote control set up in Settings.",
+      "openHealth": "Open vehicle health",
+      "openSetup": "Open First setup"
+    },
+    "places": {
+      "title": "Where things are",
+      "key": "Key {key}",
+      "live": "Live",
+      "liveText": "Fly: position, telemetry, messages and the flight actions.",
+      "plan": "Plan",
+      "planText": "Draw missions, fences and rally points, and send them to the vehicle.",
+      "connect": "Connect",
+      "connectText": "The button in the middle of the bar at the bottom. It also shows the vehicle's mode and link quality.",
+      "settings": "Settings",
+      "settingsText": "First setup of a new multicopter, calibration, parameters, logs, firmware and preferences.",
+      "layers": "Map layers",
+      "layersText": "Another map, or the offline one. Download the place you fly in Settings → Preferences → Map.",
+      "estop": "E-stop",
+      "estopText": "In Live. Stops the motors at once, also in the air: the vehicle falls. Hold the button for 1.5 s; the app doesn't ask again."
+    }
+  },
+  "live": {
+    "hud": {
+      "emptyTitle": "No attitude data",
+      "emptyDescription": "Connect a vehicle to see the horizon, speed and altitude.",
+      "ariaLabel": "Attitude indicator",
+      "as": "AS",
+      "gs": "GS",
+      "alt": "ALT",
+      "vs": "VS",
+      "linkLost": "Link lost",
+      "stale": "Attitude data is stale"
+    },
+    "messages": {
+      "title": "Messages",
+      "emptyTitle": "No messages from a vehicle",
+      "repeated": "Repeated {count} times",
+      "severity": {
+        "emergency": "Emergency",
+        "alert": "Alert",
+        "critical": "Critical",
+        "error": "Error",
+        "warning": "Warning",
+        "notice": "Notice",
+        "info": "Info",
+        "debug": "Debug"
+      }
+    },
+    "actions": {
+      "title": "Actions",
+      "customise": "Choose {family} actions",
+      "rebootDisarmedOnly": "Reboot autopilot (only while disarmed)",
+      "modeItem": "Mode {mode}",
+      "modeHint": "Switch to this flight mode with one tap",
+      "editorTitle": "{family} actions",
+      "editorDescription": "Pick the items on the grid and their order. Reboot stays at the top right of the card.",
+      "hints": {
+        "takeoff": "Climb to the entered altitude (hold to confirm, armed only)",
+        "land": "Land where the vehicle is",
+        "hold": "Stop and hold position",
+        "rtl": "Return to launch",
+        "change_altitude": "Fly at a new altitude",
+        "change_speed": "Set a new target speed",
+        "force_arm": "Arm without pre-arm checks (hold to confirm, disarmed only)",
+        "arm": "Arm or disarm, with a confirmation",
+        "mode_list": "Every flight mode of this vehicle in one list",
+        "estop": "Force disarm while armed: hold for 1.5 s, not asked again",
+        "start_mission": "Start the mission on the vehicle from its first item (hold to confirm, armed only)"
+      },
+      "dialog": {
+        "takeoff": "Climbs to this altitude above home. Hold the button to take off.",
+        "change_altitude": "Flies at this altitude above home.",
+        "change_speed": "Sets the target speed for the current mode.",
+        "takeoffParam": "Plane takeoff climbs to the TKOFF_ALT parameter. Hold the button to take off."
+      },
+      "items": {
+        "arm": "Arm / Disarm",
+        "modeList": "Flight mode list"
+      },
+      "safetyWarning": {
+        "arm": "Without Arm / Disarm on the grid you cannot arm or disarm from the Live view.",
+        "estop": "Without the emergency stop on the grid there is no way to force disarm from the Live view, for example to stop the motors in flight."
+      }
+    },
+    "status": {
+      "noVehicle": "No vehicle",
+      "linkLost": "LINK LOST",
+      "armed": "ARMED · {mode}",
+      "disarmed": "DISARMED · {mode}"
+    },
+    "tiles": {
+      "altitude": "Altitude",
+      "groundSpeed": "Ground speed",
+      "gps": "GPS",
+      "ekf": "EKF",
+      "battery": "Battery",
+      "rcSignal": "RC signal",
+      "heading": "Heading",
+      "altMsl": "MSL {alt} {unit}",
+      "airspeed": "Airspeed",
+      "gsSub": "GS {speed} {unit}",
+      "climb": "Climb",
+      "gpsSub": "{sats} sats · HDOP {hdop}",
+      "gpsGlitch": "GPS glitch",
+      "batterySub": "{current} A · {remaining} %",
+      "rcSub": "{count} channels",
+      "home": "To home",
+      "throttle": "Throttle",
+      "wind": "Wind",
+      "windFrom": "From {deg}°",
+      "vibration": "Vibration",
+      "clipping": "Clipping {count}",
+      "waypoint": "Waypoint",
+      "wpDist": "{dist} {unit} to go",
+      "satellites": "Satellites",
+      "altitudeMsl": "Altitude MSL",
+      "terrain": "Above terrain",
+      "terrainSub": "Ground {alt} {unit} MSL",
+      "hdopSub": "HDOP {hdop}",
+      "gpsAccuracy": "GPS accuracy",
+      "vertAccSub": "Vertical {acc} {unit}",
+      "batteryRemaining": "Battery left",
+      "consumedSub": "{mah} mAh used",
+      "current": "Current",
+      "wpDistance": "To waypoint",
+      "bearingSub": "Bearing {deg}°",
+      "crossTrack": "Cross-track error",
+      "cpuLoad": "Autopilot load",
+      "unhealthy": "Unhealthy: {list}",
+      "boardVoltage": "Board voltage",
+      "servoSub": "Servo rail {volts} V"
+    },
+    "position": "Lat {lat} · Lon {lon}",
+    "gpsFix": {
+      "no_gps": "No GPS",
+      "no_fix": "No fix",
+      "fix2d": "2D fix",
+      "fix3d": "3D fix",
+      "dgps": "DGPS",
+      "rtk_float": "RTK float",
+      "rtk_fixed": "RTK fixed",
+      "static": "Static",
+      "ppp": "PPP"
+    },
+    "ekfState": {
+      "ok": "OK",
+      "warn": "Warning",
+      "bad": "Bad"
+    },
+    "family": {
+      "copter": "Copter",
+      "plane": "Plane",
+      "quad_plane": "QuadPlane",
+      "rover": "Rover and boat"
+    },
+    "customiseTiles": "Choose {family} tiles",
+    "tileEditor": {
+      "title": "{family} tiles",
+      "description": "Pick the values shown in the right panel and their order. Each vehicle type keeps its own set."
+    },
+    "tileHints": {
+      "altitude": "Height above home, with altitude above sea level",
+      "altitudeMsl": "Altitude above mean sea level",
+      "terrain": "Height above the ground below (needs terrain data)",
+      "groundSpeed": "Speed over the ground",
+      "airspeed": "Airspeed, with ground speed",
+      "climb": "Vertical speed",
+      "heading": "Compass heading",
+      "gps": "GPS fix, satellites and HDOP",
+      "satellites": "Satellites in use, with HDOP",
+      "gpsAccuracy": "Horizontal and vertical GPS accuracy",
+      "ekf": "Health of the position estimate",
+      "battery": "Voltage, current and charge left",
+      "batteryRemaining": "Charge left and capacity used",
+      "current": "Battery current",
+      "rcSignal": "RC receiver signal strength",
+      "home": "Distance to the home position",
+      "throttle": "Throttle output",
+      "wind": "Estimated wind speed and direction",
+      "vibration": "Highest vibration axis and clipping count",
+      "waypoint": "Current mission item and distance to it",
+      "wpDistance": "Distance and bearing to the target",
+      "crossTrack": "Distance off the planned track",
+      "cpuLoad": "Autopilot CPU load and sensors reported unhealthy",
+      "boardVoltage": "Flight controller and servo rail voltage"
+    }
+  },
+  "plan": {
+    "title": "Plan",
+    "lists": {
+      "mission": "Mission",
+      "fence": "Fence",
+      "rally": "Rally points"
+    },
+    "commands": {
+      "waypoint": "Waypoint",
+      "splineWaypoint": "Spline waypoint",
+      "takeoff": "Takeoff",
+      "vtolTakeoff": "VTOL takeoff",
+      "loiterUnlim": "Loiter (forever)",
+      "loiterTurns": "Loiter turns",
+      "loiterTime": "Loiter time",
+      "loiterToAlt": "Loiter to altitude",
+      "rtl": "Return to launch",
+      "land": "Land",
+      "vtolLand": "VTOL land",
+      "delay": "Delay",
+      "conditionDelay": "Wait (condition)",
+      "conditionYaw": "Turn to heading",
+      "doJump": "Jump",
+      "doChangeSpeed": "Change speed",
+      "doSetRoi": "Point camera at (ROI)",
+      "doSetServo": "Set servo",
+      "doSetRelay": "Set relay",
+      "doSetCamTriggDist": "Camera trigger distance",
+      "doLandStart": "Landing sequence start",
+      "doVtolTransition": "VTOL transition",
+      "home": "Home",
+      "unknown": "Command {id}",
+      "fenceReturn": "Fence return point",
+      "fencePolygonInclusion": "Keep-in vertex",
+      "fencePolygonExclusion": "Keep-out vertex",
+      "fenceCircleInclusion": "Keep-in circle",
+      "fenceCircleExclusion": "Keep-out circle",
+      "rallyPoint": "Rally point"
+    },
+    "params": {
+      "holdTime": "Hold time",
+      "acceptRadius": "Acceptance radius",
+      "passRadius": "Pass radius",
+      "minPitch": "Minimum pitch",
+      "loiterRadius": "Loiter radius",
+      "turns": "Turns",
+      "loiterTime": "Loiter time",
+      "delay": "Delay",
+      "heading": "Heading",
+      "yawRate": "Turn rate",
+      "direction": "Direction",
+      "yawReference": "Heading is",
+      "jumpTarget": "Jump to item",
+      "repeat": "Repeat",
+      "speedType": "Speed type",
+      "speed": "Speed",
+      "throttle": "Throttle",
+      "servo": "Servo output",
+      "pwm": "PWM",
+      "relay": "Relay",
+      "relayState": "State",
+      "triggerDistance": "Trigger distance",
+      "vtolState": "Fly as",
+      "altitude": "Altitude",
+      "frame": "Altitude reference",
+      "radius": "Radius",
+      "latitude": "Latitude",
+      "longitude": "Longitude"
+    },
+    "choices": {
+      "clockwise": "Clockwise",
+      "counterClockwise": "Counter-clockwise",
+      "absolute": "Absolute",
+      "relative": "Relative to current",
+      "airspeed": "Airspeed",
+      "groundspeed": "Groundspeed",
+      "off": "Off",
+      "on": "On",
+      "multicopter": "Multicopter",
+      "fixedWing": "Fixed wing"
+    },
+    "frames": {
+      "relative": "Above home",
+      "amsl": "Above sea level",
+      "terrain": "Above terrain",
+      "mission": "—"
+    },
+    "error": {
+      "no_vehicle": "No vehicle connected.",
+      "no_link": "The link to the vehicle is down.",
+      "replay": "A replay can't take part in a transfer.",
+      "busy": "Another transfer with this vehicle is still running.",
+      "timed_out": "The vehicle stopped answering.",
+      "timed_out_item": "The vehicle stopped answering at item {seq}.",
+      "cancelled": "Cancelled.",
+      "link_lost": "The link closed during the transfer.",
+      "verify_count": "Read-back check failed: {uploaded} items sent, {read} read back.",
+      "verify_item": "Read-back check failed: item {seq} differs from what was sent.",
+      "unknown_command": "Item {seq} has command {command}, which this app can't send.",
+      "missing_param": "Nothing was sent: item {seq} has no value for param {param}, which the vehicle needs.",
+      "clear_refused": "The vehicle refused to clear its mission. ArduPilot doesn't clear a mission while flying it: switch to another mode first."
+    },
+    "rejection": {
+      "error": "The vehicle refused the list.",
+      "unsupported_frame": "The vehicle doesn't support an altitude reference used.",
+      "unsupported": "The vehicle doesn't support a command used, or this list type.",
+      "no_space": "The list is too long for the vehicle.",
+      "invalid": "A value is out of range.",
+      "invalid_param": "Param {param} of an item is out of range.",
+      "invalid_sequence": "Items arrived out of order.",
+      "denied": "The vehicle doesn't accept lists from this ground station now.",
+      "operation_cancelled": "The vehicle cancelled the transfer."
+    },
+    "toast": {
+      "read": "{what} read from the vehicle: {count} items",
+      "readFailed": "Couldn't read the {what}",
+      "written": "{what} written and checked: {count} items",
+      "writtenWithDifferences": "{what} written: {count} items, some values stored differently",
+      "difference": "item {seq} param {param}: {sent} → {stored}",
+      "writeFailed": "Couldn't write the {what}",
+      "imported": "Loaded {file}",
+      "importFailed": "Couldn't load {file}",
+      "exported": "Saved {file}",
+      "exportFailed": "Couldn't save the file"
+    },
+    "file": {
+      "importTitle": "Open a mission file",
+      "exportTitle": "Save the plan",
+      "filterName": "Mission files",
+      "defaultName": {
+        "mission": "mission",
+        "fence": "fence",
+        "rally": "rally"
+      }
+    },
+    "fileError": {
+      "unknown_format": "Not a mission file this app reads (.waypoints or .plan).",
+      "bad_line": "Line {line} can't be read.",
+      "bad_json": "The plan file is damaged: {message}",
+      "unsupported_frame": "An item uses altitude reference {frame}, which isn't supported.",
+      "mixed_types": "The file mixes mission, fence and rally items."
+    },
+    "emptyTitle": "Nothing planned yet",
+    "emptyDescription": "Click the map to add items, or read the list from the vehicle.",
+    "listChoice": "List to edit",
+    "read": "Read",
+    "write": "Write",
+    "import": "Open a file",
+    "export": "Save to a file",
+    "exportPlan": "Plan file (.plan): all lists",
+    "exportWaypoints": "{what} only (.waypoints)",
+    "undo": "Undo",
+    "redo": "Redo",
+    "clear": "Clear the {what}",
+    "cancelTransfer": "Cancel the transfer",
+    "insertCommand": "Insert a command…",
+    "undoPoint": "Remove the last point",
+    "finishPolygon": "Finish",
+    "rallyNote": "The vehicle stores rally altitudes in whole metres.",
+    "status": {
+      "upload": "Writing the {what} {progress}",
+      "download": "Reading the {what} {progress}",
+      "verify": "Checking the {what} {progress}",
+      "progress": "{done} of {total}",
+      "noVehicle": "No vehicle connected. You can still plan and save to a file.",
+      "matches": "Same as on the vehicle.",
+      "differs": "Changed since the last read or write. Write to send it to the vehicle.",
+      "unknown": "Not compared with the vehicle yet. Read or write to compare."
+    },
+    "armedWrite": {
+      "title": "Write the {what} while armed?",
+      "description": "Vehicle {system} is armed. If it is in AUTO, it follows the new {what} at once.",
+      "confirm": "Hold to write"
+    },
+    "clearConfirm": {
+      "title": "Clear the {what}?",
+      "description": "This only clears the editor. Undo brings it back; the vehicle keeps its copy until you write.",
+      "confirm": "Clear"
+    },
+    "empty": {
+      "mission": "Click the map to add waypoints. Home is added first.",
+      "fence": "Pick a fence tool on the right, then draw on the map.",
+      "rally": "Click the map to add rally points."
+    },
+    "list": {
+      "altitude": "{value} {unit} {frame}",
+      "plannedHome": "Planned home; the vehicle uses its own",
+      "jump": "to {target}, {repeat}×",
+      "seconds": "{value} s",
+      "servo": "servo {servo} → {pwm} µs",
+      "vertices": "{count} vertices",
+      "radius": "radius {value} {unit}",
+      "current": "Now",
+      "positionOnly": "Position only"
+    },
+    "stats": {
+      "distance": "Distance",
+      "time": "Time",
+      "battery": "Battery",
+      "items": "Items",
+      "endlessMark": "+",
+      "endless": "The mission ends in a loiter or loop that doesn't end; figures are up to there."
+    },
+    "editor": {
+      "item": "Item {seq}",
+      "command": "Command",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "delete": "Delete",
+      "homeNote": "ArduPilot replaces item 0 with the vehicle's home. It is kept for files and statistics.",
+      "noneTitle": "Nothing selected",
+      "noneDescription": "Select an item in the list or on the map to edit it."
+    },
+    "tools": {
+      "label": "Map tools",
+      "waypoint": "Add waypoints",
+      "survey": "Survey an area",
+      "polygonIn": "Draw a keep-in polygon",
+      "polygonOut": "Draw a keep-out polygon",
+      "circleIn": "Place a keep-in circle",
+      "circleOut": "Place a keep-out circle",
+      "returnPoint": "Place the fence return point",
+      "rallyPoint": "Add rally points"
+    },
+    "hint": {
+      "mission": "Click the map to add a waypoint after the selected item. Drag markers to move them.",
+      "rally": "Click the map to add a rally point. Drag markers to move them.",
+      "fence": "Pick a tool to draw. Click a marker to select its shape; drag to move it.",
+      "polygon": "Click the map to add points ({count} so far, 3 at least); drag pins to adjust, then Finish.",
+      "survey": "Click the map to outline the area ({count} points so far, 3 at least); drag pins to adjust.",
+      "placeOnce": "Click the map to place it."
+    },
+    "fence": {
+      "keepInPolygon": "Keep-in polygon",
+      "keepOutPolygon": "Keep-out polygon",
+      "keepInCircle": "Keep-in circle",
+      "keepOutCircle": "Keep-out circle",
+      "deleteVertex": "Delete the selected vertex",
+      "deleteShape": "Delete the shape",
+      "polygonNote": "Drag points on the map, or click a hollow dot between two points to add one. A polygon needs 3 points at least.",
+      "returnNote": "ArduPilot stores only the position. On a breach Plane flies here at FENCE_RETALT; Copter and Rover don't use it.",
+      "addVertexHere": "Add a vertex here"
+    },
+    "survey": {
+      "spacing": "Line spacing",
+      "angle": "Line direction",
+      "overshoot": "Overshoot",
+      "lines": "Passes",
+      "length": "Path length",
+      "add": "Add waypoints",
+      "tooDense": "More than {max} lines: widen the spacing."
+    },
+    "marker": {
+      "rally": "R",
+      "fenceReturn": "F",
+      "item": "Item {seq}",
+      "draftPoint": "Point {n}: drag to move"
+    },
+    "paramHints": {
+      "throttle": "−1 keeps the current throttle.",
+      "speed": "−1 keeps the current speed.",
+      "repeat": "−1 repeats forever.",
+      "loiterRadius": "0 uses WP_LOITER_RAD (Plane). Negative circles counter-clockwise."
+    },
+    "points": {
+      "select": "Select point {n}",
+      "lat": "Latitude of point {n}",
+      "lon": "Longitude of point {n}",
+      "remove": "Remove point {n}",
+      "insertAfter": "Add a point after {n}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "navAriaLabel": "Settings categories",
+    "backToLive": "Back to Live",
+    "backToPlan": "Back to Plan",
+    "placeholderTitle": "Not built yet",
+    "placeholderDescription": "This page arrives in milestone {milestone}.",
+    "loadFailed": "Couldn't load your settings. Defaults are in use.",
+    "saveFailed": "Couldn't save your settings",
+    "categories": {
+      "firstSetup": {
+        "title": "First setup",
+        "description": "Step by step from a new multicopter to its first hover."
+      },
+      "connection": {
+        "title": "Connection and links",
+        "description": "Links to vehicles, saved connections, forwarding to other tools and telemetry recording."
+      },
+      "parameters": {
+        "title": "Parameters",
+        "description": "Every vehicle parameter: browse, search and save to a file."
+      },
+      "flightController": {
+        "title": "Flight Controller",
+        "description": "Frame, motors, radio, ports, tuning, OSD, EKF and failsafes of the connected flight controller."
+      },
+      "sensors": {
+        "title": "Sensors",
+        "description": "Health, IMU, compass, GPS and the other sensors of the connected flight controller."
+      },
+      "logs": {
+        "title": "Logs",
+        "description": "Flight logs on the vehicle and on this computer."
+      },
+      "firmware": {
+        "title": "Firmware",
+        "description": "Install or update ArduPilot firmware on a flight controller over USB."
+      },
+      "tools": {
+        "title": "Tools",
+        "description": "Look into the connection."
+      },
+      "preferences": {
+        "title": "Preferences",
+        "description": "Appearance, units, the map and how this ground station identifies itself."
+      }
+    },
+    "sections": {
+      "prearm": {
+        "title": "Pre-arm checks",
+        "description": "Whether the vehicle is ready to arm, and what stops it."
+      },
+      "frame": {
+        "title": "Frame and vehicle",
+        "description": "Choose the frame class and type that match the vehicle."
+      },
+      "calibration": {
+        "title": "Calibration",
+        "description": "Accelerometer, compass, level horizon and gyro calibration."
+      },
+      "failsafe": {
+        "title": "Failsafe",
+        "description": "What the vehicle does when it loses the radio, the GCS or battery."
+      },
+      "power": {
+        "title": "Battery and power",
+        "description": "Battery monitor, capacity and voltage thresholds."
+      },
+      "outputs": {
+        "title": "Outputs and motors",
+        "description": "Servo and motor output functions, motor test and ESC calibration."
+      },
+      "sensors": {
+        "title": "Sensors and GPS",
+        "description": "Live sensor health, GPS, EKF, vibration and board power."
+      }
+    },
+    "linkLost": {
+      "title": "Link lost",
+      "detail": "Old values are shown until the vehicle answers."
+    },
+    "reboot": {
+      "title": "Reboot needed for {count} change | Reboot needed for {count} changes"
+    },
+    "tabs": {
+      "frame": {
+        "title": "Frame Type",
+        "description": "Frame class and motor layout."
+      },
+      "motors": {
+        "title": "Motors",
+        "description": "ESC protocol, output mapping and motor test."
+      },
+      "rcInput": {
+        "title": "RC Input",
+        "description": "Radio channels, calibration, flight modes and channel functions."
+      },
+      "ports": {
+        "title": "Ports",
+        "description": "Protocol and baud rate of each serial port."
+      },
+      "pidTuning": {
+        "title": "PID Tuning",
+        "description": "Initial tune and the rate, angle and position controllers."
+      },
+      "osd": {
+        "title": "OSD",
+        "description": "On-screen display screens and item layout."
+      },
+      "ekf": {
+        "title": "EKF",
+        "description": "Position, velocity and yaw sources for the EKF."
+      },
+      "other": {
+        "title": "Other",
+        "description": "Battery monitor, battery failsafe, return to launch and RC/GCS failsafes."
+      },
+      "health": {
+        "title": "Health",
+        "description": "Pre-arm checks and sensor health."
+      },
+      "imu": {
+        "title": "IMU",
+        "description": "Live accelerometer and gyro data, orientation and calibration."
+      },
+      "compass": {
+        "title": "Compass",
+        "description": "Live magnetometer data, compass use and calibration."
+      },
+      "gps": {
+        "title": "GPS",
+        "description": "GPS settings, fix quality and position."
+      },
+      "vision": {
+        "title": "External Vision",
+        "description": "Visual odometry backend and its offsets and noise."
+      },
+      "opticalFlow": {
+        "title": "Optical Flow",
+        "description": "Flow sensor settings and live flow data."
+      },
+      "rangefinder": {
+        "title": "Rangefinder",
+        "description": "Rangefinder settings and live distance."
+      },
+      "hwId": {
+        "title": "HW ID",
+        "description": "Detected sensors and their device identifiers."
+      },
+      "mavlinkInspector": {
+        "title": "MAVLink Inspector",
+        "description": "Every message on your links: who sends it, how often, and what it says."
+      },
+      "vehicleLogs": {
+        "title": "Vehicle Logs",
+        "description": "Flight logs stored on the vehicle."
+      },
+      "savedLogs": {
+        "title": "Saved Logs",
+        "description": "Downloaded flight logs and telemetry recordings on this computer. Open one to plot and replay it."
+      },
+      "files": {
+        "title": "Files",
+        "description": "Files on the vehicle's card: scripts, logs, terrain and settings."
+      },
+      "general": {
+        "title": "General",
+        "description": "Appearance, units and how this ground station identifies itself."
+      },
+      "map": {
+        "title": "Map",
+        "description": "The base map, areas for use without internet, and your own tile source."
+      },
+      "about": {
+        "title": "About",
+        "description": "Version, licence and the work of others in this app."
+      },
+      "firstSetup": {
+        "overview": {
+          "title": "Overview",
+          "description": "Step by step from a new multicopter to its first hover."
+        },
+        "frame": {
+          "title": "Frame",
+          "description": "The frame, the motor layout and how the flight controller is mounted."
+        },
+        "accel": {
+          "title": "Accelerometer",
+          "description": "Calibrate the accelerometer in six positions, then set level."
+        },
+        "receiver": {
+          "title": "Receiver",
+          "description": "Connect the radio receiver, then check and calibrate the channels."
+        },
+        "modes": {
+          "title": "Modes and switches",
+          "description": "Flight modes, the arm switch and the motor emergency stop."
+        },
+        "motors": {
+          "title": "Motors and ESCs",
+          "description": "Set up the ESCs, then check the order and direction of the motors."
+        },
+        "battery": {
+          "title": "Battery and start values",
+          "description": "Measure the battery, then work out safe values for an untuned drone."
+        },
+        "failsafes": {
+          "title": "Failsafes",
+          "description": "What the drone does when it loses the radio, the link or the battery."
+        },
+        "compass": {
+          "title": "Compass and GPS",
+          "description": "Calibrate the compass outdoors and wait for a GPS fix."
+        },
+        "ready": {
+          "title": "Ready to fly",
+          "description": "The last checks, and what to do in the first hover."
+        },
+        "quicktune": {
+          "title": "QuickTune",
+          "description": "Let the drone find better tuning gains in a short flight. Optional."
+        }
+      }
+    }
+  },
+  "preferences": {
+    "appearance": "Appearance",
+    "theme": {
+      "label": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "units": {
+      "label": "Units",
+      "metric": "Metric",
+      "imperial": "Imperial",
+      "hint": "Only changes how values are shown. The vehicle always works in metric."
+    },
+    "mavlink": "MAVLink",
+    "sysid": {
+      "label": "GCS system ID",
+      "hint": "ArduPilot only accepts RC overrides and failsafe resets from SYSID_MYGCS (default 255). Takes effect on the next connection.",
+      "invalid": "Enter a whole number from 1 to 255."
+    },
+    "map": {
+      "layer": "Base layer",
+      "layerHint": "Tiles you have viewed stay on the disk and show again offline. Where one is missing, the map falls back to the offline map.",
+      "custom": {
+        "title": "Custom tile source",
+        "hint": "An XYZ raster source, for example your own tile server or a provider you hold a key for. Use only sources whose terms allow it.",
+        "name": "Name",
+        "url": "URL template",
+        "attribution": "Attribution",
+        "maxZoom": "Max zoom",
+        "cache": "Keep tiles on disk",
+        "cacheHint": "Turn off if the provider's terms don't allow caching.",
+        "remove": "Remove source",
+        "nameRequired": "Enter a name.",
+        "urlInvalid": "Use an http(s) URL with {z}, {x} and {y}.",
+        "attributionRequired": "The source's attribution is required.",
+        "maxZoomInvalid": "Enter a whole number from 1 to {max}."
+      },
+      "cache": "Tile cache",
+      "cacheSize": "Cache size",
+      "cacheSizeInvalid": "Enter {min} to {max} MB.",
+      "cacheUsage": "{mb} MB in {files} tiles",
+      "cacheHint": "When the cache is full, the tiles used longest ago are removed first.",
+      "clearCache": "Clear cache",
+      "cacheCleared": "Tile cache cleared",
+      "cacheClearFailed": "Couldn't clear the tile cache",
+      "clearDialog": {
+        "title": "Clear the tile cache?",
+        "description": "Every stored map tile is deleted. Areas you have not viewed again will need a connection to load."
+      }
+    },
+    "guide": {
+      "title": "First steps",
+      "hint": "The short guide from the first start: connect, check the vehicle, find your way around. Not available while a vehicle is armed.",
+      "open": "Open the guide",
+      "safety": "Read the safety notice"
+    },
+    "about": {
+      "name": "DroneSail GCS",
+      "version": "Version {version}",
+      "copyright": "Copyright (C) 2026 Pavel Mužík",
+      "licence": "DroneSail GCS is free software: you can use, change and share it under the GNU General Public License, version 3 or any later version. It comes with ABSOLUTELY NO WARRANTY.",
+      "source": "Source code",
+      "readLicence": "Read the licence",
+      "licenceTitle": "GNU General Public License, version 3",
+      "thanks": {
+        "title": "Thanks",
+        "centre": "Built and tested with the help of the Drone Research Center at Brno University of Technology, which the author is part of."
+      },
+      "data": {
+        "title": "Data in the app",
+        "params": "Parameter descriptions",
+        "paramsBy": "ArduPilot, GPL-3.0",
+        "map": "Offline world map",
+        "mapBy": "© OpenStreetMap contributors, ODbL; made with Protomaps",
+        "maps": "Maps loaded from the internet name their source on the map."
+      },
+      "packages": {
+        "title": "Open-source packages",
+        "hint": "The app contains these packages. Choose one to read its licence.",
+        "search": "Search",
+        "count": "{shown} of {total}",
+        "none": "No package matches.",
+        "failed": "The list couldn't be loaded."
+      }
+    }
+  },
+  "vehicle": {
+    "class": {
+      "copter": "Copter",
+      "plane": "Plane",
+      "quad_plane": "QuadPlane",
+      "rover": "Rover",
+      "boat": "Boat",
+      "sub": "Sub",
+      "other": "Vehicle"
+    },
+    "armed": "ARMED",
+    "disarmed": "Disarmed",
+    "systemId": "sys {id}"
+  },
+  "connectionPage": {
+    "links": "Active links",
+    "linksHint": "You can keep several links to the same vehicle, for example a radio plus an IP link as a backup. Commands go out on the link that heard the vehicle last.",
+    "addLink": "Add a link",
+    "addLinkButton": "Add link",
+    "tlog": "Telemetry logs",
+    "recordTlogs": "Record telemetry logs",
+    "recordTlogsHint": "Saves every session as a .tlog file in your Documents folder, for replay and analysis in other tools.",
+    "sitl": "Simulator (SITL)",
+    "sitlDir": "ArduPilot folder",
+    "sitlDirHint": "An ArduPilot checkout with a SITL build in build/sitl/bin. Leave empty to search the usual places.",
+    "sitlFound": "Found: {dir}",
+    "sitlFoundVehicles": "Built: {vehicles}",
+    "sitlNotFound": "No SITL build found.",
+    "sitlDirSave": "Use folder"
+  },
+  "units": {
+    "m": "m",
+    "ft": "ft",
+    "mps": "m/s",
+    "mph": "mph",
+    "ftps": "ft/s",
+    "km": "km",
+    "mi": "mi",
+    "v": "V",
+    "mps2": "m/s²",
+    "mb": "MB",
+    "a": "A",
+    "s": "s",
+    "deg": "°",
+    "us": "µs",
+    "degps": "°/s",
+    "ut": "µT"
+  },
+  "flight": {
+    "mode": "Flight mode",
+    "noMode": "Unknown mode",
+    "takeoffAlt": "Takeoff altitude",
+    "takeoffParam": "Climbs to TKOFF_ALT (parameter).",
+    "holdTakeoff": "Hold to take off",
+    "newAlt": "New altitude",
+    "newSpeed": "New speed",
+    "apply": "Set",
+    "action": {
+      "setMode": "Mode {mode}",
+      "arm": "Arm",
+      "disarm": "Disarm",
+      "takeoff": "Takeoff",
+      "land": "Land",
+      "hold": "Hold",
+      "rtl": "RTL",
+      "changeAltitude": "Change altitude",
+      "changeSpeed": "Change speed",
+      "forceArm": "Force arm",
+      "reboot": "Reboot autopilot",
+      "emergencyStop": "Emergency stop",
+      "flyTo": "Fly here",
+      "startMission": "Start mission"
+    },
+    "armDialog": {
+      "title": "Arm the vehicle?",
+      "description": "The motors can start spinning. Make sure the area around the vehicle is clear."
+    },
+    "disarmDialog": {
+      "title": "Disarm the vehicle?",
+      "description": "ArduPilot only disarms a vehicle that has landed. To stop the motors in the air, use the emergency stop."
+    },
+    "forceArmDialog": {
+      "title": "Force arm?",
+      "description": "Force arm skips ArduPilot's pre-arm checks. Use it only when you understand why a check fails and know it is safe. Hold to confirm."
+    },
+    "rebootDialog": {
+      "title": "Reboot the autopilot?",
+      "description": "The link drops for a few seconds while the autopilot restarts. Message rates are requested again when it comes back."
+    },
+    "estop": {
+      "label": "Hold: E-stop",
+      "planeLabel": "Hold: disarm – glide or fall"
+    },
+    "result": {
+      "error": "{action} failed",
+      "accepted": "{action}: accepted",
+      "rejected": "{action}: refused by the vehicle",
+      "rejectedDetail": "{command}: {result}",
+      "timedOut": "{action}: no answer from the vehicle",
+      "timedOutDetail": "{command} was not acknowledged. Check the link.",
+      "unavailable": "{action} not sent"
+    },
+    "rejection": {
+      "temporarily_rejected": "temporarily refused, try again",
+      "denied": "denied",
+      "unsupported": "not supported",
+      "failed": "failed",
+      "cancelled": "cancelled",
+      "command_long_only": "COMMAND_LONG only",
+      "command_int_only": "COMMAND_INT only",
+      "unsupported_frame": "frame not supported",
+      "not_in_control": "another GCS is in control"
+    },
+    "unavailable": {
+      "no_vehicle": "No vehicle connected.",
+      "no_link": "The link to the vehicle is down.",
+      "replay": "A replay can't be commanded.",
+      "not_armed": "Arm the vehicle first.",
+      "armed": "Disarm the vehicle first.",
+      "not_supported": "This vehicle type doesn't support it.",
+      "no_position": "The vehicle has no position yet.",
+      "out_of_range": "A value is outside the allowed range.",
+      "motor_test_running": "A motor test is still running. Stop it first.",
+      "motor_test_ended": "The motor test is already over.",
+      "calibrating": "A calibration is running. Finish or stop it first.",
+      "calibration_moved": "The calibration has moved on. Follow the step shown now.",
+      "no_mission": "The vehicle has no mission. Write one in Plan first."
+    }
+  },
+  "layoutEditor": {
+    "shown": "Shown ({count})",
+    "available": "Available",
+    "noneShown": "Nothing shown. Add items from the list.",
+    "allShown": "Everything is shown.",
+    "moveUp": "Move {item} up",
+    "moveDown": "Move {item} down",
+    "remove": "Remove {item}",
+    "reset": "Reset to default"
+  },
+  "params": {
+    "download": "Download parameters",
+    "export": "Save as .param",
+    "exportTitle": "Save parameters",
+    "exportStem": "vehicle-{sysid}",
+    "search": "Search parameters",
+    "searchPlaceholder": "Name, e.g. ATC_RAT or BATT",
+    "filter": {
+      "label": "Show",
+      "all": "All",
+      "changed": "Changed",
+      "file": "Differs from file"
+    },
+    "groups": {
+      "label": "Parameter groups",
+      "all": "All",
+      "changed": "{count} changed from default",
+      "favourites": "Starred"
+    },
+    "table": {
+      "label": "Parameters",
+      "name": "Name",
+      "value": "Value",
+      "default": "Default",
+      "changed": "changed from default",
+      "empty": "No parameters yet.",
+      "noMatch": "No parameter name contains “{search}”.",
+      "noneChanged": "Every parameter here is at its default.",
+      "star": "Star {name}",
+      "unstar": "Remove the star from {name}",
+      "file": "File",
+      "notInFile": "not in the file",
+      "noneDiffer": "Every value matches the file.",
+      "noFavourites": "No starred parameters yet. Star one with the button at the start of its row.",
+      "actions": "Write"
+    },
+    "progress": {
+      "ftp": "Reading the parameter file…",
+      "list": "Receiving parameters: {done} of {total}",
+      "listStart": "Asking for parameters…"
+    },
+    "summary": {
+      "count": "{count} parameters",
+      "changed": "{count} changed from default",
+      "stale": "Vehicle not heard: values may be out of date"
+    },
+    "source": {
+      "ftp": "Read as one file in {duration}",
+      "list": "Read one by one in {duration}"
+    },
+    "duration": {
+      "ms": "{ms} ms",
+      "s": "{s} s"
+    },
+    "empty": {
+      "noVehicleTitle": "No vehicle connected",
+      "noVehicle": "Connect a vehicle to see its parameters.",
+      "notLoadedTitle": "Parameters not downloaded",
+      "notLoaded": "Download them to browse and save them.",
+      "downloadingTitle": "Downloading parameters",
+      "downloading": "The list appears here when the download finishes."
+    },
+    "toast": {
+      "downloaded": "{count} parameters downloaded",
+      "downloadFailed": "Parameters not downloaded",
+      "exported": "Saved {count} parameters to {file}",
+      "exportFailed": "Parameters not saved",
+      "written": "{name} set to {value}",
+      "writeFailed": "{name} not written"
+    },
+    "error": {
+      "no_vehicle": "No vehicle is connected.",
+      "no_link": "The vehicle is not heard on any link.",
+      "replay": "A replayed log cannot be asked for parameters.",
+      "busy": "A download is already running.",
+      "not_loaded": "Download the parameters first.",
+      "timed_out": "The vehicle stopped answering after {received} of {total} parameters.",
+      "timed_out_unknown": "The vehicle did not answer.",
+      "link_lost": "The link closed during the download.",
+      "cancelled": "The download was cancelled.",
+      "unknown_param": "The vehicle has no parameter of that name.",
+      "invalid_value": "The value does not fit the parameter.",
+      "denied": "The vehicle refused the change.",
+      "rejected": "The vehicle kept {value}.",
+      "no_reply": "The vehicle did not confirm the value.",
+      "armed": "The vehicle has just armed, so this was not written."
+    },
+    "compare": {
+      "button": "Compare file",
+      "openTitle": "Open a parameter file to compare",
+      "openFailed": "Parameter file not opened",
+      "noEntries": "The file holds no parameters.",
+      "skipped": "{count} lines skipped",
+      "skippedLines": "Not parameters: lines {lines}",
+      "close": "Stop comparing",
+      "summary": "{count} differ",
+      "fileOnly": "{count} only in the file",
+      "file": "Compared with {file}"
+    },
+    "edit": {
+      "writing": "Writing and checking…",
+      "readOnly": "Read-only: the vehicle does not accept changes to it.",
+      "rebootNote": "Takes effect after a reboot.",
+      "problem": {
+        "empty": "Enter a value.",
+        "not_number": "Not a number.",
+        "not_finite": "Not a number.",
+        "not_integer": "Whole numbers only.",
+        "type_range": "Must be between {min} and {max}.",
+        "ambiguous": "Ambiguous comma: use a dot for decimals and no thousands separators.",
+        "underflow": "Too small to store: the vehicle would keep 0.",
+        "not_exact": "Too large to send exactly: MAVLink carries values as 32-bit floats."
+      },
+      "warn": {
+        "outOfRange": "Outside the documented range, {min} to {max}.",
+        "notAnOption": "Not one of the documented options.",
+        "unknownBits": "Sets bits that have no documented meaning."
+      },
+      "change": "changes to"
+    },
+    "reboot": {
+      "button": "Reboot to apply {count} changes",
+      "disarmedOnly": "Reboot only while disarmed",
+      "dialog": "{names}: the new values take effect after the reboot.",
+      "toast": "Takes effect after a reboot.",
+      "short": "Reboot"
+    },
+    "meta": {
+      "shipped": "Descriptions: {vehicle} {version} (shipped)",
+      "cached": "Descriptions: {vehicle} {version}",
+      "mismatch": "vehicle runs {firmware}",
+      "get": "Get {version}",
+      "downloaded": "Descriptions for {version} downloaded",
+      "downloadFailed": "Descriptions not downloaded",
+      "dev": "dev build",
+      "none": "No descriptions",
+      "vehicle": {
+        "copter": "Copter",
+        "plane": "Plane",
+        "rover": "Rover",
+        "sub": "Sub"
+      },
+      "error": {
+        "no_vehicle": "No vehicle is connected.",
+        "unsupported_vehicle": "ArduPilot publishes no descriptions for this vehicle.",
+        "unknown_firmware": "The vehicle has not reported its firmware version yet.",
+        "not_published": "No descriptions are published for {version}.",
+        "network": "Download failed: {message}",
+        "invalid": "The file is not ArduPilot parameter metadata: {message}"
+      }
+    },
+    "row": {
+      "valueOf": "Value of {name}",
+      "showOptions": "Show options",
+      "noOption": "No option matches.",
+      "write": "Write",
+      "hold": "Hold",
+      "cancel": "Undo the change to {name}",
+      "armed": "Armed: hold to write",
+      "useFile": "Use the file value, {value}",
+      "choose": "Pick one of {count} options"
+    },
+    "refreshFailed": "Could not read the latest values; showing the list read before."
+  },
+  "setup": {
+    "noVehicleTitle": "No vehicle connected",
+    "stale": "Not updated: values may be out of date",
+    "waiting": "Waiting for the vehicle to report this.",
+    "prearm": {
+      "noVehicle": "Connect a vehicle to see whether it is ready to arm.",
+      "checkNow": "Check now",
+      "checkNowHint": "Asks the vehicle to run its pre-arm checks now. It never arms.",
+      "state": {
+        "passing": "Ready to arm",
+        "failing": "Not ready to arm",
+        "checks_disabled": "Arming checks off",
+        "armed": "Armed",
+        "unknown": "Pre-arm result unknown",
+        "waiting": "Waiting for status",
+        "rechecking": "Checking again",
+        "link_lost": "Link lost"
+      },
+      "stateDetail": {
+        "passing": "Every enabled pre-arm check passes.",
+        "failing": "The vehicle refuses to arm until the reasons below are fixed.",
+        "checks_disabled": "Every arming check is turned off on the vehicle, so it arms without checking anything.",
+        "armed": "Pre-arm checks run only while the vehicle is disarmed.",
+        "unknown": "This vehicle does not report a pre-arm result in SYS_STATUS. Its reasons still show below.",
+        "waiting": "No SYS_STATUS from the vehicle yet.",
+        "rechecking": "The arming checks changed or the vehicle restarted. Waiting for its new result.",
+        "link_lost": "The vehicle is not heard. The last known result is shown."
+      },
+      "reasons": "Reasons from the vehicle",
+      "reportedAt": "Reported at {time}. The vehicle repeats them every 30 seconds.",
+      "noReasons": "No reasons received yet. Check now gets them at once.",
+      "sensors": "Unhealthy sensors"
+    },
+    "arming": {
+      "title": "Arming checks",
+      "description": "What the vehicle checks before it arms. Leave every check on for flying.",
+      "allOn": "Turn all on",
+      "allOff": "Turn all off",
+      "effect": {
+        "all": "Every check runs before arming.",
+        "none": "No optional check runs: the vehicle arms even when something is wrong.",
+        "one": "Not checked before arming: {name}.",
+        "some": "{count} checks are off and don't run before arming."
+      },
+      "result": {
+        "pass": "Passes",
+        "fail": "Fails",
+        "off": "Turned off",
+        "unknown": "Not known yet"
+      },
+      "legend": "Green: passes. Red: stops arming. Grey: turned off, or not known yet; Check now asks again. Some things, such as where the sticks are, are checked only when you arm.",
+      "always": "A few basic checks always run, even with all of these off.",
+      "unknown": "This vehicle has no setting for its arming checks.",
+      "checks": {
+        "baro": {
+          "name": "Barometer",
+          "hint": "Healthy, height agrees with the EKF"
+        },
+        "compass": {
+          "name": "Compass",
+          "hint": "Healthy, calibrated, no strong interference"
+        },
+        "gps": {
+          "name": "GPS lock",
+          "hint": "Good fix, if the flight mode needs one"
+        },
+        "ins": {
+          "name": "Accelerometer and gyro",
+          "hint": "Calibrated, healthy, agree with each other"
+        },
+        "parameters": {
+          "name": "Settings",
+          "hint": "Values are valid and fit together"
+        },
+        "rc": {
+          "name": "Radio control",
+          "hint": "Calibrated, throttle down, no failsafe"
+        },
+        "voltage": {
+          "name": "Board voltage",
+          "hint": "Supply of the flight controller"
+        },
+        "battery": {
+          "name": "Battery",
+          "hint": "Monitor works, charged enough"
+        },
+        "airspeed": {
+          "name": "Airspeed sensor",
+          "hint": "Healthy, if there is one"
+        },
+        "logging": {
+          "name": "Logging",
+          "hint": "The flight can be recorded"
+        },
+        "switch": {
+          "name": "Safety switch",
+          "hint": "Pressed, if there is one"
+        },
+        "gpsConfig": {
+          "name": "GPS configuration",
+          "hint": "The GPS took its settings"
+        },
+        "system": {
+          "name": "System",
+          "hint": "Storage, processor, scripts, terrain"
+        },
+        "mission": {
+          "name": "Mission",
+          "hint": "Has the items you require"
+        },
+        "rangefinder": {
+          "name": "Rangefinder",
+          "hint": "Connected and healthy"
+        },
+        "camera": {
+          "name": "Camera and gimbal",
+          "hint": "Ready, if fitted"
+        },
+        "auxAuth": {
+          "name": "Extra approval",
+          "hint": "A script or companion computer agrees"
+        },
+        "vision": {
+          "name": "Visual position",
+          "hint": "Camera tracking is healthy"
+        },
+        "fft": {
+          "name": "In-flight FFT",
+          "hint": "Vibration analysis works"
+        },
+        "osd": {
+          "name": "On-screen display",
+          "hint": "Its settings are valid"
+        }
+      }
+    },
+    "sensors": {
+      "noVehicle": "Connect a vehicle to see its sensors.",
+      "health": "Sensor health",
+      "load": "Autopilot load {pct} %",
+      "none": "The vehicle reports no sensors yet.",
+      "state": {
+        "healthy": "Healthy",
+        "unhealthy": "Unhealthy",
+        "disabled": "Disabled"
+      },
+      "gps": "GPS",
+      "fix": "Fix",
+      "satellites": "Satellites",
+      "hdop": "HDOP",
+      "vdop": "VDOP",
+      "hAcc": "Horizontal accuracy",
+      "vAcc": "Vertical accuracy",
+      "ekf": "EKF",
+      "variance": {
+        "velocity": "Velocity",
+        "posHoriz": "Horizontal position",
+        "posVert": "Vertical position",
+        "compass": "Compass",
+        "terrain": "Terrain altitude"
+      },
+      "varianceHint": "Variances: 0.5 or more is a warning, 0.8 or more is bad.",
+      "flags": "Estimates",
+      "flag": {
+        "attitude": "Attitude",
+        "velocity_horiz": "Horizontal velocity",
+        "velocity_vert": "Vertical velocity",
+        "pos_horiz_rel": "Relative position",
+        "pos_horiz_abs": "Absolute position",
+        "pos_vert_abs": "Absolute altitude",
+        "pos_vert_agl": "Height above ground",
+        "const_pos_mode": "Constant position mode",
+        "pred_pos_horiz_rel": "Predicted relative position",
+        "pred_pos_horiz_abs": "Predicted absolute position",
+        "uninitialized": "Not initialised",
+        "gps_glitching": "GPS glitch"
+      },
+      "vibration": "Vibration",
+      "axis": {
+        "x": "X axis",
+        "y": "Y axis",
+        "z": "Z axis"
+      },
+      "clipping": "Clipping, IMU {n}",
+      "power": "Power",
+      "board": "Board voltage",
+      "servo": "Servo rail voltage",
+      "names": {
+        "3D_GYRO": "Gyroscope",
+        "3D_ACCEL": "Accelerometer",
+        "3D_MAG": "Compass",
+        "ABSOLUTE_PRESSURE": "Barometer",
+        "DIFFERENTIAL_PRESSURE": "Airspeed sensor",
+        "GPS": "GPS",
+        "OPTICAL_FLOW": "Optical flow",
+        "VISION_POSITION": "Vision position",
+        "LASER_POSITION": "Rangefinder",
+        "EXTERNAL_GROUND_TRUTH": "External ground truth",
+        "ANGULAR_RATE_CONTROL": "Rate control",
+        "ATTITUDE_STABILIZATION": "Attitude control",
+        "YAW_POSITION": "Yaw control",
+        "Z_ALTITUDE_CONTROL": "Altitude control",
+        "XY_POSITION_CONTROL": "Position control",
+        "MOTOR_OUTPUTS": "Motor outputs",
+        "RC_RECEIVER": "RC receiver",
+        "3D_GYRO2": "Gyroscope 2",
+        "3D_ACCEL2": "Accelerometer 2",
+        "3D_MAG2": "Compass 2",
+        "GEOFENCE": "Geofence",
+        "AHRS": "AHRS",
+        "TERRAIN": "Terrain data",
+        "REVERSE_MOTOR": "Reverse motor",
+        "LOGGING": "Logging",
+        "BATTERY": "Battery",
+        "PROXIMITY": "Proximity sensor",
+        "SATCOM": "Satellite link",
+        "OBSTACLE_AVOIDANCE": "Obstacle avoidance",
+        "PROPULSION": "Propulsion",
+        "RECOVERY_SYSTEM": "Recovery system"
+      }
+    },
+    "radio": {
+      "noInput": "No RC input",
+      "noInputHint": "The vehicle reports no RC channels. Check that the receiver is bound and wired.",
+      "channel": "Channel {n}",
+      "role": {
+        "roll": "Roll",
+        "pitch": "Pitch",
+        "throttle": "Throttle",
+        "yaw": "Yaw",
+        "mode": "Mode switch"
+      },
+      "legend": "Shaded: calibrated range (RCn_MIN to RCn_MAX). Line: trim (RCn_TRIM)."
+    },
+    "modes": {
+      "notSupported": "This vehicle type has no flight-mode switch in ArduPilot.",
+      "noChannel": "No mode channel ({param} is 0). The switch selects no mode.",
+      "channelLabel": "Channel",
+      "channelHint": "RC input of the switch",
+      "slot": "Position {n}",
+      "here": "The switch is in this position",
+      "range": {
+        "low": "up to {to} µs",
+        "mid": "{from} to {to} µs",
+        "high": "{from} µs and up"
+      }
+    }
+  },
+  "sensors": {
+    "noVehicle": "Connect a vehicle to see its sensors.",
+    "stale": "No fresh data: the values shown are old.",
+    "yes": "Yes",
+    "no": "No",
+    "axis": {
+      "x": "X",
+      "y": "Y",
+      "z": "Z"
+    },
+    "chart": {
+      "waiting": "Waiting for data"
+    },
+    "errors": {
+      "streams": "Couldn't request sensor data from the vehicle"
+    },
+    "device": {
+      "i2c": "I2C bus {bus}, {address}",
+      "spi": "SPI bus {bus}, device {address}",
+      "dronecan": "DroneCAN bus {bus}, node {node}, sensor {sensor}",
+      "sitl": "Simulated (SITL)",
+      "unknownType": "Unknown type {type}",
+      "dronecanDevice": "DroneCAN sensor",
+      "bus": {
+        "unknown": "Unknown bus",
+        "i2c": "I2C",
+        "spi": "SPI",
+        "dronecan": "DroneCAN",
+        "sitl": "Simulated (SITL)",
+        "msp": "MSP",
+        "serial": "Serial",
+        "wspi": "WSPI"
+      }
+    },
+    "imu": {
+      "name": "IMU {n}",
+      "pick": "Inertial sensor",
+      "noData": "No data from this IMU",
+      "temperature": "Temperature {c} °C",
+      "noTemperature": "Temperature not reported",
+      "accel": "Accelerometer",
+      "accelHint": "Acceleration along the body axes. At rest, Z reads about −9.8 m/s² (gravity).",
+      "gyro": "Gyroscope",
+      "gyroHint": "Rotation rate around the body axes. At rest, all three stay near zero.",
+      "setup": "Setup",
+      "setupHint": "After turning the board, calibrate the accelerometer and level again."
+    },
+    "compass": {
+      "name": "Compass {n}",
+      "list": "Compasses",
+      "listHint": "Compasses the autopilot uses, in priority order.",
+      "col": {
+        "compass": "Compass",
+        "device": "Device",
+        "mounting": "Mounting",
+        "used": "Used",
+        "orientation": "Orientation",
+        "field": "Field"
+      },
+      "field": "Magnetic field",
+      "fieldHint": "Field along the body axes. Earth's field is about 25–65 µT.",
+      "pick": "Compass",
+      "setup": "All compasses",
+      "empty": "None fitted",
+      "settingsOf": "Compass {n} settings",
+      "settingsHint": "The orientation matters for an external compass."
+    },
+    "gps": {
+      "name": "GPS {n}",
+      "pick": "GPS receiver",
+      "live": "Live",
+      "noData": "No data from this GPS",
+      "secondOff": "GPS 2 is turned off.",
+      "fix": "Fix",
+      "satellites": "Satellites",
+      "satellitesUnit": "satellites",
+      "hdop": "HDOP",
+      "vdop": "VDOP",
+      "hAcc": "Horizontal accuracy",
+      "vAcc": "Vertical accuracy",
+      "trend": "Satellites",
+      "trendHint": "Satellites over the last 30 seconds.",
+      "scatter": "Position spread",
+      "scatterHint": "Each fix around their average. Standing still, this is the GPS noise.",
+      "scatterCaption": "{n} fixes · outer ring {r}",
+      "scatterLabel": "Position spread of {n} fixes, outer ring {r}",
+      "noFixes": "No position fix yet",
+      "north": "N",
+      "position": "Position",
+      "lat": "Latitude",
+      "lon": "Longitude",
+      "alt": "Altitude (MSL)",
+      "speed": "Ground speed",
+      "course": "Course",
+      "off": "Off",
+      "secondOffHint": "Set the type of GPS 2 below, then reboot the flight controller.",
+      "both": "All receivers",
+      "settingsOf": "GPS {n} settings"
+    },
+    "hwid": {
+      "needParams": "Parameters not downloaded",
+      "needParamsHint": "Download the parameters to see the sensor chips.",
+      "downloading": "Downloading parameters…",
+      "none": "No sensor IDs",
+      "noneHint": "The vehicle reports no device IDs.",
+      "group": "{name} ({count})",
+      "groups": {
+        "accel": "Accelerometers",
+        "gyro": "Gyroscopes",
+        "compass": "Compasses",
+        "baro": "Barometers",
+        "airspeed": "Airspeed sensors"
+      },
+      "col": {
+        "param": "Parameter",
+        "device": "Device",
+        "bus": "Bus",
+        "raw": "Raw ID"
+      }
+    },
+    "live": "Live",
+    "state": {
+      "healthy": "Healthy",
+      "unhealthy": "Unhealthy",
+      "disabled": "Disabled",
+      "unknown": "Not reported"
+    },
+    "gate": {
+      "title": "Sensor type",
+      "missing": "Not in this firmware",
+      "missingHint": "The vehicle has no {name}. Its firmware was built without this sensor.",
+      "off": "No sensor set up",
+      "offHint": "Set the type and the other settings appear here. The sensor itself works after a reboot.",
+      "unread": "Settings not read yet",
+      "unreadHint": "The sensor was turned on after the parameters were read.",
+      "read": "Read parameters"
+    },
+    "place": {
+      "title": "Position on the vehicle",
+      "hint": "From the centre of gravity: X forward, Y right, Z down."
+    },
+    "vision": {
+      "state": "Vision data",
+      "stateHint": "From the vehicle's sensor health. ArduPilot doesn't send back what it receives.",
+      "camera": "Camera",
+      "cameraHint": "How the camera is mounted and how late its data arrives.",
+      "trust": "Accuracy",
+      "trustHint": "How far the EKF trusts the camera. To fly on it, also set the EKF source to ExternalNav."
+    },
+    "flow": {
+      "state": "Sensor",
+      "noData": "No data from the sensor",
+      "quality": "Quality",
+      "qualityHint": "0 is worst, 255 is best",
+      "height": "Height above ground",
+      "heightHint": "The vehicle's own estimate",
+      "seen": "Flow",
+      "seenHint": "Rotation rate the sensor sees, tilting included.",
+      "moved": "Flow without tilting",
+      "movedHint": "What is left is movement over the ground. Tilting in place, it stays near zero.",
+      "setup": "Setup",
+      "setupHint": "If tilting in place moves the second chart, correct the scale factors."
+    },
+    "range": {
+      "pick": "Rangefinder",
+      "noneSet": "None set up",
+      "set": "Set up: {list}",
+      "distance": "Distance",
+      "noData": "No data from this rangefinder",
+      "invalid": "The sensor says the reading is invalid",
+      "outside": "Out of range, not used",
+      "inside": "In range",
+      "span": "Range",
+      "spanHint": "Readings outside it are not used",
+      "quality": "Signal quality",
+      "qualityHint": "Not every sensor reports it",
+      "facing": "Facing",
+      "facingHint": "For height above ground: down",
+      "chart": "Distance",
+      "chartHint": "The last 30 seconds.",
+      "setup": "Rangefinder {n}",
+      "filter": "Height filter (all rangefinders)",
+      "driver": "Driver settings",
+      "driverHint": "Which of these matter depends on the sensor type."
+    },
+    "calibration": {
+      "lost": "No connection to the vehicle.",
+      "armed": "Disarm the vehicle to calibrate.",
+      "busy": "Another calibration is running.",
+      "silent": "The vehicle has stopped answering about this calibration.",
+      "start": "Start",
+      "again": "Start again",
+      "stop": "Stop",
+      "accel": {
+        "title": "Accelerometer calibration",
+        "description": "The vehicle measures gravity in six positions.",
+        "idle": "Nothing is stored until all six positions are done.",
+        "starting": "Keep the vehicle still. It measures its gyros first.",
+        "sampling": "Measuring. Keep it still.",
+        "succeeded": "Calibration stored. Reboot the flight controller before you fly.",
+        "failed": "Calibration failed, nothing was stored. Hold each position still and straight. The stored calibration comes back after a reboot.",
+        "cancelled": "Stopped, because the vehicle was armed. Nothing was stored.",
+        "inPosition": "In position",
+        "done": "Done",
+        "pose": {
+          "level": "Level",
+          "left_side": "Left side",
+          "right_side": "Right side",
+          "nose_down": "Nose down",
+          "nose_up": "Nose up",
+          "back": "On its back"
+        },
+        "do": {
+          "level": "Put the vehicle level, hold it still, then press In position.",
+          "left_side": "Put the vehicle on its left side, hold it still, then press In position.",
+          "right_side": "Put the vehicle on its right side, hold it still, then press In position.",
+          "nose_down": "Point the nose straight down, hold it still, then press In position.",
+          "nose_up": "Point the nose straight up, hold it still, then press In position.",
+          "back": "Turn the vehicle on its back, hold it still, then press In position."
+        },
+        "stopTitle": "Reboot to stop the calibration?",
+        "stopHint": "ArduPilot can't cancel this calibration. A reboot ends it and brings back the calibration you had, because nothing was stored.",
+        "goOn": "Go on calibrating"
+      },
+      "level": {
+        "title": "Level",
+        "description": "What the vehicle takes as level.",
+        "roll": "Roll",
+        "pitch": "Pitch",
+        "was": "was {v}",
+        "idle": "Put the vehicle level and still first.",
+        "running": "Measuring. Keep it still.",
+        "stored": "Stored.",
+        "start": "Set level",
+        "dialogTitle": "Is the vehicle level and still?",
+        "dialogHint": "The vehicle takes its position now as level and stores it at once."
+      },
+      "compass": {
+        "title": "Compass calibration",
+        "description": "Calibrates every compass in use. Do it outdoors, away from metal and vehicles.",
+        "idle": "Turn the vehicle through all directions until every bar is full.",
+        "running": "Turn the vehicle slowly: each side, the nose and the tail down in turn, with a full circle in each.",
+        "review": "Compare the new offsets. Nothing is stored until you save.",
+        "reviewSome": "Not every compass succeeded. Save stores only those that did.",
+        "reviewSilent": "The vehicle no longer reports these results, so they can't be saved. Calibrate again.",
+        "saved": "Calibration stored. Reboot the flight controller before you fly.",
+        "failed": "Failed, nothing was stored. Try again away from metal. {reboot}",
+        "cancelled": "Stopped, nothing was stored. {reboot}",
+        "reboot": {
+          "refused": "The vehicle won't arm before a reboot.",
+          "notRefused": "Reboot before you fly: arming checks are off, so it can still arm.",
+          "unknown": "Reboot the flight controller before you fly."
+        },
+        "save": "Save calibration",
+        "discard": "Discard",
+        "none": "The vehicle reports no compass.",
+        "turned": "{from} → {to}",
+        "looksLike": "{from}, but it looks like {to}",
+        "col": {
+          "progress": "Progress",
+          "fit": "Fit (mGauss)",
+          "stored": "Stored X / Y / Z (mGauss)",
+          "found": "New X / Y / Z (mGauss)"
+        },
+        "state": {
+          "idle": "Not calibrating",
+          "waiting": "Waiting",
+          "running": "Collecting",
+          "succeeded": "Done",
+          "failed": "Failed",
+          "bad_orientation": "Wrong orientation",
+          "bad_radius": "Field too weak or strong",
+          "bad_offsets": "Offsets too large",
+          "bad_scaling": "Uneven field",
+          "bad_fit": "Poor fit"
+        }
+      },
+      "leave": {
+        "stay": "Stay here",
+        "accel": {
+          "title": "The calibration is still running",
+          "hint": "It can wait while you are on another page. Stopping it takes a reboot of the flight controller; the calibration you had comes back.",
+          "stop": "Reboot and leave",
+          "keep": "Keep it running"
+        },
+        "compass": {
+          "title": "The calibration is still running",
+          "hint": "The vehicle goes on collecting while you are on another page. Nothing is stored until you come back and save.",
+          "stop": "Stop and leave",
+          "keep": "Keep it running"
+        },
+        "review": {
+          "title": "The new calibration isn't saved",
+          "hint": "The results stay here until you save them, start again or the vehicle reboots.",
+          "stop": "Discard and leave",
+          "keep": "Leave unsaved"
+        }
+      }
+    }
+  },
+  "fc": {
+    "state": {
+      "noVehicle": "Connect a vehicle to change its settings.",
+      "reading": "Reading the parameters…",
+      "readingHint": "The settings show once the vehicle has sent its parameters.",
+      "progress": "{pct} % read",
+      "failed": "Couldn't read the parameters",
+      "failedHint": "The vehicle answered, but the parameter list could not be read.",
+      "retry": "Read again"
+    },
+    "frame": {
+      "class": "Frame class",
+      "classHint": "The shape of the vehicle. Pick a frame, then write it below; it takes effect after a reboot.",
+      "type": "Frame type",
+      "typeHint": "How the motors are arranged on that frame. Takes effect after a reboot.",
+      "noType": "{frame} has no frame type: its motor layout is fixed.",
+      "current": "Current",
+      "new": "New"
+    },
+    "ports": {
+      "warnTitle": "Changing a MAVLink port can cut this connection",
+      "warn": "MAVLink doesn't tell which port this GCS is connected through. If you change the protocol or baud rate of that port, the link drops after the reboot.",
+      "usb": "Serial 0 (USB)",
+      "serial": "Serial {n}",
+      "channel": "MAVLink channel {n}: channels are numbered in port order among the ports set to MAVLink at boot.",
+      "none": "The vehicle reports no serial ports."
+    },
+    "ekf": {
+      "warnTitle": "Advanced settings",
+      "warn": "Wrong EKF settings can leave the vehicle without a position or attitude estimate. Change them only if you know why.",
+      "filter": "Filter",
+      "filterHint": "Which estimator runs and which IMUs it uses. Takes effect after a reboot.",
+      "sources": "Sources",
+      "sourcesHint": "Where position, velocity and yaw come from. Set 1 is used from boot; sets 2 and 3 are switched to by an RC switch or a mission command.",
+      "set": "Set {n}",
+      "pickSet": "Source set",
+      "ekf2": "EKF2",
+      "ekf2Hint": "Shown because EKF2 is selected."
+    },
+    "tune": {
+      "noTuning": "No multicopter tuning settings",
+      "noTuningHint": "This vehicle has no ATC_RAT_RLL parameters. This page is for multicopters.",
+      "initial": {
+        "title": "Starting values",
+        "hint": "For a new, untuned multicopter: values worked out from the propeller and battery, by ArduPilot's method. You see every change before anything is written. P, I and D gains are not changed.",
+        "prop": "Propeller diameter",
+        "propHint": "{min} to {max} inches",
+        "inch": "in",
+        "cells": "Battery cells in series",
+        "cellsHint": "{min} to {max}, for example 4 for 4S",
+        "chemistry": "Battery type",
+        "chemistryPick": "Choose",
+        "lipo": "LiPo (4.2 V)",
+        "lipo_hv": "LiPo HV (4.35 V)",
+        "li_ion": "Li-ion (4.1 V)",
+        "calculate": "Calculate",
+        "for": "For {prop} in propellers and a {cells}S {chemistry} battery",
+        "review": "Nothing is written yet. Untick what you don't want to change.",
+        "nothing": "The vehicle already has all of these values.",
+        "estimate": "ArduPilot publishes values for {min} to {max} inch propellers. For this size they are an estimate.",
+        "tunedTitle": "This drone looks tuned already",
+        "tuned": "These gains are not at their defaults: {list}. New filters and limits can undo a finished tune.",
+        "parameter": "Parameter",
+        "now": "Now",
+        "next": "New",
+        "group": {
+          "motors": "Motors and voltage compensation",
+          "filters": "Filters",
+          "acceleration": "Acceleration limits",
+          "battery": "Battery failsafe and arming voltage"
+        },
+        "batteryHint": "These decide when the battery failsafe acts and whether the drone will arm, so they are not ticked.",
+        "same": "Already right: {count}.",
+        "missing": "Not on this vehicle: {list}.",
+        "armed": "Disarm the vehicle to use the calculator.",
+        "offline": "The vehicle is not answering.",
+        "busy": "Wait until the parameters are read or written.",
+        "writing": "Writing {done} of {total}…",
+        "back": "Back",
+        "close": "Close",
+        "write": "Write {count} values",
+        "partial": "{done} of {total} values written",
+        "partialHint": "Stopped at {name}, which was not confirmed.",
+        "failed": "Not everything was written. The table shows what is left.",
+        "outdated": "Values on the vehicle changed. Calculate again.",
+        "written": "{count} starting values written",
+        "nextTitle": "Next steps",
+        "next1": "Check the battery voltages and failsafes on the Other page.",
+        "next2": "Take off in Stabilize. If the drone oscillates, land at once and halve the P, I and D gains of roll and pitch.",
+        "next3": "Once it hovers steadily, hold it in Alt Hold for 30 seconds, then land and disarm. With MOT_HOVER_LEARN at 2 it learns its hover throttle (MOT_THST_HOVER).",
+        "next4": "Set {p} to {pFactor} × MOT_THST_HOVER, {i} to {iFactor} × MOT_THST_HOVER, and ATC_THR_MIX_MAN to 0.5."
+      },
+      "extended": "Controllers",
+      "extendedHint": "Change one value at a time and test it in flight.",
+      "lock": {
+        "label": "Lock roll and pitch",
+        "hint": "A change to roll is also written to pitch, and the other way round.",
+        "alsoRoll": "also roll",
+        "alsoPitch": "also pitch",
+        "differ": "Roll and pitch have different values: {list}. The next change to one of them makes both the same.",
+        "half": "Roll and pitch may differ now",
+        "halfHint": "{written} was written, but {name} was not confirmed. Check both."
+      },
+      "advanced": "Show advanced",
+      "advancedHint": "Limits, feed-forward and filters of each controller.",
+      "card": {
+        "roll": "Roll rate",
+        "pitch": "Pitch rate",
+        "yaw": "Yaw rate",
+        "stabilize": "Stabilize",
+        "stabilizeHint": "How hard the vehicle turns towards the angle you ask for.",
+        "altitude": "Altitude hold",
+        "altitudeHint": "Vertical position, speed and acceleration.",
+        "loiter": "Loiter",
+        "loiterHint": "Horizontal position and speed.",
+        "waypoint": "Waypoint flight",
+        "waypointHint": "Speeds and accelerations in Auto, Guided and RTL.",
+        "filters": "Sensor filters",
+        "filtersHint": "Lower filters more noise but reacts later."
+      }
+    },
+    "other": {
+      "battery": "Battery monitor",
+      "batteryHint": "How the autopilot measures the battery.",
+      "batteryFs": "Battery failsafe",
+      "batteryFsHint": "What the vehicle does when the battery runs low, then critically low.",
+      "rtl": "Return to launch",
+      "rtlHint": "How the vehicle flies home in RTL.",
+      "rcFs": "Radio and GCS failsafe",
+      "rcFsHint": "What the vehicle does when it loses the radio or this ground station.",
+      "zeroOff": "0 turns this check off.",
+      "rtlAltZero": "0 returns at the current altitude.",
+      "rtlFinalZero": "0 lands at home.",
+      "crashOff": "Off: the motors keep running after a crash.",
+      "crashOn": "Disarms the motors when a crash is detected.",
+      "effect": {
+        "warn": "Only warns; the vehicle keeps flying as it was.",
+        "off": "Nothing happens when the link is lost.",
+        "rtl": "Returns to launch (RTL) and lands.",
+        "land": "Lands where it is.",
+        "smartRtlOrRtl": "Flies back along its path (SmartRTL); plain RTL if that is not possible.",
+        "smartRtlOrLand": "Flies back along its path (SmartRTL); lands where it is if that is not possible.",
+        "terminate": "Stops the motors at once: the vehicle falls.",
+        "landStartOrRtl": "Jumps to the mission's landing sequence (DO_LAND_START); RTL if there is none.",
+        "brakeOrLand": "Brakes and holds position (Brake); lands if it has no position.",
+        "removed": "Removed in ArduPilot 4.0: choose another action and set FS_OPTIONS to continue a mission."
+      }
+    },
+    "rc": {
+      "channels": "RC channels",
+      "channelsHint": "Live input from the receiver. Pick a channel to change its settings.",
+      "pick": "Channel to edit",
+      "reversed": "Reversed",
+      "rssi": "Signal strength (RSSI)",
+      "rssiStale": "Old value",
+      "maybeOld": "Signal unknown: may be old",
+      "maybeOldHint": "The vehicle doesn't report the radio signal, so these may be old values. For ELRS on MAVLink set RSSI_TYPE to 5.",
+      "modes": "Flight modes",
+      "modesHint": "The mode each position of the mode switch selects. The position the switch is in now is marked.",
+      "functions": "Switch functions",
+      "functionsHint": "What a switch on each channel does. Type in the field to search the list.",
+      "danger": {
+        "arm": "This switch arms and disarms the motors.",
+        "disarm": "This switch disarms the motors, also in flight: the vehicle falls.",
+        "stop": "This switch stops the motors at once, also in flight: the vehicle falls.",
+        "interlock": "This switch lets the motors spin or stops them (helicopters and motor interlock setups)."
+      },
+      "cal": {
+        "start": "Calibrate",
+        "armed": "Disarm the vehicle to calibrate.",
+        "steps": "Move every stick and switch to both ends and hold each end for a moment. Then centre the sticks, put the throttle at its lowest and press Finish. Nothing is written yet.",
+        "legend": "Outline: the range seen so far. A channel counts once it has moved at least 250 µs.",
+        "finish": "Finish",
+        "cancel": "Cancel",
+        "review": "Check the new values. They are written only when you press Write.",
+        "nothing": "Nothing to change: no channel moved far enough, or the values are already the same.",
+        "channel": "Channel",
+        "min": "Min (µs)",
+        "trim": "Trim (µs)",
+        "max": "Max (µs)",
+        "unmoved": "Not moved, kept as they are: channels {list}.",
+        "discard": "Discard",
+        "write": "Write {count} values",
+        "writing": "Writing {done} of {total}…",
+        "written": "RC calibration written ({count} values)",
+        "partial": "RC calibration stopped after {done} of {total} values",
+        "partialHint": "{name} was not written. The values before it are written; check the channels and calibrate again.",
+        "needsInput": "Needs live RC input from a connected vehicle.",
+        "offCentre": "The trim of channels {list} is far from the middle: a stick was not centred when you pressed Finish. Discard and calibrate again, or check the trim before writing.",
+        "lost": "Lost signal before Finish, kept as they are: channels {list}."
+      }
+    },
+    "motors": {
+      "esc": {
+        "title": "ESC",
+        "description": "How the autopilot talks to the ESCs and the throttle range it drives.",
+        "typeHint": "Set to match your ESCs"
+      },
+      "outputs": {
+        "title": "Outputs",
+        "description": "What the autopilot sends on each output now, and what the output does.",
+        "pick": "Output to show the settings of",
+        "output": "Output {n}",
+        "legend": "Shaded: the output range (min to max). Line: trim."
+      },
+      "test": {
+        "title": "Motor test",
+        "description": "Raise a slider to spin that motor and check where it sits and which way it turns.",
+        "enable": "Enable motor test",
+        "propsOff": "The propellers are removed",
+        "warnTitle": "Remove ALL propellers first!",
+        "warn": "The vehicle arms its motors for the test and turns off its radio and GCS failsafes until it ends. The arm switch on the RC does not stop it. If the link drops, the motor stops within 1.5 s.",
+        "sliders": "Motor throttle",
+        "throttleWarn": "Above {pct} % the motors pull hard. Hold the frame down and keep clear.",
+        "all": "ALL",
+        "allName": "All motors together",
+        "motorShort": "M{n}",
+        "motorName": "Motor {n}",
+        "motorLabel": "Motor {letter}, output function Motor {n}, spins {spin}",
+        "spin": {
+          "cw": "clockwise",
+          "ccw": "counter-clockwise"
+        },
+        "stop": "Stop",
+        "action": "Motor test",
+        "spinning": "{name} spinning at {pct} %.",
+        "spinningAll": "All motors spinning at {pct} %.",
+        "stopping": "Stopping…",
+        "ended": "The vehicle ended the test. Raise a slider to start again.",
+        "ready": "Ready. Raise a slider to spin a motor.",
+        "locked": "Turn on the motor test and tick that the propellers are removed.",
+        "armed": "Disarm the vehicle first.",
+        "copterOnly": "The motor test is for multicopters.",
+        "linkLost": "The link to the vehicle is down.",
+        "linkLostRunning": "The link dropped during the test. The motor stops within 1.5 s.",
+        "noMotors": "No output is set to a motor function.",
+        "diagram": "Motor layout, front at the top",
+        "legend": "Letters are the test order. Arrows show the propeller spin seen from above.",
+        "noDiagram": "No picture for this frame. The letters are the test order: motor A is the front right one, the others follow clockwise."
+      },
+      "errors": {
+        "streams": "Couldn't request the servo outputs from the vehicle"
+      },
+      "map": {
+        "start": "Guided mapping",
+        "intro": "Motor on the wrong output, or turning the wrong way? Spin them one by one and the GCS works out the fix.",
+        "noFrame": "Guided mapping needs a quad, hexa or octa frame it has a picture for.",
+        "coaxial": "Guided mapping can't tell the upper from the lower motor of a pair, so it isn't offered for this frame.",
+        "missing": "Motor {n} is on no output. Set it under Outputs before you use guided mapping. The vehicle won't arm like this.",
+        "doubled": "Motor {n} is on outputs {list}. Leave it on one before you use guided mapping.",
+        "rebootFirst": "Reboot the vehicle before you use guided mapping: {list} takes effect only then. After a change of direction, unplug the battery once as well.",
+        "step": "Motor {n} of {total}. Frame: {frame}",
+        "press": "Stand clear, then press Spin. One motor spins for 2 seconds.",
+        "where": "Where did it spin? Tap that place in the picture. Front is at the top.",
+        "which": "Which way did it turn, seen from above?",
+        "spin": "Spin",
+        "again": "Spin again",
+        "spinning": "Spinning…",
+        "cw": "Clockwise",
+        "ccw": "Counter-clockwise",
+        "nothing": "Nothing spun",
+        "back": "Back",
+        "leave": "Leave without changes",
+        "throttle": "Throttle",
+        "place": "{where}, place of Motor {n}",
+        "at": {
+          "front": "front",
+          "back": "back",
+          "left": "left",
+          "right": "right"
+        },
+        "good": "Every motor is on the right output and turns the right way.",
+        "review": "Check the changes. They are written only when you press Write.",
+        "nothingToWrite": "There is nothing the GCS can write. See below what needs your hands.",
+        "output": "Output",
+        "motor": "Motor",
+        "direction": "Direction",
+        "becomes": "becomes",
+        "silent": "Motor {n} did not spin",
+        "wrongWay": "Wrong way",
+        "rightWay": "Right way",
+        "failed": "Only part of this is written. Don't fly. Press Write to send the rest.",
+        "outdated": "Guided mapping closed: the motor settings were changed from elsewhere.",
+        "stuck": "Another motor sits where Motor {list} should, but that one did not spin. Check its wiring and ESC, or try more throttle. Then start again.",
+        "checkSilent": "Check the wiring and ESC of the motor that did not spin, or try more throttle.",
+        "reverse": "Also reverse output {list} in the autopilot ({name})",
+        "wires": "Wrong way on output {list}: swap any two of that motor's three wires, or reverse it in the ESC's own tool.",
+        "writing": "Writing {done} of {total}…",
+        "write": "Write {count} values",
+        "discard": "Discard",
+        "finish": "Done",
+        "partial": "Motor mapping stopped after {done} of {total} values",
+        "partialHint": "The mapping is half written. Don't fly before the rest is written.",
+        "done": "Motor mapping written ({count} values)",
+        "written": "Written. Now spin each motor once more to check it.",
+        "writtenReboot": "Written. Reboot the vehicle, then unplug its battery once so that the ESCs start fresh. After that, run guided mapping again to check.",
+        "check": "Check again"
+      }
+    },
+    "osd": {
+      "none": "This vehicle has no OSD",
+      "noneHint": "Its firmware was built without the on-screen display.",
+      "off": "The OSD is off",
+      "offHint": "Choose a display above, then restart the vehicle. The screens appear here.",
+      "display": {
+        "title": "Display",
+        "hint": "What draws the OSD. A change takes effect after a restart."
+      },
+      "msp": {
+        "title": "DJI goggles draw their own items",
+        "hint": "They use the positions set here, but their own look, and show only the items they support."
+      },
+      "screen": {
+        "name": "Screen {n}",
+        "pick": "Screen to edit",
+        "enable": "Use screen {n}",
+        "settings": "Screen {n} settings",
+        "settingsHint": "How this screen is selected and drawn."
+      },
+      "grid": {
+        "pick": "Camera picture to show",
+        "pal": "PAL {cols}×{rows}",
+        "ntsc": "NTSC {cols}×{rows}",
+        "sd": "SD {cols}×{rows}",
+        "hd50": "HD {cols}×{rows}",
+        "hd60": "HD {cols}×{rows}",
+        "hd53": "HD {cols}×{rows}"
+      },
+      "canvas": {
+        "role": "OSD layout",
+        "label": "Layout of screen {n}",
+        "note": "Example values. The canvas shows where items go, not the exact characters of the OSD font. Arrow keys move the selected item.",
+        "menuNote": "The menu works only while disarmed. Values always start in the same column. The vehicle shortens the names of listed values, so they can look different."
+      },
+      "place": {
+        "none": "Nothing selected",
+        "noneHint": "Pick an item in the list or on the picture.",
+        "fine": "Fits in the picture.",
+        "x": "X (column)",
+        "y": "Y (row)"
+      },
+      "problem": {
+        "outside": "Outside this picture: the pilot won't see it.",
+        "cut": "Cut off at the edge of the picture.",
+        "menuCut": "Runs into the value or past the edge. Move it left.",
+        "overlap": "Covers or is covered by {names}.",
+        "none": "Everything fits this picture.",
+        "count": "{count} item needs a look | {count} items need a look"
+      },
+      "change": {
+        "hint": "Drag an item. It is written to the vehicle when you let go.",
+        "hintArmed": "The vehicle is armed. Moves are written only after you hold Write.",
+        "waitingArmed": "Armed: {count} value waits for a hold. | Armed: {count} values wait for a hold.",
+        "waiting": "{count} value is not written yet. | {count} values are not written yet.",
+        "locked": "Editing is paused: the vehicle is busy or not responding.",
+        "saved": "Written and checked.",
+        "discard": "Discard",
+        "undo": "Undo"
+      },
+      "empty": {
+        "off": "Screen {n} is off",
+        "offHint": "Turn it on to place its items.",
+        "reading": "Reading screen {n}…",
+        "readingHint": "The vehicle sends its settings once the screen is on.",
+        "afterLanding": "Screen {n} is on",
+        "afterLandingHint": "Its settings are read after landing."
+      },
+      "list": {
+        "count": "{on} of {all} shown",
+        "show": "Show {name}"
+      },
+      "group": {
+        "flight": "Flight",
+        "power": "Battery and power",
+        "navigation": "Navigation",
+        "motors": "Motors and ESCs",
+        "radio": "Radio link",
+        "other": "Other"
+      },
+      "item": {
+        "ALTITUDE": "Altitude",
+        "TER_HGT": "Height above terrain",
+        "RNGF": "Rangefinder",
+        "WAYPOINT": "Next waypoint",
+        "XTRACK": "Cross-track error",
+        "BAT_VOLT": "Battery voltage",
+        "BAT2_VLT": "Battery 2 voltage",
+        "AVGCELLV": "Average cell voltage",
+        "ACRVOLT": "Average cell, resting",
+        "RESTVOLT": "Resting voltage",
+        "RSSI": "Signal strength",
+        "LINK_Q": "Link quality",
+        "CURRENT": "Current",
+        "BATUSED": "Battery used",
+        "BAT2USED": "Battery 2 used",
+        "SATS": "GPS satellites",
+        "FLTMODE": "Flight mode",
+        "GSPEED": "Ground speed",
+        "ASPEED": "Airspeed",
+        "ASPD1": "Airspeed sensor 1",
+        "ASPD2": "Airspeed sensor 2",
+        "VSPEED": "Vertical speed",
+        "THROTTLE": "Throttle",
+        "HEADING": "Heading",
+        "WIND": "Wind",
+        "HOME": "Home direction and distance",
+        "RPM": "RPM sensor",
+        "FENCE": "Fence status",
+        "ROLL": "Roll angle",
+        "PITCH": "Pitch angle",
+        "TEMP": "Barometer temperature",
+        "BTEMP": "Second barometer temperature",
+        "ATEMP": "Airspeed sensor temperature",
+        "HDOP": "GPS accuracy (HDOP)",
+        "FLTIME": "Flight time",
+        "CLK": "Clock",
+        "VTX_PWR": "Video transmitter power",
+        "ESCTEMP": "ESC temperature",
+        "ESCRPM": "ESC RPM",
+        "ESCAMPS": "ESC current",
+        "GPSLAT": "Latitude",
+        "GPSLONG": "Longitude",
+        "PLUSCODE": "Plus code",
+        "DIST": "Distance flown",
+        "STATS": "Flight statistics",
+        "CLIMBEFF": "Climb efficiency",
+        "EFF": "Efficiency",
+        "CALLSIGN": "Callsign",
+        "CURRENT2": "Battery 2 current",
+        "SIDEBARS": "Sidebars",
+        "MESSAGE": "Messages",
+        "HORIZON": "Artificial horizon",
+        "COMPASS": "Compass ribbon",
+        "CRSSHAIR": "Crosshair",
+        "HOMEDIST": "Home distance",
+        "HOMEDIR": "Home direction",
+        "POWER": "Power",
+        "CELLVOLT": "Cell voltage",
+        "BATTBAR": "Battery bar",
+        "ARMING": "Armed state",
+        "RC_PWR": "Radio transmit power",
+        "RSSIDBM": "Signal strength (dBm)",
+        "RC_SNR": "Signal-to-noise ratio",
+        "RC_ANT": "Active antenna",
+        "RC_LQ": "Radio link quality"
+      },
+      "menu": {
+        "lines": "Menu",
+        "line": "{line}. {name}",
+        "empty": "Empty",
+        "save": "Save button",
+        "reading": "Reading the menu…",
+        "lineTitle": "Line {line}",
+        "param": "Setting to change",
+        "search": "Search by name",
+        "noMatch": "No setting has this name.",
+        "kindLabel": "Show value as",
+        "kind": {
+          "number": "Number",
+          "serial_protocol": "Serial protocol",
+          "servo_function": "Servo function",
+          "aux_function": "Switch function",
+          "flight_mode": "Flight mode",
+          "failsafe_action": "Failsafe action",
+          "failsafe_action1": "Failsafe action, list 1",
+          "failsafe_action2": "Failsafe action, list 2"
+        },
+        "automatic": "Automatic range",
+        "automaticHint": "The vehicle chooses the limits and the step.",
+        "automaticList": "A list brings its own limits.",
+        "min": "Minimum",
+        "max": "Maximum",
+        "increment": "Step",
+        "problem": {
+          "param": "Choose a setting this vehicle has.",
+          "range": "The minimum must be below the maximum.",
+          "step": "The step must be above 0."
+        },
+        "readBack": "The line is read back after writing.",
+        "write": "Write line {line}",
+        "done": "Line {line} now changes {name}",
+        "failed": "Couldn't write line {line}",
+        "error": {
+          "no_vehicle": "No vehicle is connected.",
+          "no_link": "The vehicle has no link to send on.",
+          "replay": "A replayed log can't be changed.",
+          "busy": "Another transfer is running. Try again when it ends.",
+          "link_lost": "The link was lost before the vehicle answered.",
+          "no_reply": "The vehicle didn't answer. Its firmware may not have OSD menus.",
+          "no_such_screen": "The vehicle has no menu on this screen.",
+          "unknown_param": "The vehicle doesn't know this setting.",
+          "invalid": "The vehicle can't take these values.",
+          "armed": "The vehicle has just armed, so this may not have been written.",
+          "no_range": "The vehicle found no usable range for this value. Turn off Automatic range and set the limits.",
+          "not_kept": "The vehicle kept something else. The line shows what it holds now."
+        }
+      },
+      "switching": {
+        "title": "Switching screens",
+        "hint": "Which screen the pilot sees, and when."
+      },
+      "look": {
+        "title": "Position and details"
+      },
+      "warnings": {
+        "title": "Warnings",
+        "hint": "An item blinks when its value passes the limit."
+      }
+    }
+  },
+  "tools": {
+    "inspector": {
+      "search": "Find a message",
+      "searchHint": "Name or number",
+      "note": "Counting since you opened this page. Values as sent, without units.",
+      "pausedNote": "Paused. The view stands still, counting goes on.",
+      "pause": "Pause",
+      "resume": "Resume",
+      "clear": "Clear counts",
+      "sources": "Sources",
+      "thisGcs": "This GCS",
+      "noHeartbeat": "No heartbeat seen",
+      "linkGone": "Link closed",
+      "nothing": "No messages yet",
+      "nothingHint": "Connect to a vehicle to see its messages.",
+      "messages": "Messages",
+      "number": "No.",
+      "count": "Count",
+      "rate": "Hz",
+      "age": "Last",
+      "unknown": "Unknown message",
+      "noMatch": "No message matches your search.",
+      "noMessages": "Pick a source to see its messages.",
+      "silentSource": "Nothing heard from the picked source yet.",
+      "fields": "Fields",
+      "pickOne": "Pick a message to see its fields.",
+      "waiting": "Waiting for the next one…",
+      "undecoded": "This GCS can't read this message ({bytes} bytes).",
+      "emptyText": "(empty)",
+      "unreadable": "Not readable as text",
+      "list": "{count} values",
+      "failed": "The inspector couldn't start",
+      "noAnswer": "The inspector didn't follow"
+    }
+  },
+  "logs": {
+    "vehicle": {
+      "refresh": "Refresh",
+      "reading": "Reading the list…",
+      "readingCount": "Reading the list, {done} of {total}",
+      "column": {
+        "log": "Log",
+        "date": "Start",
+        "size": "Size"
+      },
+      "name": "Log {id}",
+      "noDate": "No date",
+      "download": "Download",
+      "open": "Open",
+      "waiting": "Waiting",
+      "cancel": "Cancel download of log {id}",
+      "progress": "{done} of {total}",
+      "timeLeft": "{time} left",
+      "estimating": "Working out the time left",
+      "openLog": "Open log {id}",
+      "downloadLog": "Download log {id}",
+      "armedTitle": "Disarm to read logs",
+      "armed": "ArduPilot sends logs only while disarmed.",
+      "noVehicleTitle": "No vehicle",
+      "noVehicle": "Connect to a vehicle to see its logs.",
+      "emptyTitle": "No logs",
+      "empty": "The vehicle has no logs stored.",
+      "failedTitle": "The list couldn't be read",
+      "stale": "The vehicle stopped answering, so its logs can't be read now.",
+      "count": "{count} log | {count} logs",
+      "stored": "Logs"
+    },
+    "saved": {
+      "openFile": "Open file…",
+      "openFileTitle": "Open a log",
+      "fileFilter": "Flight logs",
+      "column": {
+        "file": "File",
+        "kind": "Kind",
+        "date": "Saved",
+        "size": "Size"
+      },
+      "kind": {
+        "dataflash": "Flight log",
+        "telemetry": "Telemetry"
+      },
+      "open": "Open",
+      "openLog": "Open {file}",
+      "folder": "From the app's folder in Documents.",
+      "emptyTitle": "No logs yet",
+      "empty": "Download one from the vehicle, or open a file.",
+      "failedTitle": "The log folder couldn't be read",
+      "count": "{count} file | {count} files",
+      "stored": "Files"
+    },
+    "toast": {
+      "downloaded": "{file} downloaded",
+      "shorter": "The log ended before the size the vehicle had reported.",
+      "downloadFailed": "Log {id} wasn't downloaded",
+      "cancelFailed": "The download couldn't be cancelled",
+      "openFailed": "{file} couldn't be opened",
+      "openError": "The log couldn't be opened",
+      "exported": "{file} saved",
+      "exportedRows": "{rows} rows",
+      "exportFailed": "The CSV file wasn't saved"
+    },
+    "openProblem": {
+      "too_large": "The file is larger than 2 GB.",
+      "not_a_log": "This isn't a .bin or .tlog flight log."
+    },
+    "problem": {
+      "no_vehicle": "The vehicle is no longer connected.",
+      "no_link": "The vehicle isn't answering on any link.",
+      "replay": "A replayed recording has no logs to download.",
+      "busy": "The app is already reading logs from this vehicle.",
+      "armed": "ArduPilot sends logs only while disarmed.",
+      "vehicle_busy": "The vehicle is sending a log to another ground station.",
+      "timed_out": "The vehicle stopped sending. Try again, or connect by USB.",
+      "logs_while_disarmed": "This link is slow, and the vehicle also logs while disarmed. Downloading now would fill its card with small logs. Connect by USB, or set LOG_DISARMED to 0.",
+      "link_lost": "The link was lost.",
+      "cancelled": "Cancelled.",
+      "empty": "The log is empty.",
+      "disk": "The file couldn't be written: {message}",
+      "unreadable": "The vehicle couldn't read this log from its card."
+    },
+    "gone": "The log was closed.",
+    "view": {
+      "back": "Back to logs",
+      "panel": "Fields and events",
+      "fields": "Fields",
+      "events": "Events",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "showAll": "Show the whole log",
+      "export": "Export CSV",
+      "started": "Started {date}",
+      "damaged": "{size} unreadable",
+      "badge": "Log",
+      "fit": "Show the whole track",
+      "noTrack": "No positions in this log",
+      "noPlotsTitle": "Nothing plotted",
+      "noPlots": "Pick fields on the left to plot them.",
+      "plotOf": "Plot of {fields}",
+      "at": "at {time}",
+      "remove": "Remove {field}",
+      "waiting": "Reading…",
+      "noValues": "No values in this part",
+      "failedTitle": "The plots couldn't be read",
+      "tryAgain": "Try again"
+    },
+    "fields": {
+      "search": "Search fields",
+      "placeholder": "Search, e.g. ATT.Roll",
+      "none": "No field matches “{search}”",
+      "limit": "{max} fields at most. Remove one to add another.",
+      "count": "{count} of {max} plotted",
+      "clear": "Clear"
+    },
+    "events": {
+      "empty": "No events in this log",
+      "mode": "Mode {mode}",
+      "unknownMode": "Mode {number}",
+      "armed": "Armed",
+      "disarmed": "Disarmed",
+      "unknown": "Event {id}",
+      "filter": "Show",
+      "all": "All",
+      "problems": "Problems"
+    },
+    "timeline": {
+      "label": "Replay time",
+      "mode": "Mode",
+      "armed": "Armed",
+      "events": "Events",
+      "position": "{time} of {total}"
+    },
+    "replay": {
+      "play": "Play",
+      "pause": "Pause",
+      "start": "Go to the start",
+      "speed": "Replay speed {speed}×",
+      "speedShort": "{speed}×",
+      "armed": "Armed",
+      "disarmed": "Disarmed",
+      "altitude": "Altitude"
+    },
+    "export": {
+      "title": "Export CSV",
+      "what": "What to export",
+      "plotted": "Plotted fields",
+      "message": "One message",
+      "part": "Which part",
+      "whole": "Whole log",
+      "visible": "Visible part",
+      "save": "Save as CSV…",
+      "note": "At the full rate of the log.",
+      "search": "Search messages",
+      "rows": "{count} samples",
+      "dialogTitle": "Export CSV"
+    },
+    "unit": {
+      "degheading": "°",
+      "deglatitude": "° lat",
+      "deglongitude": "° lon",
+      "deg": "°",
+      "deg/s": "°/s",
+      "deg/s/s": "°/s²",
+      "m/s/s": "m/s²",
+      "rad/s/s": "rad/s²",
+      "degC": "°C",
+      "us": "µs",
+      "Watt": "W",
+      "Ohm": "Ω",
+      "satellites": "satellites",
+      "m/s^2": "m/s²"
+    },
+    "event": {
+      "10": "Armed",
+      "11": "Disarmed",
+      "15": "Throttle raised, motors active",
+      "17": "Maybe landed",
+      "18": "Landed",
+      "19": "GPS lost",
+      "21": "Flip started",
+      "22": "Flip ended",
+      "25": "Home set",
+      "26": "Simple mode on",
+      "27": "Simple mode off",
+      "28": "Took off",
+      "29": "Super simple mode on",
+      "30": "Autotune started",
+      "31": "Autotune off",
+      "32": "Autotune restarted",
+      "33": "Autotune succeeded",
+      "34": "Autotune failed",
+      "35": "Autotune reached its limit",
+      "36": "Autotune, pilot testing",
+      "37": "Autotune gains saved",
+      "38": "Trim saved",
+      "39": "Waypoint saved",
+      "41": "Fence on",
+      "42": "Fence off",
+      "43": "Acro trainer off",
+      "44": "Acro trainer levelling",
+      "45": "Acro trainer limiting",
+      "46": "Gripper closed",
+      "47": "Gripper opened",
+      "49": "Parachute off",
+      "50": "Parachute on",
+      "51": "Parachute released",
+      "52": "Landing gear down",
+      "53": "Landing gear up",
+      "54": "Motors emergency stopped",
+      "55": "Motor emergency stop cleared",
+      "56": "Motor interlock off",
+      "57": "Motor interlock on",
+      "58": "Rotor at full speed",
+      "59": "Rotor below critical speed",
+      "60": "EKF altitude reset",
+      "61": "Landing cancelled by the pilot",
+      "62": "EKF yaw reset",
+      "63": "ADS-B avoidance on",
+      "64": "ADS-B avoidance off",
+      "65": "Proximity avoidance on",
+      "66": "Proximity avoidance off",
+      "67": "Switched to another GPS",
+      "71": "ZigZag point A stored",
+      "72": "ZigZag point B stored",
+      "73": "Pilot moves the landing spot",
+      "74": "Standby on",
+      "75": "Standby off",
+      "76": "Maximum altitude fence on",
+      "77": "Maximum altitude fence off",
+      "78": "Circle fence on",
+      "79": "Circle fence off",
+      "80": "Minimum altitude fence on",
+      "81": "Minimum altitude fence off",
+      "82": "Polygon fence on",
+      "83": "Polygon fence off",
+      "85": "EKF uses source set 1",
+      "86": "EKF uses source set 2",
+      "87": "EKF uses source set 3",
+      "90": "Switched to another airspeed sensor",
+      "163": "Surfaced",
+      "164": "Below the surface",
+      "165": "On the bottom",
+      "166": "Off the bottom",
+      "167": "Compass offsets saved by the EKF"
+    },
+    "error": {
+      "text": "{what}: {state}",
+      "unknown": "Error {subsystem}",
+      "code": "code {code}",
+      "resolved": "resolved",
+      "triggered": "triggered",
+      "failedToStart": "failed to start",
+      "unhealthy": "unhealthy",
+      "modeRefused": "Mode {number} was refused",
+      "ekfPrimary": "EKF switched to core {number}",
+      "subsystem": {
+        "1": "Main loop",
+        "2": "Radio",
+        "3": "Compass",
+        "4": "Optical flow",
+        "5": "Radio failsafe",
+        "6": "Battery failsafe",
+        "7": "GPS failsafe",
+        "8": "Ground station failsafe",
+        "9": "Fence failsafe",
+        "11": "GPS",
+        "12": "Crash check",
+        "13": "Flip",
+        "14": "Autotune",
+        "15": "Parachute",
+        "16": "EKF check",
+        "17": "EKF failsafe",
+        "18": "Barometer",
+        "19": "CPU failsafe",
+        "20": "ADS-B failsafe",
+        "21": "Terrain data",
+        "22": "Navigation",
+        "23": "Terrain failsafe",
+        "25": "Thrust loss check",
+        "26": "Sensor failsafe",
+        "27": "Leak failsafe",
+        "28": "Pilot input",
+        "29": "Vibration failsafe",
+        "30": "Internal error",
+        "31": "Dead reckoning failsafe"
+      },
+      "state": {
+        "1-1": "sensors were slow to start",
+        "2-2": "late frame",
+        "11-2": "glitch",
+        "12-1": "crash detected",
+        "12-2": "loss of control",
+        "13-2": "abandoned",
+        "15-2": "too low to release",
+        "15-3": "landed, not released",
+        "16-2": "bad variance",
+        "18-2": "glitch",
+        "21-2": "missing data",
+        "22-2": "destination refused",
+        "22-3": "RTL restarted",
+        "22-4": "circle couldn't start",
+        "22-5": "destination outside the fence",
+        "22-6": "rangefinder missing for RTL",
+        "26-3": "bad depth",
+        "30-1": "detected"
+      }
+    }
+  },
+  "files": {
+    "place": {
+      "card": "Card",
+      "scripts": "Scripts",
+      "logs": "Logs",
+      "status": "Status files",
+      "builtIn": "Built-in files"
+    },
+    "places": "Places",
+    "path": "Folder",
+    "readOnly": "Read only",
+    "refresh": "Read the folder again",
+    "newFolder": "New folder",
+    "upload": "Upload",
+    "download": "Download",
+    "rename": "Rename",
+    "delete": "Delete",
+    "stop": "Stop",
+    "column": {
+      "name": "Name",
+      "size": "Size",
+      "modified": "Modified"
+    },
+    "tick": "Select {name}",
+    "tickAll": "Select everything in this folder",
+    "openFolder": "Open folder {name}",
+    "count": {
+      "files": "no files | {count} file | {count} files",
+      "folders": "{count} folder | {count} folders",
+      "both": "{folders}, {files}"
+    },
+    "selected": "{count} selected",
+    "selectedSize": "{count} selected, {size}",
+    "showMore": "Show {count} more",
+    "reading": "Reading the folder…",
+    "noVehicleTitle": "No vehicle",
+    "noVehicle": "Connect to a vehicle to see its files.",
+    "staleTitle": "The vehicle stopped answering",
+    "stale": "Its files can be read again when it answers.",
+    "failedTitle": "The folder couldn't be read",
+    "emptyTitle": "Empty folder",
+    "empty": "There is nothing in this folder.",
+    "missingTitle": "No such folder",
+    "missing": "The vehicle has no folder {path}.",
+    "missingScripts": "The vehicle makes its scripts folder at start-up when scripting is on (SCR_ENABLE). You can also make it now.",
+    "makeFolder": "Make the folder",
+    "armedTitle": "Look only while armed",
+    "armed": "Disarm to download, upload, rename or delete. A transfer stops when the vehicle arms.",
+    "job": {
+      "search": "Looking through the folders, {count} found",
+      "download": "Downloading {name}",
+      "upload": "Uploading {name}",
+      "change": "Changing files on the vehicle",
+      "nth": "{index} of {count}",
+      "bytes": "{done} of {total}",
+      "timeLeft": "{time} left",
+      "otherVehicle": "Vehicle {id}",
+      "progress": "Progress",
+      "stopping": "Stopping…"
+    },
+    "dialog": {
+      "downloadTo": "Where to put the downloaded files",
+      "upload": "Files to upload to the vehicle",
+      "nameLabel": "Name",
+      "newFolderTitle": "New folder",
+      "newFolderText": "In {path}",
+      "make": "Make folder",
+      "renameTitle": "Rename {name}",
+      "replaceTitle": "Replace a file? | Replace {count} files?",
+      "replaceText": "This file is already in {path}. The old one is gone once the new one is stored. | These files are already in {path}. The old ones are gone once the new ones are stored.",
+      "replaceFree": "{count} more file will be uploaded. | {count} more files will be uploaded.",
+      "replace": "Replace",
+      "deleteTitle": {
+        "one": "Delete {name}?",
+        "many": "Delete {what}?"
+      },
+      "deleteText": "They are deleted from the vehicle for good. There is no undo.",
+      "deleteTextOne": "It is deleted from the vehicle for good. There is no undo.",
+      "deleteFolder": "{name}, with {what}",
+      "deleteEmptyFolder": "{name}, empty",
+      "andMore": "and {count} more"
+    },
+    "name": {
+      "empty": "Type a name.",
+      "ascii": "Use plain letters without accents: the vehicle's card changes the others.",
+      "forbidden": "These can't be used: \\ / : * ? \" < > {'|'}",
+      "ends": "A name can't start with a space or end with a space or a dot.",
+      "taken": "This name is already used here."
+    },
+    "scripts": {
+      "title": "The new scripts aren't running yet",
+      "text": "The vehicle keeps running the scripts it loaded before. Restart them to load what changed.",
+      "textArmed": "The vehicle keeps running the scripts it loaded before. Disarm to restart them.",
+      "textUnknown": "Restart the scripts to load what changed. The parameters could not be read, so it is not known whether scripting is on (SCR_ENABLE).",
+      "restart": "Restart scripts",
+      "offTitle": "Scripting is off",
+      "off": "SCR_ENABLE is 0, so the vehicle runs no scripts. Set it to 1 in Parameters and reboot.",
+      "none": "This firmware has no scripting (no SCR_ENABLE parameter), so it runs no scripts."
+    },
+    "toast": {
+      "downloadOne": "{name} downloaded",
+      "downloadMany": "{count} files downloaded",
+      "downloadPart": "{done} of {count} files downloaded",
+      "downloadFailedOne": "{name} wasn't downloaded",
+      "downloadFailed": "Nothing was downloaded",
+      "uploadOne": "{name} uploaded",
+      "uploadMany": "{count} files uploaded",
+      "uploadPart": "{done} of {count} files uploaded",
+      "uploadFailedOne": "{name} wasn't uploaded",
+      "uploadFailed": "Nothing was uploaded",
+      "emptyFolders": "The folders hold no files. They were made on this computer.",
+      "failure": "{name}: {why}",
+      "more": "And {count} more.",
+      "deletedOne": "{name} deleted",
+      "deletedMany": "{count} files and folders deleted",
+      "deletedPart": "{done} of {count} deleted",
+      "deleteFailed": "Nothing was deleted",
+      "notDone": "{what}: not done",
+      "searchFailed": "The folders couldn't be read",
+      "stopFailed": "It couldn't be stopped"
+    },
+    "problem": {
+      "no_vehicle": "The vehicle is no longer connected.",
+      "no_link": "The vehicle isn't answering on any link.",
+      "replay": "A replayed recording has no files.",
+      "busy": "The app is already working with files of this vehicle.",
+      "armed": "The vehicle is armed. Only looking at folders is allowed then.",
+      "vehicle_busy": "The vehicle is sending files to others. Try again in a moment.",
+      "no_ftp": "The vehicle doesn't offer its files over MAVLink.",
+      "unsupported": "The vehicle's firmware doesn't know this request.",
+      "not_found": "The vehicle doesn't have it.",
+      "exists": "This name is already used there.",
+      "read_only": "Nothing can be changed there.",
+      "bad_name": "The vehicle can't use this name.",
+      "path_too_long": "The name with its folders is too long.",
+      "too_large": "The file is larger than 16 MiB.",
+      "too_many": "There are too many files or folders to read in one go.",
+      "full": "The vehicle's card is full.",
+      "refused": "The vehicle's card refused.",
+      "refusedCode": "The vehicle's card refused (error {code}).",
+      "damaged": "It didn't arrive whole, so it was removed again. Try once more.",
+      "not_in_place": "The upload is complete, but the vehicle keeps it as {name}. Rename it by hand.",
+      "timed_out": "The vehicle didn't answer the file request. If it was connected by USB since it started, connect it by USB again or restart it.",
+      "link_lost": "The link was lost.",
+      "cancelled": "Stopped.",
+      "disk": "This computer couldn't read or write the file: {message}",
+      "otherVehicle": "Another vehicle was selected while the files were picked. Upload again for this one.",
+      "folderInTheWay": "A folder has this name."
+    }
+  },
+  "firmware": {
+    "boardNamed": "{name} (board {id})",
+    "boardNumber": "board {id}",
+    "actionFailed": "That didn't work",
+    "vehicle": {
+      "copter": "Copter",
+      "helicopter": "Helicopter",
+      "plane": "Plane",
+      "rover": "Rover",
+      "sub": "Sub",
+      "antenna_tracker": "Antenna Tracker",
+      "blimp": "Blimp"
+    },
+    "channel": {
+      "stable": "{version} (stable)",
+      "beta": "{version} (beta)",
+      "dev": "{version} (daily build)",
+      "older_stable": "{version} (older stable)"
+    },
+    "board": {
+      "title": "Board",
+      "description": "Connect the flight controller by its own USB cable, not over a telemetry radio.",
+      "refresh": "Refresh",
+      "group": "Board to flash",
+      "unnamed": "USB device",
+      "vehicleOnPort": "Vehicle {id}: {class} {version}, {armed}",
+      "vehicleArmed": "armed",
+      "vehicleDisarmed": "disarmed",
+      "wait": "Wait for a board to be plugged in",
+      "waitHint": "For a board that doesn't connect. You'll be asked to plug it in after you confirm."
+    },
+    "file": {
+      "title": "Firmware",
+      "source": "Where the firmware comes from",
+      "ardupilot": "From ArduPilot",
+      "own": "From a file",
+      "noList": "ArduPilot's firmware list isn't on this computer yet",
+      "noListHint": "About 2 MB from firmware.ardupilot.org.",
+      "getList": "Download the list",
+      "listDate": "List from {date}",
+      "refreshList": "Update the list",
+      "boardType": "Board type",
+      "boardSearch": "Type a name, maker or number",
+      "boardNoMatch": "No board has this name.",
+      "boardMore": "{count} more. Type to narrow the list.",
+      "boardOption": "board {id}",
+      "byVehicle": "Reported by the connected vehicle.",
+      "byUsb": "Read from the USB name of the board. Check that it's right.",
+      "byHand": "Pick the exact type. The board itself is checked before anything is erased.",
+      "variants": "Also available for this board: {names}.",
+      "vehicle": "Vehicle type",
+      "version": "Version",
+      "choose": "Choose…",
+      "download": "Download and check",
+      "pick": "Choose an .apj file…",
+      "pickHint": "Only .apj files, as built by ArduPilot. For .hex files, see the recovery steps below.",
+      "pickTitle": "Choose firmware",
+      "ready": "Checked and ready",
+      "none": "No firmware ready yet",
+      "noneArdupilot": "Choose a version, then download it.",
+      "noneFile": "Choose a file from this computer.",
+      "name": "File",
+      "forBoard": "Firmware is for",
+      "size": "Size",
+      "commit": "Commit"
+    },
+    "flash": {
+      "title": "Flash",
+      "description": "A test run does everything up to the erase and starts the board again. Nothing is written.",
+      "test": "Test run",
+      "start": "Flash…",
+      "blocker": {
+        "title": "This board can't be flashed now",
+        "armed": "The vehicle on this port is armed. Disarm it first.",
+        "several": "More than one vehicle answers on this port. Connect the board directly by USB.",
+        "wrong_board": "The firmware is for {firmware}, but the connected vehicle is {board}. Firmware for another board is never written."
+      },
+      "keep": "Keep the USB cable plugged in and the app open.",
+      "replug": "Unplug the board now, then plug it in again",
+      "replugHint": "The app finds it as soon as it starts.",
+      "stop": "Stop",
+      "stopHint": "Nothing has been changed yet.",
+      "progress": "Progress of this step",
+      "percent": "{percent} %"
+    },
+    "stage": {
+      "rebooting": "Restarting into the bootloader",
+      "waiting_for_board": "Looking for the board",
+      "identifying": "Checking the board",
+      "erasing_external": "Erasing the external flash",
+      "writing_external": "Writing the external flash",
+      "verifying_external": "Checking the external flash",
+      "erasing": "Erasing the old firmware",
+      "writing": "Writing the new firmware",
+      "verifying": "Checking what was written",
+      "restarting": "Starting the firmware"
+    },
+    "testDialog": {
+      "title": "Start a test run?",
+      "description": "The board restarts into its bootloader, is checked against the firmware file, and starts its old firmware again. Nothing is written. A connected vehicle drops off for a few seconds.",
+      "confirm": "Start test run"
+    },
+    "dialog": {
+      "title": "Flash this board?",
+      "titleConfirm": "Ready to flash",
+      "forBoard": "Firmware is for",
+      "port": "Port",
+      "now": "On it now",
+      "new": "New firmware",
+      "waitPort": "The next one plugged in",
+      "unknown": "Not connected, so not known",
+      "ownFile": "{file}, version not known",
+      "risk": "The old firmware is erased first. If the cable comes loose after that, the board has no firmware until it's flashed again. Its bootloader stays, so that can be repeated.",
+      "typeChange": "Another vehicle type",
+      "typeChangeText": "From {from} to {to}: expect to lose all parameters, calibrations included.",
+      "typeUnknown": "If the vehicle type changes, all parameters are lost, calibrations included.",
+      "beta": "A test version",
+      "betaText": "This build isn't a stable release. Fly it only if you know what you are testing.",
+      "older": "An older version",
+      "olderText": "Settings that newer firmware has converted aren't converted back. Check the parameters afterwards.",
+      "backup": "Save the parameters first",
+      "backupText": "You can load them again from the Parameters page.",
+      "backupSave": "Save to a file…",
+      "backupRead": "Read them first",
+      "backupReading": "The vehicle's parameters aren't read yet.",
+      "next": "Continue",
+      "back": "Back",
+      "tick": "Propellers are off, the flight battery is unplugged, and the USB cable stays in.",
+      "confirmText": "{firmware} for {board} will replace what is on the board.",
+      "hold": "Hold to flash"
+    },
+    "done": {
+      "flash": "The new firmware is on the board",
+      "test": "Test run passed. Nothing was written.",
+      "flashText": "The board's own checksum matches the file. A link that was open is opened again by itself. Check the parameters and calibrations before flying.",
+      "testText": "The board answers and fits this firmware. Its old firmware is starting again.",
+      "notRestarted": "The board fits this firmware, but it didn't confirm its start. Unplug it and plug it in again.",
+      "ok": "OK"
+    },
+    "cancelled": "Stopped. Nothing was changed.",
+    "failed": {
+      "flash": "The board wasn't flashed",
+      "test": "The test run didn't pass",
+      "erased": "The board has no working firmware now",
+      "unconfirmed": "The board didn't confirm its start",
+      "untouched": "Nothing on the board was changed.",
+      "erasedText": "It isn't broken: its bootloader still works. Leave it plugged in, or unplug it and plug it in again, then flash it once more."
+    },
+    "flashError": {
+      "no_firmware": "The firmware file is no longer ready. Download or choose it again.",
+      "busy": "Another flash is running.",
+      "armed": "The vehicle is armed. Disarm it first.",
+      "reboot_refused": "The vehicle refused to restart into its bootloader: {result}.",
+      "radio_port": "This port belongs to a telemetry radio. Use the board's own USB port.",
+      "no_board": "No board answered. Try another USB cable, or choose to wait for a board to be plugged in.",
+      "several_boards": "{count} boards answered. Leave only the one to flash plugged in.",
+      "port": "Port {port} can't be used: {message}",
+      "wrong_board": "This is {board}, but the firmware is for {firmware}.",
+      "too_large": "The firmware needs {needed}, but the board has room for {room}.",
+      "unknown_bootloader": "The board's bootloader has version {rev}, which this app doesn't know.",
+      "no_reply": "The board stopped answering. Step: {stage}.",
+      "bad_reply": "The board gave an answer that makes no sense. Step: {stage}.",
+      "bad_checksum": "What is on the board isn't what was sent. Step: {stage}.",
+      "refused": {
+        "failed": "The board reported a failure. Step: {stage}.",
+        "invalid": "The board doesn't take this command. Step: {stage}.",
+        "bad_silicon": "This revision of the chip can't be flashed. Step: {stage}."
+      },
+      "no_port_list": "The computer doesn't say which ports it has: {message}",
+      "start_unconfirmed": "The new firmware is written and its checksum matches, but the board may not have finished. Unplug it and plug it in again. If it doesn't start, flash it once more.",
+      "core": "The app couldn't do it: {message}"
+    },
+    "error": {
+      "network": "Couldn't reach firmware.ardupilot.org: {message}",
+      "not_published": "ArduPilot no longer has this file. Update the list.",
+      "too_large": "The file is larger than {size}, so it can't be firmware.",
+      "bad_list": "ArduPilot's list can't be read: {message}",
+      "not_listed": "This version isn't in the list any more. Update the list.",
+      "bad_file": {
+        "not_apj": "This isn't an .apj firmware file.",
+        "field": "The file is incomplete: {name} is missing or wrong.",
+        "damaged": "The file is damaged: its content doesn't unpack.",
+        "size": "The file is damaged: its content doesn't have the stated length.",
+        "empty": "There is no firmware in the file."
+      },
+      "mismatch": {
+        "board_id": "The downloaded file is for another board than ArduPilot's list says. It isn't used.",
+        "size": "The downloaded file doesn't have the size in ArduPilot's list. It isn't used.",
+        "version": "The downloaded file isn't the version in ArduPilot's list. It isn't used."
+      },
+      "file": "The file can't be read: {message}",
+      "flashing": "A board is being flashed. Wait until that's done."
+    },
+    "recovery": {
+      "title": "If a flash goes wrong",
+      "description": "From the simplest to the last resort.",
+      "again": "Flash it again",
+      "againText": "A board that lost its firmware halfway stays in its bootloader. Unplug it, choose “Wait for a board to be plugged in”, flash, and plug it in when asked.",
+      "cable": "Rule out the cable",
+      "cableText": "Use a USB cable that carries data, plug it straight into the computer, and close other ground stations.",
+      "previous": "Go back to the last version that worked",
+      "previousText": "If the new firmware doesn't start or doesn't connect, flash an older stable version, then load your saved parameters.",
+      "dfu": "Restore the bootloader over DFU",
+      "dfuText": "Only if the board doesn't show up at all. This app doesn't do it: hold the board's BOOT or DFU button while plugging it in, then write the file ending in _with_bl.hex with STM32CubeProgrammer. It holds the bootloader and the firmware. Not every board has such a button or file.",
+      "dfuFile": "Files for this board",
+      "dfuGuide": "ArduPilot's guide"
+    }
+  },
+  "firstSetup": {
+    "progress": "{done} of {total} steps finished",
+    "intro": "Do the steps in any order. The state comes from the drone itself, so it also follows changes made elsewhere.",
+    "continue": "Continue",
+    "saveParams": "Save parameters",
+    "checks": "What this step checks",
+    "confirm": "Confirm",
+    "takeBack": "Undo",
+    "navLabel": "Steps",
+    "choose": "Choose",
+    "state": {
+      "done": "Done",
+      "check": "Your check",
+      "todo": "To do",
+      "attention": "Needs attention",
+      "absent": "Not on this drone",
+      "unknown": "Unknown"
+    },
+    "notCopter": {
+      "title": "This guide is for multicopters",
+      "text": "The connected vehicle is not one. Its settings are under Flight Controller and Sensors."
+    },
+    "helicopter": {
+      "title": "This guide is not for helicopters",
+      "text": "A helicopter needs a different setup for its swashplate and rotor speed. Follow the traditional helicopter pages on ardupilot.org."
+    },
+    "check": {
+      "frame": {
+        "title": "Frame",
+        "todo": "No frame is set yet. Pick one and restart the flight controller.",
+        "check": "Does the picture match your drone, with the front at the top?",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "orientation": {
+        "title": "Board orientation",
+        "check": "Does the horizon move the way the drone does when you tilt it?",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "accel": {
+        "title": "Accelerometer",
+        "done": "The drone has a stored calibration.",
+        "todo": "Not calibrated yet."
+      },
+      "level": {
+        "title": "Level",
+        "check": "Does the horizon show level when the drone stands level? If not, set the level again below.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "rcInput": {
+        "title": "Radio input",
+        "done": "The drone receives {count} channels.",
+        "todo": "The drone receives no radio channels. Turn the transmitter on, or set up the receiver below.",
+        "lost": "The drone is not answering.",
+        "maybeOld": "The channels may be old: the drone does not report the radio signal. Move a stick to check.",
+        "ports": "More than one port is set to a receiver: {ports}. ArduPilot uses only one."
+      },
+      "rcRange": {
+        "title": "Stick range",
+        "done": "The drone has its own stick ranges.",
+        "check": "The ranges are still the defaults. Calibrate them, or confirm that the sticks reach both ends.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "channels": {
+        "title": "Stick directions",
+        "check": "Do roll, pitch, throttle and yaw move the right bars? Only pitch is reversed: stick forward gives a low value.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "modes": {
+        "title": "Flight modes",
+        "todo": "No channel is set for the mode switch.",
+        "check": "The mode switch is on channel {channel}. Does every position give the mode you want, with Stabilize in one of them?",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "armSwitch": {
+        "title": "Arm switch",
+        "done": "On channel {channel}.",
+        "check": "No switch arms the drone. Confirm this if you arm with the sticks.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "estop": {
+        "title": "Motor emergency stop",
+        "done": "On channel {channel}.",
+        "todo": "No switch stops the motors."
+      },
+      "switchConflict": {
+        "title": "Switch conflict",
+        "duplicate": "Channels {channels} have the same function. ArduPilot will not arm.",
+        "reserved": "A stick or the mode switch also has a switch function: channel {channels}."
+      },
+      "outputs": {
+        "title": "Motor outputs",
+        "done": "Every motor of this frame has one output.",
+        "missing": "These motors have no output: {motors}.",
+        "doubled": "Motor {motor} is on more than one output: {outputs}.",
+        "noTable": "This app has no motor table for this frame. Check the outputs by hand."
+      },
+      "esc": {
+        "title": "ESCs",
+        "dshot": "Set to DShot. No throttle calibration is needed.",
+        "can": "All motors go out over CAN. No throttle calibration is needed.",
+        "brushed": "Set to brushed motors.",
+        "range": "Set to a fixed range for each output.",
+        "unknown": "The drone does not say which ESC signal it uses.",
+        "io_unsupported": "Motors are on outputs 1 to 8, which this board drives through a second processor without DShot. Move the motors to the AUX outputs or use PWM.",
+        "io_off": "Motors are on outputs 1 to 8, but DShot is off for them (BRD_IO_DSHOT). Set up the ESCs again below.",
+        "io_rate": "DShot1200 does not work on outputs 1 to 8 of this board. Use DShot300 or DShot600."
+      },
+      "escRange": {
+        "title": "ESC throttle range",
+        "check": "PWM and OneShot ESCs must learn the throttle range. Confirm this once it is done.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "motors": {
+        "title": "Motor order and direction",
+        "check": "With the propellers off: does each motor sit where the picture shows it, and turn the right way?",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "monitor": {
+        "title": "Battery monitor",
+        "todo": "The battery is not measured, so a battery failsafe cannot work.",
+        "check": "Does the voltage below match a multimeter or a battery checker?",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "startingValues": {
+        "title": "Starting values",
+        "done": "The battery voltage range is set.",
+        "todo": "Not worked out yet for this propeller and battery."
+      },
+      "voltages": {
+        "title": "Low battery limits",
+        "done": "Low at {low} V, critical at {critical} V.",
+        "todo": "At least one of the two voltages is 0. Set both, so that the battery failsafe can act."
+      },
+      "failsafes": {
+        "title": "Failsafes",
+        "done": "Each one is set to Land. The table below says when it acts.",
+        "todo": "Turned off: {list}.",
+        "check": "Not all of them land in every mode. Confirm this if you chose it.",
+        "unknown": "The drone has none of these settings.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "compass": {
+        "title": "Compass",
+        "done": "The drone has a stored calibration. Calibrate again after moving the compass or the wiring.",
+        "todo": "Not calibrated yet.",
+        "notFound": "No compass was found when the drone started. Check the wiring, or turn the compass off below if there is none.",
+        "absent": "The compass is turned off.",
+        "yawSource": "The compass is turned off, but the drone still takes its heading from it (EK3_SRC1_YAW)."
+      },
+      "gps": {
+        "title": "GPS",
+        "done": "The GPS has a 3D fix.",
+        "todo": "The GPS is found but has no 3D fix yet. Give it a clear view of the sky.",
+        "notFound": "No GPS was found. Check the wiring, or set its type to None below if there is none.",
+        "absent": "The GPS is turned off. Modes that hold a position will not work.",
+        "lost": "No current GPS data."
+      },
+      "reboot": {
+        "title": "Restart",
+        "todo": "Some settings take effect only after a restart."
+      },
+      "prearm": {
+        "title": "Pre-arm checks",
+        "done": "ArduPilot is ready to arm.",
+        "failing": "ArduPilot will not arm. The reasons are below.",
+        "disabled": "The pre-arm checks are turned off.",
+        "armed": "The drone is armed.",
+        "unknown": "The drone gives no result."
+      },
+      "hover": {
+        "title": "First hover",
+        "check": "Confirm this after the first steady hover.",
+        "confirmed": "You confirmed it for the current settings."
+      },
+      "batteryLimit": {
+        "title": "Battery failsafe",
+        "done": "It has a low and a critical voltage.",
+        "noMonitor": "The battery is not measured, so there is no battery failsafe. Set it up in Battery and start values.",
+        "noLimit": "The low or the critical voltage is 0. Set both in Battery and start values."
+      },
+      "script": {
+        "title": "QuickTune script",
+        "todo": "It is not on the drone yet.",
+        "off": "It is on the drone, but QuickTune is off (QUIK_ENABLE).",
+        "done": "It is on the drone, and QuickTune is on.",
+        "noScripting": "The firmware on this drone cannot run scripts, and ArduPilot for multicopters has QuickTune only as a script.",
+        "noPosition": "QuickTune is flown in Loiter, which needs a GPS and a heading, for example from a compass."
+      },
+      "tuneSwitch": {
+        "title": "QuickTune switch",
+        "todo": "No switch starts the tune yet.",
+        "done": "On channel {channel}.",
+        "neverSaves": "With two positions and no automatic save time, a tune is never saved. Write the switch again below."
+      },
+      "loiter": {
+        "title": "Loiter",
+        "todo": "No position of the mode switch is Loiter. Set one in Modes and switches.",
+        "done": "It is on the mode switch."
+      },
+      "tuned": {
+        "title": "Drone tuned",
+        "check": "Confirm after a tune is saved, or if the drone is tuned already.",
+        "confirmed": "You confirmed it for these gains."
+      }
+    },
+    "orientation": {
+      "title": "Board orientation",
+      "description": "How the flight controller is turned in the frame. It takes effect after a restart; calibrate the accelerometer again afterwards.",
+      "look1": "Lift the nose: the horizon moves down.",
+      "look2": "Lift the left side: the horizon tilts to the left.",
+      "look3": "Turn the drone to the right: the heading goes up.",
+      "look4": "If any of them is wrong, change the orientation, restart and try again."
+    },
+    "review": {
+      "open": "Review changes",
+      "intro": "Nothing is written yet. Untick what you do not want to change.",
+      "nothing": "The drone already has these values.",
+      "same": "Already right: {count}.",
+      "missing": "Not on this vehicle: {list}.",
+      "armed": "Disarm the drone first.",
+      "offline": "The drone is not answering.",
+      "busy": "Wait until the parameters are read or written.",
+      "outdated": "Values on the drone changed. Review them again.",
+      "writing": "Writing {done} of {total}…",
+      "back": "Back",
+      "close": "Close",
+      "write": "Write {count} values",
+      "written": "{count} values written",
+      "partial": "{done} of {total} values written",
+      "partialHint": "Stopped at {name}, which was not confirmed.",
+      "failed": "Not everything was written. The list shows what is left.",
+      "reboot": "Restart the flight controller for the changes to take effect. The button is at the top of the page."
+    },
+    "receiver": {
+      "title": "Receiver",
+      "description": "Which receiver it is and which port it is wired to.",
+      "pick": "Receiver type",
+      "port": "Port",
+      "portHint": "The name is printed on the board or in its manual.",
+      "nowOn": "Now on SERIAL{ports}",
+      "type": {
+        "elrs_mavlink": "ELRS in MAVLink mode",
+        "crsf": "ELRS or Crossfire (CRSF)",
+        "serial": "SBUS or another serial receiver",
+        "pin": "On the board's RC input pin"
+      },
+      "hint": {
+        "elrs_mavlink": "The receiver carries both the sticks and telemetry. Set its serial protocol to MAVLink, and the packet rate and telemetry in the transmitter.",
+        "crsf": "Both wires, TX and RX, must be connected for telemetry.",
+        "serial": "ArduPilot recognises the protocol by itself. SBUS needs an inverted port on some boards.",
+        "pin": "Nothing has to be set. Turn the transmitter on and check the channels below."
+      },
+      "elrs420k": "ELRS at 420,000 baud",
+      "elrs420kHint": "For ELRS receivers that lose channels at the standard rate.",
+      "ownLinkTitle": "This port may carry your connection",
+      "ownLink": "The port is set to MAVLink now. If this app is connected through it, the connection ends after the restart. Connect over USB first.",
+      "reverse": "Pick a channel above. Reverse it here only if it cannot be reversed in the transmitter."
+    },
+    "switches": {
+      "title": "Arm and stop switches",
+      "description": "Press Find and move the switch, or pick its channel.",
+      "arm": "Arm and disarm",
+      "armHint": "High arms, low disarms.",
+      "estop": "Motor emergency stop",
+      "estopHint": "High stops all motors at once, also in flight.",
+      "find": "Find",
+      "moveIt": "Move the switch…",
+      "position": {
+        "low": "Low",
+        "middle": "Middle",
+        "high": "High"
+      },
+      "keepLow": "Put both switches to Low before you write.",
+      "combined": "One switch does both. Low stops the motors at once, also in flight. Middle lets them run but does not arm. High arms. Put it to Low before you write.",
+      "noInput": "No radio input. Turn the transmitter on to find a switch by moving it.",
+      "combinedHint": "On the same switch: high arms, low stops the motors."
+    },
+    "esc": {
+      "title": "ESCs",
+      "description": "The signal between the flight controller and the ESCs.",
+      "kind": {
+        "dshot": "DShot",
+        "pwm": "PWM, OneShot",
+        "can": "CAN"
+      },
+      "type": "Signal",
+      "about": {
+        "dshot": "A digital signal most newer ESCs understand. DShot300 or DShot600 suits most drones.",
+        "pwm": "For older or larger ESCs. They have to learn the throttle range.",
+        "can": "DroneCAN ESCs. The output numbers still decide which ESC is which motor. Change the direction in the ESC, or swap two motor wires."
+      },
+      "canMissing": "These settings appear only after CAN is on and the drone has restarted: {list}. Write, restart, then review again.",
+      "ioTitle": "DShot will not work on these outputs",
+      "bidirectional": "Only if both the ESC firmware and these outputs support it. The app cannot check either.",
+      "calibration": {
+        "title": "Take the propellers off",
+        "warning": "During the calibration the motors get full throttle. This app never starts it. Do not do it with DShot or CAN ESCs.",
+        "step1": "Take all propellers off and calibrate the radio first.",
+        "step2": "Disconnect the battery and USB. Turn the transmitter on with the throttle at the top.",
+        "step3": "Connect the battery and wait until the flight controller is in calibration mode (its lights change).",
+        "step4": "Leave the throttle at the top, disconnect the battery and connect it again. Press the safety button if there is one.",
+        "step5": "Wait for the ESC tones, then pull the throttle to the bottom and wait for the long tone.",
+        "step6": "Disconnect the battery, connect it again and check that all motors start together in the motor test.",
+        "source": "Some ESCs need another procedure; follow their manual. ArduPilot's steps: ardupilot.org/copter/docs/esc-calibration.html"
+      },
+      "signal": {
+        "0": "PWM",
+        "1": "OneShot",
+        "2": "OneShot125",
+        "4": "DShot150",
+        "5": "DShot300",
+        "6": "DShot600",
+        "7": "DShot1200"
+      }
+    },
+    "motors": {
+      "noStopTitle": "Set a motor emergency stop first",
+      "noStop": "During a motor test the arm switch does not stop the motors. A motor emergency stop on the transmitter does. Set it in Modes and switches.",
+      "byHandTitle": "Check this frame by hand",
+      "tri": "Guided mapping is not available for a tricopter. Motor 1 is front right, Motor 2 front left and Motor 4 at the back. The tail servo is on the output with the function Motor 7. In the motor test, position 3 moves the servo.",
+      "coaxial": "Guided mapping is not available for frames with two motors on one arm. Spin the motors one by one in the motor test, compare them with the picture and change the output functions below.",
+      "noTable": "The app does not know this motor layout. Spin the motors one by one in the motor test and compare them with ArduPilot's motor order diagrams."
+    },
+    "battery": {
+      "description": "Compare the voltage with a multimeter. If it differs, change the voltage multiplier.",
+      "limits": "Low battery limits",
+      "limitsDescription": "At the low and the critical voltage the battery failsafe acts. The starting values above can work them out."
+    },
+    "failsafes": {
+      "title": "Land on every failsafe",
+      "description": "For the first flight, landing where it is keeps the drone close and simple to predict.",
+      "noLimitsTitle": "The battery failsafe has no voltage",
+      "noLimits": "The low battery voltage is 0, so the battery failsafe does not act on the voltage. Set it in Battery and start values.",
+      "when": {
+        "radio": "Radio lost",
+        "gcs": "Ground station lost",
+        "batteryLow": "Battery low",
+        "batteryCritical": "Battery critical",
+        "ekf": "Position estimate lost"
+      },
+      "then": {
+        "radio": "Lands",
+        "batteryLow": "Lands",
+        "batteryCritical": "Lands",
+        "ekf": "Lands from modes that need a position",
+        "radioNotAuto": "Lands, but flies on in Auto",
+        "radioNotGuided": "Lands, but flies on in Guided and Follow",
+        "radioNotAutoGuided": "Lands, but flies on in Auto, Guided and Follow",
+        "gcsAuto": "Lands from automatic modes only",
+        "gcsNotAuto": "Lands, but flies on in Auto",
+        "gcsRarely": "Lands from automatic modes only, but flies on in Auto",
+        "gcsAlways": "Lands"
+      },
+      "note1": "The drone lands where it is, so fly over open ground, away from people. Without a GPS position it drifts with the wind while landing.",
+      "note2": "With ELRS in MAVLink mode the ground station failsafe may never act, because the sticks count as a ground station.",
+      "note3": "After the first flights, look at these again. ArduPilot suggests Return to Launch for a low battery and Land for a critical one.",
+      "fliesOnTitle": "An option keeps the drone flying after a failsafe",
+      "fliesOn": "FS_OPTIONS is set so that the drone flies on in some modes when it loses the radio or this app. The table below shows which. To make it land there too, tick FS_OPTIONS in the review; it starts unticked and changes nothing else in FS_OPTIONS.",
+      "gcsNotAutoTitle": "Losing this app does not land the drone in Auto",
+      "gcsNotAuto": "In Auto it flies on with its mission. In every other mode a lost link to this app makes the drone land, also when you fly it yourself.",
+      "gcsRarelyTitle": "Losing this app lands the drone in few modes",
+      "gcsRarely": "In Auto it flies on with its mission, and in modes you fly yourself it keeps flying with your transmitter in control. It lands only from other automatic modes, such as Guided.",
+      "gcsAutoTitle": "Losing this app does not land the drone in every mode",
+      "gcsAuto": "In modes you fly yourself, such as Stabilize, Alt Hold and Loiter, it keeps flying and your transmitter stays in control. It lands only from automatic modes, such as Auto and Guided. This is ArduPilot's default.",
+      "gcsAutoTick": "To land in every mode, tick FS_OPTIONS in the review; do that only if you always fly with the app connected.",
+      "gcsAlwaysTitle": "Losing this app also lands the drone",
+      "gcsAlways": "With the ground station failsafe on, a lost link to this app makes the drone land in every mode. If you may fly without the app, leave FS_GCS_ENABLE at 0."
+    },
+    "compass": {
+      "outdoorsTitle": "Do this outdoors",
+      "outdoors": "Stay away from cars, steel and reinforced concrete, and keep phones and keys off you.",
+      "fitted": "What is fitted",
+      "fittedDescription": "If the drone has no compass or no GPS, turn it off here. The guide then marks it as not on this drone.",
+      "satellites": "Satellites: {count}",
+      "can": "A CAN compass is found by itself once CAN is on. A CAN GPS needs the type DroneCAN. Without a compass, ArduPilot may still refuse to arm; the last step shows it."
+    },
+    "hover": {
+      "title": "First hover",
+      "description": "In an open place without people, in light wind.",
+      "before": "Before",
+      "flight": "In the air",
+      "before1": "Save the parameters on the Overview page.",
+      "before2": "Check the motor order and direction once more after any work on the drone.",
+      "before3": "Propellers on tight, each on the right motor and the right way up.",
+      "before4": "Battery full and strapped down.",
+      "before5": "Try the motor emergency stop and the arm switch without propellers.",
+      "flight1": "Take off in Stabilize to about 2 m, away from you.",
+      "flight2": "If it shakes or tips over, land and disarm at once.",
+      "flight3": "Hover for a minute, land and feel the motors: they should be warm at most.",
+      "flight4": "Try Alt Hold, then Loiter if the drone has a GPS."
+    },
+    "notLive": "Nothing is known now: the drone is not heard, or its parameters must be read again."
+  },
+  "quicktune": {
+    "install": {
+      "title": "Put QuickTune on the drone",
+      "description": "The app downloads ArduPilot's script for your firmware, checks it and stores it on the drone's memory card."
+    },
+    "stage": {
+      "scripting": "Turn on scripting and restart the flight controller",
+      "store": "Download the script, check it and store it on the card",
+      "restart": "Restart the scripts and read the parameters",
+      "enable": "Turn on QuickTune"
+    },
+    "mark": {
+      "done": "Done",
+      "running": "Running",
+      "asks": "Your choice",
+      "failed": "Stopped",
+      "waiting": "—"
+    },
+    "release": "Version",
+    "source": "Downloaded from",
+    "start": "Download and set up",
+    "again": "Download again",
+    "goOn": "Continue",
+    "keep": "Keep and start it",
+    "replace": "Replace it",
+    "running": "Keep the drone connected.",
+    "asks": "The card already has this script, or part of one from an upload that was cut off.",
+    "on": "QuickTune is on.",
+    "offline": "No internet, or your own script? Copy it to the scripts folder on the Files page.",
+    "files": "Open Files",
+    "noScriptTitle": "No script for this firmware",
+    "none": {
+      "unknown_firmware": "The drone has not reported its firmware version yet.",
+      "too_old": "The app supports QuickTune from ArduPilot 4.5. Update the firmware first.",
+      "not_copter": "This step is for multicopters only."
+    },
+    "developmentTitle": "Development firmware",
+    "development": "This firmware is not a release, so the app uses the script from {release}, the newest one it knows.",
+    "untestedTitle": "Newer than this app",
+    "untested": "The app has not been tested with the script from {release}. It checks that the file is a QuickTune script, but not its exact content.",
+    "noAbortTitle": "This script does not stop by itself",
+    "noAbort": "It has no limit on the attitude error, or the limit is off (QUIK_ANGLE_MAX). If the drone shakes hard, put the switch to Low at once.",
+    "dialog": {
+      "title": "Set up QuickTune?",
+      "enable": "The script runs on the drone already. The app writes QUIK_ENABLE = 1.",
+      "store": "The app downloads the script, stores it on the drone, restarts its scripts and turns QuickTune on.",
+      "storeReboot": "The app downloads the script, stores it on the drone, restarts its scripts and turns QuickTune on. The flight controller restarts on the way, and the connection drops for a while.",
+      "startOnly": "The app restarts the drone's scripts and turns QuickTune on.",
+      "startOnlyReboot": "The app restarts the flight controller and the drone's scripts, and turns QuickTune on. The connection drops for a while."
+    },
+    "problem": {
+      "otherVehicle": "Another drone is connected now.",
+      "offline": "The drone is not answering.",
+      "armed": "The drone is armed. Disarm it to go on.",
+      "read": "The parameters could not be read.",
+      "write": "{name} was not written.",
+      "noScripting": "This firmware cannot run scripts.",
+      "reboot": "The flight controller did not take the restart.",
+      "notBack": "The drone did not come back after the restart.",
+      "restart": "The drone did not restart its scripts.",
+      "notRunning": "The script is on the card, but the drone did not say that it runs.",
+      "memory": "The drone has too little memory for the script (SCR_HEAP_SIZE is {size}), and it will not arm like this. Set a higher value in Parameters, restart the drone, then keep and start the script. If that is not possible, delete VTOL-quicktune.lua on the Files page and restart.",
+      "no_script": "There is no script for this firmware.",
+      "not_published": "ArduPilot has not published a script for this version.",
+      "network": "The download failed: {message}",
+      "wrong_file": "The downloaded file is not the expected script. Nothing was sent to the drone.",
+      "scriptError": "A script on the drone stopped with an error, and the drone will not arm like this. It said: {text}"
+    },
+    "switch": {
+      "title": "QuickTune switch",
+      "description": "Press Find and move the switch, or pick its channel. Channels with another function are not listed.",
+      "label": "QuickTune",
+      "hint": "Starts, puts back and saves the tune.",
+      "kind": "Switch type",
+      "three": "Three positions",
+      "two": "Two positions",
+      "now": "Now",
+      "keepLow": "Move the switch and see which way is which on your radio. Put it to Low before you write."
+    },
+    "effect": {
+      "revert": "Stops and puts the old gains back",
+      "tune": "Tunes, only while flying",
+      "save": "Saves the new gains",
+      "tuneAndSave": "Tunes, and saves by itself a few seconds after the end",
+      "nothing": "Nothing",
+      "tuneNeverSave": "Tunes, but never saves until you write this switch again"
+    },
+    "fly": {
+      "title": "Fly the tune",
+      "description": "In an open place without people, in light wind, with a full battery and after a good first hover.",
+      "step1": "Save the parameters on the Overview page, so that you can go back.",
+      "step2": "Take off with the QuickTune switch on Low, and climb to about 10 m.",
+      "step3": "Switch to Loiter and let the drone stand still.",
+      "step4": "Move the switch to the position that tunes. Small shakes are normal. Leave the sticks alone: moving them pauses the tune.",
+      "step5": "If it shakes hard, move the switch to Low. The old gains come back at once.",
+      "step6": "Wait for \"Done, not saved\" in the QuickTune panel in Live. With three positions, move the switch to the one that saves. With two, leave it where it is. Land only after the panel says \"Saved\": landing first puts the old gains back.",
+      "step7": "After landing, put the switch to Low, compare the gains below and confirm the tune at the top of this page."
+    },
+    "other": {
+      "title": "Other ways to tune",
+      "description": "QuickTune cannot run on this drone as it is.",
+      "autotune": "AutoTune: a flight mode of this firmware that finds the gains by itself. It takes longer and needs more room.",
+      "noAutotune": "AutoTune, if you install firmware that has it. This one seems to have none.",
+      "hand": "Tuning by hand: change the gains in small steps between short flights.",
+      "custom": "Your own firmware build with scripting from custom.ardupilot.org. It may not fit on a small flight controller."
+    },
+    "enable": "Turn on QuickTune",
+    "axis": {
+      "RLL": "Roll",
+      "PIT": "Pitch",
+      "YAW": "Yaw"
+    },
+    "panel": {
+      "title": "QuickTune",
+      "switch": "Switch",
+      "switchOn": "Switch, channel {n}",
+      "noSwitch": "No switch set",
+      "unread": "Parameters not read",
+      "noRadio": "No radio signal",
+      "noMessage": "No message yet",
+      "seconds": "{n} s ago",
+      "minutes": "{n} min ago",
+      "hours": "{n} h ago",
+      "state": {
+        "none": "No news",
+        "ready": "Ready",
+        "notFlying": "Not started",
+        "tuning": "Tuning",
+        "tuningAxis": "Tuning {axis}",
+        "done": "Done, not saved",
+        "saved": "Saved",
+        "reverted": "Put back",
+        "aborted": "Stopped",
+        "error": "Script error",
+        "unconfirmed": "Not confirmed"
+      },
+      "text": {
+        "none": "The drone has said nothing about a tune since the app connected.",
+        "ready": "The script runs. No tune yet.",
+        "notFlying": "The drone tunes only while flying.",
+        "tuning": "Leave the sticks alone.",
+        "done": "Save before you land, or the new gains are lost.",
+        "doneAuto": "Keep flying and leave the switch where it is until this says Saved.",
+        "doneNever": "This switch cannot save. After landing, write it again in First setup.",
+        "saved": "The new gains stay. After landing, compare them in First setup.",
+        "reverted": "The old gains are back. Switch to Low before another tune.",
+        "aborted": "It did not hold its attitude. The old gains are back. Switch to Low before another tune.",
+        "error": "New gains may still be active. Land. A restart brings the saved ones back.",
+        "unconfirmed": "It landed without news of the gains. Compare them in First setup."
+      }
+    },
+    "compare": {
+      "title": "Gains of the last tune",
+      "saved": "The drone said that it saved the tune. After several tunes in a row, before means before the first of them.",
+      "unconfirmed": "The drone landed without saying whether it saved the tune.",
+      "axis": "Axis",
+      "change": "{before} → {now}",
+      "noBefore": "The app does not know the gains from before this tune, so it shows only the ones now.",
+      "same": "All gains are the same as before the tune.",
+      "changed": "The drone has new gains. Make a short, careful hover first.",
+      "unread": "Read the gains from the drone to compare them.",
+      "read": "Read from the drone"
+    }
+  }
+}

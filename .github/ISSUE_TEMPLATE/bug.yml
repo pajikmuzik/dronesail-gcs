@@ -1,0 +1,73 @@
+name: Bug report
+description: Something doesn't work, or shows something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everything here is public.** The app's log can name places you flew to, folders and network addresses. Telemetry recordings (`.tlog`) and vehicle logs (`.bin`) contain positions. Look through every file and screenshot before you attach it, and never post keys or passwords.
+  - type: checkboxes
+    id: danger
+    attributes:
+      label: Danger
+      options:
+        - label: This could hurt someone or crash a vehicle.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, step by step, what happened, and what you expected. A screenshot often helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: Settings → Report a bug shows it. If you built the app yourself, add the commit.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: system-version
+    attributes:
+      label: Version of the operating system
+      placeholder: macOS 26, Windows 11, Ubuntu 24.04 …
+  - type: dropdown
+    id: vehicle
+    attributes:
+      label: Vehicle
+      options:
+        - No vehicle connected
+        - Multicopter
+        - Plane
+        - QuadPlane
+        - Rover or boat
+        - Simulator (SITL)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: ardupilot
+    attributes:
+      label: ArduPilot version and flight controller
+      placeholder: Copter 4.6.3, SpeedyBee F405 V4
+  - type: input
+    id: link
+    attributes:
+      label: Connection
+      placeholder: USB, ELRS over WiFi (UDP), telemetry radio at 57600 …
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: How often it happens, whether another ground station shows the same, lines from the log. Settings → Report a bug → Open log folder leads to the log.

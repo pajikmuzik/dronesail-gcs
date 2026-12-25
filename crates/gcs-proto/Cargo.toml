@@ -1,0 +1,23 @@
+[package]
+name = "gcs-proto"
+description = "MAVLink transports, frame codec and .tlog read/write for DroneSail GCS. No Tauri dependency."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+gcs-types.workspace = true
+mavlink.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-serial.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

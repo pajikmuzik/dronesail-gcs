@@ -1,0 +1,165 @@
+/*
+ * DroneSail GCS design tokens — direction A "Calm graphite" (ADR 0004).
+ *
+ * Every visual decision resolves to one of these custom properties.
+ * Components use the Tailwind utilities mapped in styles/main.css
+ * (bg-surface, text-fg-muted, rounded-md, …), never raw hex values.
+ *
+ * Rules:
+ * - One accent colour (cobalt). Red/amber/green are reserved for status.
+ * - Light and dark are both first-class: switch with <html data-theme>.
+ */
+
+:root {
+  /* Typography ------------------------------------------------------- */
+  --ff-sans: 'Inter Variable', -apple-system, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  --ff-mono: 'SF Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+  --fs-caption: 0.75rem; /* 12px — captions, timestamps */
+  --fs-label: 0.8125rem; /* 13px — field labels, tile labels */
+  --fs-body-sm: 0.875rem; /* 14px — dense UI text */
+  --fs-body: 0.9375rem; /* 15px — default UI text */
+  --fs-title-sm: 1.0625rem; /* 17px — panel titles */
+  --fs-title: 1.375rem; /* 22px — page titles */
+  --fs-value: 1.75rem; /* 28px — telemetry values */
+  --fs-value-lg: 2.5rem; /* 40px — hero values (sunlight readable) */
+
+  /* Spacing (4 px grid) and sizing --------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --hit: 2.75rem; /* 44 px minimum touch target */
+  --scrollbar: 0.625rem; /* room a scrollbar takes beside its content */
+  --panel-left: 22rem;
+  --panel-right: 19rem;
+  --dock-height: 3.5rem;
+
+  /* Radius ------------------------------------------------------------- */
+  --r-sm: 0.5rem; /* 8px — inputs, small controls */
+  --r-md: 0.75rem; /* 12px — panels, dialogs */
+  --r-tile: 0.625rem; /* 10px — tiles inside panels */
+  --r-pill: 999px;
+
+  /* Motion ------------------------------------------------------------- */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layers --------------------------------------------------------------- */
+  --z-map: 0;
+  --z-panels: 10;
+  --z-dock: 30;
+  --z-overlay: 35;
+  --z-popover: 40;
+  --z-dialog: 50;
+  /* The list of a select, which may be in a dialog. */
+  --z-select: 55;
+  --z-toast: 60;
+
+  /* Colour: light theme ------------------------------------------------ */
+  --canvas: #eceeef;
+  --surface: #ffffff;
+  --surface-2: #f5f6f7;
+  --surface-3: #eceef0;
+  --surface-glass: rgb(255 255 255 / 0.72);
+  --fg: #17191c;
+  --fg-muted: #5f656c;
+  --fg-subtle: #858b92;
+  --line: rgb(20 24 28 / 0.08);
+  --line-strong: rgb(20 24 28 / 0.16);
+  --accent: #2f62f5;
+  --accent-hover: #2453db;
+  --accent-soft: rgb(47 98 245 / 0.1);
+  --on-accent: #ffffff;
+  --focus-ring: rgb(47 98 245 / 0.45);
+  --ok: #1a8a4a;
+  --ok-soft: rgb(31 157 85 / 0.12);
+  --warn: #a86300;
+  --warn-soft: rgb(194 120 3 / 0.13);
+  --bad: #c62a33;
+  --bad-soft: rgb(209 50 58 / 0.11);
+  --bad-hover: #a8222a;
+  --on-bad: #ffffff;
+  --scrim: rgb(15 17 19 / 0.32);
+  --elev-sm: 0 1px 2px rgb(16 20 24 / 0.06), 0 0 0 1px var(--line);
+  --elev-md: 0 4px 14px rgb(16 20 24 / 0.08), 0 0 0 1px var(--line);
+  --elev-lg: 0 16px 48px rgb(16 20 24 / 0.16), 0 0 0 1px var(--line);
+  --map-background: #e4e7e4;
+  --map-water: #cfdbe6;
+  --hud-sky: #4d82bf;
+  --hud-ground: #7d5c3e;
+  --hud-fg: #ffffff;
+  --hud-symbol: #ffcc33;
+  --hud-panel: rgb(10 14 18 / 0.55);
+  /* Chart series, to be used in this order: neighbours are validated for
+     colour-blind readers on this surface, other pairs are not. Orange, aqua,
+     yellow and magenta sit below 3:1, so charts label every series with its
+     value in text. */
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #008a17;
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0f1113;
+  --surface: #181b1e;
+  --surface-2: #1f2327;
+  --surface-3: #272c31;
+  --surface-glass: rgb(30 34 38 / 0.72);
+  --fg: #eef0f2;
+  --fg-muted: #a1a8b0;
+  --fg-subtle: #7a828a;
+  --line: rgb(255 255 255 / 0.07);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --accent: #5b86ff;
+  --accent-hover: #7a9dff;
+  --accent-soft: rgb(91 134 255 / 0.16);
+  --on-accent: #ffffff;
+  --focus-ring: rgb(91 134 255 / 0.55);
+  --ok: #3ccf7d;
+  --ok-soft: rgb(60 207 125 / 0.15);
+  --warn: #f2b33d;
+  --warn-soft: rgb(242 179 61 / 0.16);
+  --bad: #ff5c61;
+  --bad-soft: rgb(255 92 97 / 0.16);
+  --bad-hover: #ff7a7e;
+  --on-bad: #1a0506;
+  --scrim: rgb(0 0 0 / 0.5);
+  --elev-sm: 0 1px 2px rgb(0 0 0 / 0.3), 0 0 0 1px var(--line);
+  --elev-md: 0 6px 18px rgb(0 0 0 / 0.35), 0 0 0 1px var(--line);
+  --elev-lg: 0 18px 50px rgb(0 0 0 / 0.5), 0 0 0 1px var(--line-strong);
+  --map-background: #1b1f22;
+  --map-water: #16232f;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-6: #0aac23;
+  --hud-sky: #2b5585;
+  --hud-ground: #5a4129;
+  --hud-fg: #f4f6f8;
+  --hud-symbol: #ffcc33;
+  --hud-panel: rgb(0 0 0 / 0.5);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

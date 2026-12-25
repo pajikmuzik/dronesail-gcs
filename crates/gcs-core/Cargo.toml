@@ -1,0 +1,29 @@
+[package]
+name = "gcs-core"
+description = "Link manager, router, vehicle registry and protocol services for DroneSail GCS. No Tauri dependency."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[dependencies]
+gcs-proto.workspace = true
+gcs-types.workspace = true
+mavlink.workspace = true
+num-traits.workspace = true
+quick-xml.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

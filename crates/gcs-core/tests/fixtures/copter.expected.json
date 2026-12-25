@@ -1,0 +1,9 @@
+{
+  "mav_type": 2,
+  "system_id": 1,
+  "modes": [
+    "STABILIZE",
+    "GUIDED"
+  ],
+  "armed_seen": true
+}

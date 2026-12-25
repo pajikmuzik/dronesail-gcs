@@ -1,0 +1,80 @@
+[workspace]
+resolver = "3"
+members = ["crates/gcs-types", "crates/gcs-proto", "crates/gcs-core", "crates/gcs-log", "crates/gcs-firmware", "crates/gcs-maps", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "GPL-3.0-or-later"
+authors = ["Pavel Mužík"]
+publish = false
+
+[workspace.dependencies]
+gcs-types = { path = "crates/gcs-types" }
+gcs-proto = { path = "crates/gcs-proto" }
+gcs-core = { path = "crates/gcs-core" }
+gcs-log = { path = "crates/gcs-log" }
+gcs-firmware = { path = "crates/gcs-firmware" }
+gcs-maps = { path = "crates/gcs-maps" }
+mavlink = { version = "0.21.0", default-features = false, features = ["std", "dialect-ardupilotmega", "mav2-message-extensions", "serde"] }
+tokio = { version = "1.54", features = ["rt", "rt-multi-thread", "net", "time", "sync", "macros", "io-util", "fs", "process"] }
+# Serial I/O. Pulls in `serialport` (MPL-2.0), used unmodified (ADR 0030).
+tokio-serial = "5.5"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+# FromPrimitive for MAVLink enums (already used by the `mavlink` crate).
+num-traits = "0.2.19"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2.5"
+specta = { version = "=2.0.0-rc.29", features = ["derive"] }
+specta-typescript = "0.0.16"
+tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
+tauri = { version = "2.13.0", features = [] }
+tauri-build = { version = "2.8.0", features = [] }
+# Native open/save dialogs for mission files (M3, owner-approved). Used from
+# Rust only: the web view never sees file paths.
+tauri-plugin-dialog = "2"
+# Opens the page for bug reports and the log folder (M8, ADR 0031). Used from
+# Rust only, with fixed addresses.
+tauri-plugin-opener = "2"
+tempfile = "3"
+# HTTP for the map tile proxy; rustls only, no system OpenSSL (M2 decision).
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2"] }
+# ArduPilot parameter metadata (`apm.pdef.xml`, gzipped when bundled), M4.2,
+# ADR 0007. Both were already built into the app through Tauri.
+quick-xml = "0.38.4"
+flate2 = "1.1.11"
+# The image inside an `.apj` firmware file (M6, ADR 0017). Already in the app
+# through Tauri.
+base64 = "0.22.1"
+# Checks the QuickTune script (M7.2, ADR 0029). Already in the app through
+# other packages.
+sha2 = "0.11.0"
+# Offline maps (M7, ADR 0019). `pmtiles` changes its API often: read its
+# changelog before raising the version. `fs4` is for the free disk space only.
+pmtiles = { version = "0.28.1", default-features = false, features = ["write"] }
+bytes = "1.12"
+# macOS only: keeps the app at full speed while connected (ADR 0020). Both
+# were already in the app through Tauri.
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "NSObject", "NSProcessInfo", "NSString"] }
+fs4 = { version = "1.1", default-features = false, features = ["sync"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+print_stdout = "warn"
+print_stderr = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"

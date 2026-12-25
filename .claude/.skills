@@ -1,0 +1,12 @@
+# Claude Code skills used in this repo. All of them are optional.
+# What they are for and where they come from: docs/CONTRIBUTING.md, "Skills".
+# Format: <skill-name> — <note>
+
+graphify-local-first:graphify-local-first — init/run local Graphify, answer code questions from local graph
+graphify:graphify — repo structure, symbol definitions, callers, dependencies, change impact
+frontend-design:frontend-design — distinctive, intentional visual design for new/reshaped UI
+ui-ux-pro-max:ui-ux-pro-max — UI/UX design intelligence (styles, palettes, fonts, UX guidelines)
+ecc — Everything Claude Code plugin (ecc:* skills, commands and agents)
+
+# The maintainer's personal preference, not a rule for contributors:
+caveman:caveman — use for ALL replies in the maintainer's sessions (short, blunt caveman style)

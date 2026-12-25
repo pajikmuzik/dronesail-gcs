@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '../ui/tokens.css';
+
+/* `dark:` variant follows the data-theme attribute, not the OS setting. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Map design tokens to Tailwind utilities (bg-surface, text-fg-muted, …). */
+@theme inline {
+  --font-sans: var(--ff-sans);
+  --font-mono: var(--ff-mono);
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-glass: var(--surface-glass);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-bad-hover: var(--bad-hover);
+  --color-on-bad: var(--on-bad);
+  --color-scrim: var(--scrim);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --text-caption: var(--fs-caption);
+  --text-label: var(--fs-label);
+  --text-body-sm: var(--fs-body-sm);
+  --text-body: var(--fs-body);
+  --text-title-sm: var(--fs-title-sm);
+  --text-title: var(--fs-title);
+  --text-value: var(--fs-value);
+  --text-value-lg: var(--fs-value-lg);
+
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-tile: var(--r-tile);
+  --radius-pill: var(--r-pill);
+
+  --shadow-sm: var(--elev-sm);
+  --shadow-md: var(--elev-md);
+  --shadow-lg: var(--elev-lg);
+
+  --spacing-hit: var(--hit);
+  --ease-out: var(--ease-out);
+}
+
+/*
+ * A vertical list or page that scrolls: always keeps the scrollbar's room, so
+ * nothing moves when it starts to scroll. To let the bar use the padding of
+ * the box around it, and keep the content's width, add `-mr-(--scrollbar)`
+ * here or take --scrollbar off this box's own right padding.
+ */
+@utility scroll-y {
+  overflow-x: auto;
+  overflow-y: scroll;
+}
+
+@layer base {
+  /*
+   * Scrollbars take their own room, never lie on top of the content. macOS
+   * draws its own ones over it; in WebKit only a styled scrollbar takes
+   * room. `scrollbar-width` and `scrollbar-color` turn this styling off
+   * again, and `scrollbar-gutter` keeps no room there: do not use them.
+   */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar);
+    height: var(--scrollbar);
+  }
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    min-height: 2.5rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: var(--fg-subtle);
+    background-clip: content-box;
+  }
+
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--canvas);
+    color: var(--fg);
+    font-family: var(--ff-sans);
+    font-size: var(--fs-body);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    /* Desktop app, not a web page: no text selection on chrome by default. */
+    user-select: none;
+  }
+
+  input,
+  textarea,
+  [data-selectable] {
+    user-select: text;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Numbers line up in every telemetry readout. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* MapLibre's own colours are for light maps only. */
+.maplibregl-map .maplibregl-ctrl-attrib {
+  background-color: var(--surface-glass);
+  color: var(--fg-muted);
+}

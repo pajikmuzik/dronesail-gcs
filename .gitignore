@@ -1,0 +1,43 @@
+# Rust
+target/
+**/*.rs.bk
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.local
+*.tsbuildinfo
+.eslintcache
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+
+# Recorded data / logs
+*.tlog
+!crates/**/tests/fixtures/*.tlog
+*.log
+
+# OS / editors
+.DS_Store
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
+
+# SITL runtime state (EEPROM, logs)
+tools/sitl/.run/
+
+# Bench app: build, token, simulator state
+tools/bench/.run/
+__pycache__/

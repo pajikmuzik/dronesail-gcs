@@ -1,0 +1,14 @@
+/*
+ * The window until the app sets its theme (--canvas of both), so that a dark
+ * one never flashes white. A file, not a <style> in index.html: that would make
+ * Tauri put a nonce into the content policy, which switches 'unsafe-inline' off
+ * for the styles that components add.
+ */
+html {
+  background: #eceeef;
+}
+@media (prefers-color-scheme: dark) {
+  html {
+    background: #0f1113;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mav_type": 10,
+  "system_id": 1,
+  "modes": [
+    "INITIALISING",
+    "MANUAL",
+    "HOLD"
+  ],
+  "armed_seen": true
+}

@@ -1,0 +1,10 @@
+{
+  "mav_type": 1,
+  "system_id": 1,
+  "modes": [
+    "FBWA",
+    "QHOVER"
+  ],
+  "armed_seen": false,
+  "q_enable": 1
+}
