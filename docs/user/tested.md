@@ -8,7 +8,7 @@ Most of the app was tested only in ArduPilot's simulator. In December 2026 it wa
 | Flight controller | SpeedyBee F405 V4 (`speedybeef4v4`) |
 | ArduPilot | Copter 4.6.0-dev for most tests; 4.7.3 for the most important ones again (over USB) and for the first setup guide (over USB and ELRS) |
 | Links | USB, and WiFi (UDP) from an ELRS 2.4 GHz transmitter in MAVLink mode |
-| Computer | macOS |
+| Computer | macOS for everything below; Windows 11 (26H2) for [a shorter list](#tested-on-windows) over USB |
 
 ## Tested on that drone
 
@@ -27,6 +27,17 @@ Most of the app was tested only in ArduPilot's simulator. In December 2026 it wa
 - **Radio failsafe:** with the transmitter off, the armed drone disarmed on the ground.
 - **Flashing:** 4.6.0-dev to 4.7.3, back to 4.6.3 and to 4.7.3 again, and a repair after the cable was pulled halfway. One board doesn't prove the others, so flashing stays **experimental**.
 
+## Tested on Windows
+
+On one Windows 11 computer (26H2, 2560×1440 at 100 %), with the installer and the same drone, following [this list](../COMPUTER_TESTING.md):
+
+- **Installing, starting and the windows of the app.**
+- **Over the network:** a simulator on another computer, over UDP.
+- **Over USB:** connecting, reading and writing parameters, restarting the drone, coming back after a pulled cable, and a firmware **test run**, which writes nothing. Nothing was flashed.
+- **Motor test,** without propellers: the motor stops with the slider and with Stop, when the window is minimised, another window is active, the screen is locked, the page is left, the cable is pulled or the app is closed.
+
+ELRS was not tried on Windows. Other ground stations had been used on that computer before, so we don't know whether a new one asks for a USB driver.
+
 ## Tested only in the simulator
 
 - Everything in the air: takeoff, landing, RTL, Fly here, missions.
@@ -38,7 +49,7 @@ Most of the app was tested only in ArduPilot's simulator. In December 2026 it wa
 
 ## Not tested on a real vehicle
 
-- Other flight controllers, telemetry radios with a serial port, Windows and Linux.
+- Other flight controllers, telemetry radios with a serial port, and Linux.
 - Sensors that this drone doesn't have, such as optical flow and rangefinders.
 - A setup write that is cut off halfway through several values. In the simulator the guide says how many were written.
 

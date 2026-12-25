@@ -3,7 +3,7 @@
 - **Status:** Accepted (2026-12-25, for M9). Amends [ADR 0010](0010-motor-test-hold.md).
 
 ## Context
-A held motor test ran on when the window was minimised on a Windows laptop with a real drone. Until then only the page watched for that, with the browser event `visibilitychange`. The likely cause, read from the source: the web view on Windows (WebView2) learns that it is hidden only from the program around it, and `wry` doesn't tell it when the window is minimised. The page kept running and renewed the test, so the core had no reason to stop it either.
+A held motor test ran on when the window was minimised on a Windows laptop with a real drone. Until then only the page watched for that, with the browser event `visibilitychange`. The web view on Windows (WebView2) learns that it is hidden only from the program around it, and `wry` doesn't tell it when the window is minimised: in CI, `document.hidden` stays `false` there. The page kept running and renewed the test, so the core had no reason to stop it either.
 
 A window that is only covered was never a reason to stop, on any system. But then Stop isn't in reach.
 
@@ -19,7 +19,7 @@ A window that is only covered was never a reason to stop, on any system. But the
 - A look at another program, a system message that takes the focus or a file dialog stops the motor. That is on purpose.
 - With "focus follows the mouse" on Linux, moving the mouse out of the window stops it too.
 - A frozen window still stops within about 1 s, because nothing renews the test (ADR 0010).
-- `src-tauri/examples/in_front.rs` minimises a real window and opens another one; CI runs it on Windows, macOS and Linux. `tools/bench/sim_front.py` does it with the whole app and the simulator on macOS. A locked screen can only be tried by hand (`docs/COMPUTER_TESTING.md`, D.2).
+- `src-tauri/examples/in_front.rs` minimises a real window and opens another one; CI runs it on Windows, macOS and Linux. `tools/bench/sim_front.py` does it with the whole app and the simulator on macOS. A locked screen can only be tried by hand (`docs/COMPUTER_TESTING.md`, D.2); on Windows it stopped the motor of a real drone, and so did the other two.
 
 ## References
 - https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getforegroundwindow
