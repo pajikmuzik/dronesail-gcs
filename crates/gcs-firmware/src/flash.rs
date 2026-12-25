@@ -20,6 +20,7 @@ use tokio_serial::{SerialPortBuilderExt, SerialStream};
 
 use crate::apj::Apj;
 use crate::bootloader::{BOOT, EOC, Identity, Machine, Output};
+use crate::skip_empty::SkipEmpty;
 
 /// Between two looks at the serial ports. A bootloader waits 5 s after
 /// power-up (`HAL_BOOTLOADER_TIMEOUT`), on some boards only 1 s.
@@ -51,13 +52,15 @@ pub trait Ports: Send {
 pub struct SerialPorts;
 
 impl Ports for SerialPorts {
-    type Stream = SerialStream;
+    type Stream = SkipEmpty<SerialStream>;
     fn list(&mut self) -> io::Result<Vec<SerialPortInfo>> {
         block_in_place(list_serial_ports)
     }
-    fn open(&mut self, name: &str) -> Result<SerialStream, String> {
+    fn open(&mut self, name: &str) -> Result<Self::Stream, String> {
         // USB ignores the baud rate; the bootloader's UARTs run at this one.
-        block_in_place(|| tokio_serial::new(name, USB_FC_BAUD).open_native_async()).map_err(|e| e.description)
+        block_in_place(|| tokio_serial::new(name, USB_FC_BAUD).open_native_async())
+            .map(|stream| SkipEmpty::new(stream, cfg!(windows)))
+            .map_err(|e| e.description)
     }
 }
 
@@ -486,9 +489,11 @@ async fn identify<S: AsyncRead + AsyncWrite + Unpin>(mut stream: S, port: String
 #[cfg(test)]
 mod tests {
     use std::future::Ready;
+    use std::pin::Pin;
     use std::sync::Mutex;
+    use std::task::{Context, Poll};
 
-    use tokio::io::DuplexStream;
+    use tokio::io::{DuplexStream, ReadBuf};
 
     use super::*;
     use crate::fake::{FakeBoard, Fault, firmware, ramp};
@@ -507,8 +512,53 @@ mod tests {
     /// How many looks at the ports succeed, then fail, before all succeed.
     type FailedLists = Arc<Mutex<(u32, u32)>>;
 
+    /// Empty reads before each real one, and whether they are skipped.
+    #[derive(Clone, Copy, Default)]
+    struct EmptyReads {
+        each: u32,
+        skip: bool,
+    }
+
     #[derive(Clone, Default)]
-    struct Bus(Arc<Mutex<Vec<Device>>>, FailedLists);
+    struct Bus(Arc<Mutex<Vec<Device>>>, FailedLists, EmptyReads);
+
+    /// A port that, like one on Windows, ends reads without bytes. With
+    /// `u32::MAX` it never gives any.
+    struct Hiccup {
+        inner: DuplexStream,
+        each: u32,
+        left: u32,
+    }
+
+    impl AsyncRead for Hiccup {
+        fn poll_read(
+            mut self: Pin<&mut Self>,
+            cx: &mut Context<'_>,
+            buf: &mut ReadBuf<'_>,
+        ) -> Poll<io::Result<()>> {
+            if self.left > 0 {
+                if self.each != u32::MAX {
+                    self.left -= 1;
+                }
+                return Poll::Ready(Ok(()));
+            }
+            std::task::ready!(Pin::new(&mut self.inner).poll_read(cx, buf))?;
+            self.left = self.each;
+            Poll::Ready(Ok(()))
+        }
+    }
+
+    impl AsyncWrite for Hiccup {
+        fn poll_write(mut self: Pin<&mut Self>, cx: &mut Context<'_>, buf: &[u8]) -> Poll<io::Result<usize>> {
+            Pin::new(&mut self.inner).poll_write(cx, buf)
+        }
+        fn poll_flush(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+            Pin::new(&mut self.inner).poll_flush(cx)
+        }
+        fn poll_shutdown(mut self: Pin<&mut Self>, cx: &mut Context<'_>) -> Poll<io::Result<()>> {
+            Pin::new(&mut self.inner).poll_shutdown(cx)
+        }
+    }
 
     fn info(name: &str, serial: &str) -> SerialPortInfo {
         SerialPortInfo {
@@ -542,7 +592,7 @@ mod tests {
     }
 
     impl Ports for Bus {
-        type Stream = DuplexStream;
+        type Stream = SkipEmpty<Hiccup>;
         fn list(&mut self) -> io::Result<Vec<SerialPortInfo>> {
             let mut lists = self.1.lock().unwrap();
             match *lists {
@@ -555,7 +605,7 @@ mod tests {
             }
             Ok(self.0.lock().unwrap().iter().map(|d| d.info.clone()).collect())
         }
-        fn open(&mut self, name: &str) -> Result<DuplexStream, String> {
+        fn open(&mut self, name: &str) -> Result<Self::Stream, String> {
             let devices = self.0.lock().unwrap();
             let device = devices.iter().find(|d| d.info.name == name).ok_or("gone")?;
             if device.busy {
@@ -576,7 +626,13 @@ mod tests {
                     }
                 }
             });
-            Ok(ours)
+            let EmptyReads { each, skip } = self.2;
+            let port = Hiccup {
+                inner: ours,
+                each,
+                left: each,
+            };
+            Ok(SkipEmpty::new(port, skip))
         }
     }
 
@@ -630,6 +686,51 @@ mod tests {
         let fc = fc.lock().unwrap();
         assert!(fc.booted);
         assert_eq!(fc.flash[..1000], ramp(1000)[..]);
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn empty_reads_do_not_stop_a_flash_on_windows() {
+        for each in [1, 3, 30] {
+            let (mut bus, fc) = (Bus::default(), board(1063));
+            bus.2 = EmptyReads { each, skip: true };
+            bus.plug("COM4", &fc, true);
+            let end = run_job(&bus, job(Some("COM4"), false)).await;
+            assert!(
+                matches!(end, FlashStatus::Done { restarted: true, .. }),
+                "{each}: {end:?}"
+            );
+            let fc = fc.lock().unwrap();
+            assert!(fc.booted);
+            assert_eq!(fc.flash[..1000], ramp(1000)[..]);
+        }
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_port_with_only_empty_reads_runs_into_the_time_limit() {
+        let (mut bus, fc) = (Bus::default(), board(1063));
+        bus.2 = EmptyReads {
+            each: u32::MAX,
+            skip: true,
+        };
+        bus.plug("COM4", &fc, true);
+        let end = run_job(&bus, job(Some("COM4"), false)).await;
+        assert!(
+            matches!(end, FlashStatus::Failed { erased: false, .. }),
+            "{end:?}"
+        );
+        assert!(!fc.lock().unwrap().erased);
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn elsewhere_an_empty_read_still_means_the_port_is_gone() {
+        let (mut bus, fc) = (Bus::default(), board(1063));
+        bus.2 = EmptyReads { each: 1, skip: false };
+        bus.plug("cu.1", &fc, true);
+        let end = run_job(&bus, job(Some("cu.1"), false)).await;
+        assert!(
+            matches!(end, FlashStatus::Failed { erased: false, .. }),
+            "{end:?}"
+        );
     }
 
     #[tokio::test(start_paused = true)]

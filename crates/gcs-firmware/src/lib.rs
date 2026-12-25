@@ -14,6 +14,7 @@ pub mod bootloader;
 pub mod crc;
 pub mod flash;
 pub mod manifest;
+mod skip_empty;
 
 #[cfg(test)]
 mod fake;

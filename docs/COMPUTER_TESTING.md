@@ -97,7 +97,7 @@ sudo usermod -aG dialout "$USER"
 | C.4 | Settings → Parameters: **Download parameters**, then **Save as .param** as `before-tests.param` | The whole list; note the time. The file is where you saved it |
 | C.5 | Change `NTF_LED_BRIGHT`, read it again, put it back | Written once, read back right, restored |
 | C.6 | Settings → Logs → Vehicle Logs: list, download the smallest one | Opens in the log view |
-| C.7 | Pull the cable, wait 10 s, plug it in | "Link lost" within about 3 s; it reconnects by itself, also if Windows gives the port another number. If not: does Connect by hand work? |
+| C.7 | Pull the cable, wait 10 s, plug it in | "Link lost" within about 3 s; it reconnects by itself within about 15 s of plugging in, also if Windows gives the port another number. If not: does Connect by hand work? |
 | C.8 | Pull the cable during **Download parameters**, plug it in, try again | A clear error, then the whole list |
 | C.9 | Reboot the drone from the app | Asks first; comes back without a click |
 | C.10 | Let the computer sleep for a minute while connected, wake it | It reconnects, or says clearly that the link is gone |
