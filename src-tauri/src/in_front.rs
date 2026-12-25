@@ -18,7 +18,6 @@ fn is_active<R: Runtime>(window: &WebviewWindow<R>) -> bool {
 /// only, and that has no focus while the pilot works in the page inside it.
 #[cfg(windows)]
 fn is_active<R: Runtime>(window: &WebviewWindow<R>) -> bool {
-    use winsafe::prelude::Handle as _;
     let Ok(own) = window.hwnd() else { return false };
     // No window at all is in front while the screen is locked.
     winsafe::HWND::GetForegroundWindow().is_some_and(|front| front.ptr() == own.0)
