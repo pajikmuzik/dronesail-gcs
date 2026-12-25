@@ -156,6 +156,18 @@
         return { error: e?.message ?? JSON.stringify(e) }
       }
     },
+    // A key on the control itself, as a pilot's key press reaches it.
+    key: async (c) => {
+      const el = find(c)
+      if (!el) return { missing: c }
+      el.focus()
+      for (let i = 0; i < (c.times ?? 1); i++) {
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: c.key, bubbles: true, cancelable: true }))
+        el.dispatchEvent(new KeyboardEvent('keyup', { key: c.key, bubbles: true }))
+        await wait(50)
+      }
+      return { ok: true }
+    },
     minimize: async () => real('plugin:window|minimize', { label: 'main' }),
   }
   const base = '__BASE__',

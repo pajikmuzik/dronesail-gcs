@@ -27,6 +27,7 @@ Then run a script. The app window opens and closes by itself; the exit code is 1
 | `sim_radio.py` | switches, writing while armed, the stop switch, a lost radio (G.12, G.13, G.16 to G.18) | starts its own simulator |
 | `sim_start.py` | the first start: safety notice, then the guide; both leave when the vehicle arms; opens the log folder in Finder | starts its own simulator |
 | `sim_arming.py [FOLDER]` | the arming checks on Sensors → Health: ticks, Write, all off, all on, the dots, armed (G.21) | starts its own simulator |
+| `sim_front.py` | a motor test stops when the app is minimised or another app is in front, and stays off (ADR 0033); shows Finder for a moment | starts its own simulator |
 | `sim_restart.py radio`, `sim_restart.py cable` | what the guide claims after a silence and after a restart (G.6) | starts its own simulator |
 | `pictures.py [NAME …]` | takes the pictures in `docs/user/images`; needs `cwebp`. Look at each one before you commit it | starts its own simulator |
 | `drone_read.py PORT [SAVED.param]` | every step at three window sizes; compares the parameters with a saved file | a real drone over USB, reading only |
@@ -42,8 +43,8 @@ tools/bench/bench.py '{"op": "go", "hash": "#/live"}' '{"op": "text"}'
 ## The guard
 
 - **Reading is a list.** A command that isn't on it is blocked, so a new command stays blocked until somebody adds it.
-- **Writing goes only to a simulator on this computer.** `params_set`, `vehicle_action` (arm, reboot, modes, calibration) and `mission_upload` pass only with exactly one link, TCP to `127.0.0.1`, and only if no serial port was opened since the app started.
-- **Never, not even to a simulator:** flashing, the motor test, the app's own emergency stop, files on the drone.
+- **Writing goes only to a simulator on this computer.** `params_set`, `vehicle_action` (arm, reboot, modes, calibration, motor test) and `mission_upload` pass only with exactly one link, TCP to `127.0.0.1`, and only if no serial port was opened since the app started.
+- **Never, not even to a simulator:** flashing, the app's own emergency stop, the forced arm, files on the drone.
 - `build.sh` stops if it doesn't find exactly the one call to the core that it replaces.
 - `guard.spec.js` tests these rules; it runs with `npm run test`.
 

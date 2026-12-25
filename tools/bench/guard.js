@@ -16,6 +16,8 @@
   // These write, arm, move or reboot. They go only to a simulator on this computer: exactly one link, TCP to
   // 127.0.0.1, and no serial port opened since the app started. Over USB or UDP the guard stays read-only.
   const SIMULATOR_ONLY = new Set(['params_set', 'vehicle_action', 'mission_upload'])
+  // Actions no script needs, not even against a simulator.
+  const NEVER = new Set(['emergency_stop', 'force_arm', 'reboot_to_bootloader'])
   // Answers the scripts may ask for again.
   const KEPT = new Set([
     ...['params_download', 'params_get', 'mission_download', 'osd_menu_read', 'list_serial_ports'],
@@ -32,12 +34,15 @@
     const config = links[0]?.config
     return !serialOpened && links.length === 1 && config?.kind === 'tcp' && config.host === '127.0.0.1'
   }
-  const allowed = (cmd) => READS.has(cmd) || (SIMULATOR_ONLY.has(cmd) && toSimulator())
+  const allowed = (cmd, args) => {
+    if (cmd === 'vehicle_action' && NEVER.has(args?.request?.action?.kind)) return false
+    return READS.has(cmd) || (SIMULATOR_ONLY.has(cmd) && toSimulator())
+  }
 
   const invoke = window.__TAURI_INTERNALS__.invoke
   window.__guard = async (cmd, args, options) => {
     if (cmd === 'open_link' && args?.request?.config?.kind === 'serial') serialOpened = true
-    if (!allowed(cmd)) {
+    if (!allowed(cmd, args)) {
       bench.blocked.push({ t: Date.now(), cmd, args: JSON.stringify(args ?? null).slice(0, 200) })
       throw { kind: 'io', message: 'blocked by the bench guard: ' + cmd }
     }
