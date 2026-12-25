@@ -26,6 +26,7 @@ The code and the [decisions](adr/README.md) use these numbers.
 
 - Installers for macOS (Apple Silicon), Windows and Linux (64-bit), with checksums
 - Updates from inside the app. Never offered or installed while a vehicle is armed, a board is being flashed, or a calibration, motor test or transfer is running. The check at start can be turned off
+- Tests on real Windows and Linux computers, with [this list](COMPUTER_TESTING.md)
 - An install guide. The installers won't be signed with a paid Apple or Windows certificate yet, so both systems will show a warning
 
 ## Later

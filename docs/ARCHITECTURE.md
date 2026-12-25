@@ -58,7 +58,7 @@ dronesail-gcs/
   tools/sitl/             start-copter.sh, start-plane.sh, start-rover.sh
   tools/bench/            test copy of the app that scripts drive, with a guard that blocks writes to a real drone
   tools/logs/             second log reader in Python; the parser tests compare with it
-  docs/                   ARCHITECTURE.md, CONTRIBUTING.md, DRONE_TESTING.md, ROADMAP.md, adr/, design/, user/
+  docs/                   ARCHITECTURE.md, COMPUTER_TESTING.md, CONTRIBUTING.md, DRONE_TESTING.md, ROADMAP.md, adr/, design/, user/
   .github/workflows/      ci.yml
 ```
 

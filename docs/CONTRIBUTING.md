@@ -52,6 +52,7 @@ Anything that affects arming, the emergency stop, failsafes, parameter writes, m
 - Rust: unit tests with a fake clock and synthetic or recorded frames; `.tlog` fixtures go in `crates/*/tests/fixtures/`.
 - Frontend: Vitest specs next to the component (`Tile.spec.ts`). Mount with `mountWithApp` from `src/test/utils.ts`.
 - SITL: whatever talks to the vehicle gets a scenario in `crates/gcs-core/tests/sitl.rs`.
+- An installer on Windows or Linux: [Testing an installer on a real computer](COMPUTER_TESTING.md).
 - Real drone, if you have one: [Testing on a real drone](DRONE_TESTING.md). Its safety rules always apply.
 
 ## Working with Claude Code
