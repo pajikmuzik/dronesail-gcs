@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS: Settings = {
   units: 'metric',
   gcs_system_id: 255,
   saved_links: [],
+  last_link_type: null,
   tlog_enabled: true,
   tlog_dir: null,
   sitl_ardupilot_dir: null,

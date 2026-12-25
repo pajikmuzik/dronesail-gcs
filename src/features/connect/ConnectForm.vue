@@ -12,11 +12,11 @@ import {
   TextField,
 } from '@/ui'
 import { useGcsStore } from '@/stores/gcs'
-import type { LinkConfig, LinkRequest, SitlVehicle } from '@/services/gcsApi'
+import { useSettingsStore } from '@/stores/settings'
+import type { LinkConfig, LinkRequest, LinkType, SitlVehicle } from '@/services/gcsApi'
 import { linkConfigName } from './linkText'
 
 /** The "new connection" form: builds a `LinkRequest` and opens or saves it. */
-type LinkType = 'serial' | 'udp' | 'tcp' | 'sitl'
 type UdpMode = 'listen' | 'connect'
 type SitlPreset = 'tcp-5760' | 'udp-14550'
 type SitlMode = 'running' | 'start'
@@ -31,13 +31,17 @@ const props = withDefaults(
 )
 const { t } = useI18n()
 const gcs = useGcsStore()
+const settings = useSettingsStore()
 
-const linkType = ref<LinkType>(props.type ?? 'tcp')
+// Starts on the type of the last connection, also one made elsewhere while
+// this form stays open.
+const linkType = ref<LinkType>('tcp')
 watch(
-  () => props.type,
+  () => props.type ?? settings.settings.last_link_type,
   (type) => {
     if (type) linkType.value = type
   },
+  { immediate: true },
 )
 const linkTypes = computed(() => [
   { value: 'serial' as const, label: t('connect.type.serial'), icon: Cable },
@@ -183,7 +187,7 @@ async function connect() {
   }
   if (!request.value) return
   busy.value = true
-  await gcs.openLink(request.value)
+  await gcs.openLink(request.value, linkType.value)
   busy.value = false
 }
 

@@ -108,6 +108,17 @@ pub struct SavedLink {
     pub request: LinkRequest,
 }
 
+/// The kinds of connection the connection form offers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum LinkType {
+    Serial,
+    Udp,
+    Tcp,
+    /// A simulator on this computer, started by the app or running already.
+    Sitl,
+}
+
 /// Persisted user preferences.
 ///
 /// `#[serde(default)]` lets older files that miss newer fields load with
@@ -123,6 +134,8 @@ pub struct Settings {
     pub gcs_system_id: u8,
     /// Connections saved from the Connect popover.
     pub saved_links: Vec<SavedLink>,
+    /// What the pilot connected with last; the connection form starts there.
+    pub last_link_type: Option<LinkType>,
     /// Record every session to a `.tlog` file.
     pub tlog_enabled: bool,
     /// Folder for `.tlog` files; `None` means the app's folder in Documents.
@@ -161,6 +174,7 @@ impl Default for Settings {
             units: UnitSystem::default(),
             gcs_system_id: DEFAULT_GCS_SYSTEM_ID,
             saved_links: Vec::new(),
+            last_link_type: None,
             tlog_enabled: true,
             tlog_dir: None,
             sitl_ardupilot_dir: None,

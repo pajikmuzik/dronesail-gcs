@@ -16,6 +16,7 @@ import {
   subscribeSitl,
   type GcsSnapshot,
   type LinkRequest,
+  type LinkType,
   type OutputConfig,
   type SerialPortInfo,
   type SitlStartRequest,
@@ -32,6 +33,19 @@ import { i18n } from '@/i18n'
 
 /** Overall connection state, as shown on the dock's Connect button. */
 export type ConnectionSummary = 'none' | 'connecting' | 'connected' | 'degraded' | 'lost'
+
+function linkTypeOf(config: LinkRequest['config']): LinkType | null {
+  switch (config.kind) {
+    case 'serial':
+    case 'tcp':
+      return config.kind
+    case 'udp_listen':
+    case 'udp_connect':
+      return 'udp'
+    case 'replay':
+      return null
+  }
+}
 
 /**
  * Links, vehicles and forwarding outputs, mirrored from the Rust core.
@@ -116,6 +130,7 @@ export const useGcsStore = defineStore('gcs', () => {
   async function startSitl(request: SitlStartRequest): Promise<boolean> {
     try {
       await apiStartSitl(request)
+      rememberLinkType('sitl')
       return true
     } catch (error) {
       fail('connect.errors.sitl', error)
@@ -134,9 +149,17 @@ export const useGcsStore = defineStore('gcs', () => {
     }
   }
 
-  async function openLink(request: LinkRequest): Promise<boolean> {
+  /** The connection form starts on the type used last. */
+  function rememberLinkType(type: LinkType | null) {
+    const settings = useSettingsStore()
+    if (type && settings.settings.last_link_type !== type) void settings.update({ last_link_type: type })
+  }
+
+  /** `type` is for a running simulator, which looks like any other TCP or UDP link. */
+  async function openLink(request: LinkRequest, type = linkTypeOf(request.config)): Promise<boolean> {
     try {
       await apiOpenLink(request)
+      rememberLinkType(type)
       return true
     } catch (error) {
       fail('connect.errors.open', error)

@@ -1,8 +1,14 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { emptySnapshot } from '@/services/gcsApi'
+import { emptySnapshot, type LinkRequest, type LinkType } from '@/services/gcsApi'
 import { link, vehicle } from '@/test/gcsFixtures'
 import { useGcsStore } from './gcs'
+import { useSettingsStore } from './settings'
+
+vi.mock('@/services/gcsApi', async (original) => ({
+  ...(await original<typeof import('@/services/gcsApi')>()),
+  openLink: vi.fn().mockResolvedValue(1),
+}))
 
 describe('gcs store', () => {
   beforeEach(() => setActivePinia(createPinia()))
@@ -62,6 +68,21 @@ describe('gcs store', () => {
     expect(saved[0]?.request.stream_profile).toBe('low_bandwidth')
     await gcs.forgetLink('SITL')
     expect(useSettingsStore().settings.saved_links).toHaveLength(0)
+  })
+
+  it('remembers the type of the last connection', async () => {
+    const gcs = useGcsStore()
+    const settings = useSettingsStore()
+    const open = (config: LinkRequest['config'], type?: LinkType) =>
+      gcs.openLink({ config, stream_profile: 'normal', name: null }, type)
+    await open({ kind: 'serial', port: 'COM4', baud: 115200 })
+    expect(settings.settings.last_link_type).toBe('serial')
+    await open({ kind: 'udp_listen', bind_host: '0.0.0.0', port: 14550 })
+    expect(settings.settings.last_link_type).toBe('udp')
+    await open({ kind: 'tcp', host: '127.0.0.1', port: 5760 }, 'sitl')
+    expect(settings.settings.last_link_type).toBe('sitl')
+    await open({ kind: 'replay', path: 'a.tlog', speed: 1 })
+    expect(settings.settings.last_link_type).toBe('sitl')
   })
 
   it('knows which link goes to a simulator it started', () => {

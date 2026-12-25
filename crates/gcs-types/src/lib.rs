@@ -73,8 +73,8 @@ pub use param_meta::{
 };
 pub use quicktune::{QuickTuneError, QuickTuneOffer, QuickTuneResult, QuickTuneScript};
 pub use settings::{
-    CustomTileSource, LiveLayout, MapLayer, SavedLink, Settings, SetupConfirmation, ThemePreference,
-    UnitSystem,
+    CustomTileSource, LinkType, LiveLayout, MapLayer, SavedLink, Settings, SetupConfirmation,
+    ThemePreference, UnitSystem,
 };
 pub use sitl::{SitlExit, SitlInstanceInfo, SitlStartRequest, SitlStatus, SitlVehicle};
 pub use snapshot::GcsSnapshot;

@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { flushPromises } from '@vue/test-utils'
 import { useGcsStore } from '@/stores/gcs'
+import { useSettingsStore } from '@/stores/settings'
 import { mountWithApp } from '@/test/utils'
 import ConnectForm from './ConnectForm.vue'
 
@@ -29,11 +30,30 @@ describe('ConnectForm', () => {
     const openLink = vi.spyOn(gcs, 'openLink').mockResolvedValue(true)
     await wrapper.get('form').trigger('submit')
     await flushPromises()
-    expect(openLink).toHaveBeenCalledWith({
-      config: { kind: 'tcp', host: '127.0.0.1', port: 5760 },
-      stream_profile: 'normal',
-      name: null,
-    })
+    expect(openLink).toHaveBeenCalledWith(
+      { config: { kind: 'tcp', host: '127.0.0.1', port: 5760 }, stream_profile: 'normal', name: null },
+      'tcp',
+    )
+  })
+
+  it('starts on the type of the last connection', async () => {
+    const wrapper = mountWithApp(ConnectForm)
+    const shown = () =>
+      ['serial', 'udp', 'tcp', 'sitl'].filter(
+        (type) => !wrapper.get(`[data-testid="fields-${type}"]`).classes().includes('invisible'),
+      )
+    expect(shown()).toEqual(['tcp'])
+    const settings = useSettingsStore()
+    for (const type of ['serial', 'udp', 'sitl'] as const) {
+      settings.settings = { ...settings.settings, last_link_type: type }
+      await flushPromises()
+      expect(shown()).toEqual([type])
+    }
+  })
+
+  it('keeps the type the first-run guide asks for', () => {
+    const wrapper = mountWithApp(ConnectForm, { props: { type: 'serial' } })
+    expect(wrapper.get('[data-testid="fields-serial"]').classes()).not.toContain('invisible')
   })
 
   it('asks for low-bandwidth telemetry when the switch is on', async () => {

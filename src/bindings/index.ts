@@ -1528,6 +1528,11 @@ export type LinkStats_Serialize = {
 	radio: RadioStatus_Serialize | null,
 };
 
+/**  The kinds of connection the connection form offers. */
+export type LinkType = "serial" | "udp" | "tcp" | 
+/**  A simulator on this computer, started by the app or running already. */
+"sitl";
+
 /**  A log on the vehicle and the name its file gets here. */
 export type ListedLog = ListedLog_Serialize | ListedLog_Deserialize;
 
@@ -3387,6 +3392,8 @@ export type Settings_Deserialize = {
 	gcs_system_id?: number,
 	/**  Connections saved from the Connect popover. */
 	saved_links?: SavedLink_Deserialize[],
+	/**  What the pilot connected with last; the connection form starts there. */
+	last_link_type?: LinkType | null,
 	/**  Record every session to a `.tlog` file. */
 	tlog_enabled?: boolean,
 	/**  Folder for `.tlog` files; `None` means the app's folder in Documents. */
@@ -3440,6 +3447,8 @@ export type Settings_Serialize = {
 	gcs_system_id: number,
 	/**  Connections saved from the Connect popover. */
 	saved_links: SavedLink_Serialize[],
+	/**  What the pilot connected with last; the connection form starts there. */
+	last_link_type: LinkType | null,
 	/**  Record every session to a `.tlog` file. */
 	tlog_enabled: boolean,
 	/**  Folder for `.tlog` files; `None` means the app's folder in Documents. */
