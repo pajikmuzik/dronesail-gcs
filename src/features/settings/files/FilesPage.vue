@@ -430,7 +430,7 @@ watch([() => files.vehicle?.system_id, () => folder.value.path], () => (makeProb
               <label class="flex size-hit cursor-pointer items-center justify-center">
                 <input
                   type="checkbox"
-                  class="size-5 cursor-pointer accent-[var(--accent)]"
+                  class="size-5 cursor-pointer"
                   :checked="allTicked"
                   :indeterminate="ticked.length > 0 && !allTicked"
                   :aria-label="t('files.tickAll')"
@@ -456,7 +456,7 @@ watch([() => files.vehicle?.system_id, () => folder.value.path], () => (makeProb
               <label class="flex size-hit cursor-pointer items-center justify-center">
                 <input
                   type="checkbox"
-                  class="size-5 cursor-pointer accent-[var(--accent)]"
+                  class="size-5 cursor-pointer"
                   :checked="tickedPaths.has(file.path)"
                   :aria-label="t('files.tick', { name: file.name })"
                   @change="tick(file, ($event.target as HTMLInputElement).checked)"

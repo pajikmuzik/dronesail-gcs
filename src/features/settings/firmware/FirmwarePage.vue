@@ -175,7 +175,7 @@ watch(
           <input
             type="radio"
             name="firmware-port"
-            class="size-5 shrink-0 accent-[var(--accent)]"
+            class="size-5 shrink-0"
             :checked="firmware.port === p.name"
             :data-testid="`firmware-port-${p.name}`"
             @change="firmware.pickedPort = p.name"
@@ -195,7 +195,7 @@ watch(
           <input
             type="radio"
             name="firmware-port"
-            class="size-5 shrink-0 accent-[var(--accent)]"
+            class="size-5 shrink-0"
             :checked="firmware.port === null"
             data-testid="firmware-port-wait"
             @change="firmware.pickedPort = null"

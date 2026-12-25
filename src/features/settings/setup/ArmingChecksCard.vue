@@ -142,7 +142,7 @@ function explain(value: number): string {
           >
             <input
               type="checkbox"
-              class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+              class="size-5 shrink-0 cursor-pointer"
               :checked="!skipped.has(c.bit)"
               :disabled="locked"
               @change="toggle(c.bit, ($event.target as HTMLInputElement).checked)"

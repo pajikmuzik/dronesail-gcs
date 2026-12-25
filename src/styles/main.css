@@ -159,6 +159,61 @@
     outline-offset: 2px;
   }
 
+  /*
+   * Tick boxes and radio buttons are drawn here, not by the system: each web
+   * view has its own, and WebKitGTK's on Linux don't fit the app. The mark is
+   * a clipped box and not a picture, so it takes its colour from the theme.
+   */
+  input:is([type='checkbox'], [type='radio']) {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border: 1.5px solid var(--fg-subtle);
+    border-radius: 0.3rem;
+    background: var(--surface);
+    cursor: pointer;
+    appearance: none;
+  }
+  input[type='radio'] {
+    border-radius: 50%;
+  }
+  input:is([type='checkbox'], [type='radio']):is(:checked, :indeterminate) {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  /* A radio button is "indeterminate" while none of its group is chosen. */
+  input[type='radio']:not(:checked) {
+    border-color: var(--fg-subtle);
+    background: var(--surface);
+  }
+  input:is([type='checkbox'], [type='radio'])::before {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--on-accent);
+    content: '';
+    visibility: hidden;
+  }
+  input[type='checkbox']::before {
+    clip-path: polygon(13% 47%, 38% 71%, 87% 17%, 98% 28%, 38% 94%, 2% 58%);
+  }
+  input[type='checkbox']:indeterminate::before {
+    clip-path: inset(41% 8%);
+  }
+  input[type='radio']::before {
+    clip-path: circle(33%);
+  }
+  input[type='checkbox']:is(:checked, :indeterminate)::before,
+  input[type='radio']:checked::before {
+    visibility: visible;
+  }
+  input:is([type='checkbox'], [type='radio']):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
   /* Numbers line up in every telemetry readout. */
   .tabular {
     font-variant-numeric: tabular-nums;

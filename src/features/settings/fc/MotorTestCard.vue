@@ -188,7 +188,7 @@ const hard = computed(() => (held.value?.pct ?? 0) > THROTTLE_WARN_PCT)
           <input
             v-model="enabled"
             type="checkbox"
-            class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+            class="size-5 shrink-0 cursor-pointer"
             data-testid="motor-test-enable"
           />
           {{ t('fc.motors.test.enable') }}
@@ -197,7 +197,7 @@ const hard = computed(() => (held.value?.pct ?? 0) > THROTTLE_WARN_PCT)
           <input
             v-model="propsOff"
             type="checkbox"
-            class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+            class="size-5 shrink-0 cursor-pointer"
             data-testid="motor-test-props"
           />
           {{ t('fc.motors.test.propsOff') }}

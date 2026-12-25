@@ -469,7 +469,7 @@ const step = computed(() => {
         <input
           v-model="reverseToo"
           type="checkbox"
-          class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+          class="size-5 shrink-0 cursor-pointer"
           :disabled="progress !== null"
           data-testid="motor-mapping-reverse"
         />
