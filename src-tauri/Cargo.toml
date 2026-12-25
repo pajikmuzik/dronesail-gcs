@@ -44,6 +44,9 @@ bytes.workspace = true
 objc2.workspace = true
 objc2-foundation.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix.workspace = true
+
 [target.'cfg(windows)'.dependencies]
 winsafe.workspace = true
 

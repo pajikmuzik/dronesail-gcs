@@ -41,6 +41,11 @@ export const commands = {
 	 * timed out.
 	 */
 	vehicleAction: (request: ActionRequest, options?: InvokeOptions) => __TAURI_INVOKE<ActionResult>("vehicle_action", { request }, options),
+	/**
+	 * Whether the app should be started again soon; `None` if this computer
+	 * doesn't have the fault.
+	 */
+	restartDueForGraphics: (options?: InvokeOptions) => __TAURI_INVOKE<boolean | null>("restart_due_for_graphics", undefined, options),
 	/** Reads the mission, fence or rally list from a vehicle. */
 	missionDownload: (systemId: number, missionType: MissionType, options?: InvokeOptions) => __TAURI_INVOKE<MissionResult_Serialize>("mission_download", { systemId, missionType }, options),
 	/**

@@ -13,6 +13,7 @@ mod firmware;
 mod gcs;
 mod identity;
 pub mod in_front;
+mod linux_graphics;
 mod logging;
 mod logs;
 mod maps;
@@ -49,6 +50,7 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         commands::start_sitl,
         commands::subscribe_sitl,
         commands::vehicle_action,
+        linux_graphics::restart_due_for_graphics,
         commands::mission_download,
         commands::mission_upload,
         commands::mission_cancel,
@@ -149,6 +151,8 @@ pub fn context() -> tauri::Context {
 }
 
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    linux_graphics::raise_limit();
     let start = start_time::StartTime::now();
     let builder = specta_builder();
 
@@ -240,6 +244,8 @@ pub fn run() {
                 setup_ms,
                 "DroneSail GCS started"
             );
+            #[cfg(target_os = "linux")]
+            linux_graphics::log_limit();
             app.manage(start);
             Ok(())
         })

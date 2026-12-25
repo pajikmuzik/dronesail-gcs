@@ -64,6 +64,8 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = ["s
 # Windows only: which window is in front (ADR 0033). Safe wrappers, no `unsafe`
 # of our own.
 winsafe = { version = "0.0.29", features = ["user"] }
+# Linux only: the limit of open files (ADR 0034).
+rustix = { version = "1.1", features = ["process"] }
 fs4 = { version = "1.1", default-features = false, features = ["sync"] }
 
 [workspace.lints.rust]

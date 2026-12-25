@@ -49,6 +49,12 @@
 
 ## The app
 
+**Linux with an NVIDIA card: "Restart DroneSail GCS soon", or the window stands still.** Some NVIDIA drivers use up the files that a program may open, a few with every picture. The app raises the limit, which lasts for hours, and tells you before it is reached. Land first, then restart the app. A newer driver may not have this fault. If the window still freezes, start the app like this; the map then moves less smoothly:
+
+```bash
+WEBKIT_DISABLE_DMABUF_RENDERER=1 dronesail-gcs
+```
+
 **Settings are gone.** If the settings file was damaged, the app starts with defaults and keeps the old file as `settings.json.corrupt` beside the new one.
 
 **Something else is wrong.** Use **Report a bug** at the bottom of the list in Settings. It opens the project's page for bug reports on GitHub; the app itself sends nothing.

@@ -23,6 +23,8 @@
   "map": {
     "noBaseMap": "No base map loaded",
     "failedTitle": "The map couldn't start",
+    "restartTitle": "Restart DroneSail GCS soon",
+    "restartDescription": "The NVIDIA driver is using up the files this app may open. When they run out, the window freezes. If a vehicle is flying, land first.",
     "failedDescription": "This usually means WebGL isn't available. Check the graphics drivers, then restart DroneSail GCS.",
     "home": "Home",
     "homeLetter": "H",
