@@ -97,14 +97,9 @@ useShortcuts({
       :inert="mode === 'settings' || undefined"
       :aria-hidden="mode === 'settings' || undefined"
     >
-      <!-- Below ~1140 px the map cell is narrower than the dock, so the
-           side panels keep the dock's height free at their bottom. -->
-      <aside
-        v-if="hasLeft"
-        class="min-h-0 min-w-0"
-        :class="{ 'max-[1140px]:pb-[5.25rem]': !hasBottom }"
-        :aria-label="$t('shell.leftPanel')"
-      >
+      <!-- In a narrow window the dock is wider than the map: the lowest card of
+           each side panel has the class `above-dock`. -->
+      <aside v-if="hasLeft" class="min-h-0 min-w-0" :aria-label="$t('shell.leftPanel')">
         <RouterView name="left" />
       </aside>
       <main class="relative min-h-0 min-w-0">
@@ -115,11 +110,7 @@ useShortcuts({
           <RouterView name="map" />
         </MapRegion>
       </main>
-      <aside
-        v-if="hasRight"
-        class="min-h-0 min-w-0 max-[1140px]:pb-[5.25rem]"
-        :aria-label="$t('shell.rightPanel')"
-      >
+      <aside v-if="hasRight" class="min-h-0 min-w-0" :aria-label="$t('shell.rightPanel')">
         <RouterView name="right" />
       </aside>
       <div v-if="hasBottom" class="col-span-full min-w-0"><RouterView name="bottom" /></div>

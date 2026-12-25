@@ -73,6 +73,18 @@
   overflow-y: scroll;
 }
 
+/*
+ * For the lowest card of a side panel. Below 1140 px the map is narrower than
+ * the dock, which then lies on the panels' bottom corners. The card still
+ * reaches as far down as the map, but its content ends above the dock. A
+ * border and not padding, because a scrolled list would show in the padding.
+ */
+@utility above-dock {
+  @media (width < 1140px) {
+    border-bottom: calc(var(--dock-height) + 1rem) solid transparent;
+  }
+}
+
 @layer base {
   /*
    * Scrollbars take their own room, never lie on top of the content. macOS

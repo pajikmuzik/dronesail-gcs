@@ -206,6 +206,20 @@ describe('ShellLayout', () => {
     wrapper.unmount()
   })
 
+  it('gives the lowest card of every side panel room for the dock', async () => {
+    const { router, wrapper } = await mountApp('/live')
+    for (const path of ['/live', '/plan', '/map-area']) {
+      await router.push(path)
+      await flushPromises()
+      for (const panel of wrapper.findAll('aside')) {
+        const cards = [panel.element.firstElementChild!, ...panel.element.firstElementChild!.children]
+        const kept = cards.filter((card) => /(^|:)above-dock$/m.test([...card.classList].join('\n')))
+        expect(kept, path).toHaveLength(1)
+      }
+    }
+    wrapper.unmount()
+  })
+
   it('shows unknown telemetry as "—" in the Live view', async () => {
     const { wrapper } = await mountApp('/live')
     const tiles = wrapper.findAll('[data-tile]')

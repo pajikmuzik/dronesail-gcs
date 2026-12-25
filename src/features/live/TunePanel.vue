@@ -84,7 +84,7 @@ const age = computed(() => {
 </script>
 
 <template>
-  <PanelCard v-if="store.on" class="shrink-0" data-testid="tune-panel">
+  <PanelCard v-if="store.on" class="above-dock shrink-0" data-testid="tune-panel">
     <div class="flex items-baseline justify-between gap-2 px-1">
       <h2 class="m-0 text-label font-semibold text-fg-muted">{{ t('quicktune.panel.title') }}</h2>
       <span class="tabular text-caption text-fg-muted" data-testid="tune-age">{{ age }}</span>

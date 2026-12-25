@@ -194,7 +194,7 @@ const shapeTitle = computed(() => {
 </script>
 
 <template>
-  <PanelCard class="scroll-y h-full pr-0.5" data-testid="plan-tools">
+  <PanelCard class="above-dock scroll-y h-full pr-0.5" data-testid="plan-tools">
     <!-- Tools: what a click on the map does. Fixed-height hint below. -->
     <div class="flex flex-wrap gap-1" role="toolbar" :aria-label="t('plan.tools.label')">
       <IconButton

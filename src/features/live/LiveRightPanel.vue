@@ -61,7 +61,7 @@ const positionLine = computed(() => {
 
 <template>
   <div class="flex h-full flex-col gap-3">
-    <PanelCard class="flex-1">
+    <PanelCard class="flex-1 last:above-dock">
       <StatusPill :label="pill.label" :tone="pill.tone" size="lg" data-testid="vehicle-pill" />
       <div
         class="grid min-h-0 grid-cols-2 scroll-y -mr-(--scrollbar) content-start gap-2"
