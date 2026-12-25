@@ -44,6 +44,9 @@ bytes.workspace = true
 objc2.workspace = true
 objc2-foundation.workspace = true
 
+[target.'cfg(windows)'.dependencies]
+winsafe.workspace = true
+
 [dev-dependencies]
 gcs-maps = { workspace = true, features = ["fake"] }
 pmtiles.workspace = true

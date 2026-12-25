@@ -84,6 +84,7 @@ enum Request {
         action: VehicleAction,
         reply: oneshot::Sender<ActionResult>,
     },
+    StopMotorTests,
     Mission {
         system_id: u8,
         op: MissionOp,
@@ -269,6 +270,12 @@ impl GcsHandle {
             reply,
         })?;
         answer.await.map_err(|_| DriverError::Stopped)
+    }
+
+    /// Stops every motor that may run by a motor test, on every vehicle. The
+    /// app calls it when its window is no longer the one in front (ADR 0033).
+    pub fn stop_motor_tests(&self) -> Result<(), DriverError> {
+        self.request(Request::StopMotorTests)
     }
 
     /// Uploads (and verifies) or downloads a mission, fence or rally list and
@@ -793,6 +800,7 @@ impl Driver {
             Request::AddOutput { id, config } => Input::AddOutput { id, config },
             Request::Close { id } => Input::Close { id },
             Request::SetGcsSystemId(system_id) => Input::SetGcsSystemId(system_id),
+            Request::StopMotorTests => Input::StopMotorTests,
             Request::Action {
                 system_id,
                 action,

@@ -136,7 +136,7 @@ Skip this with another radio. It changes how the sticks reach the drone. Note ev
 
 ### 2E. Motors
 
-Run every step once by USB and once by radio, with **only that link open** (rule 7). Keep the app's window in front: hiding it stops the motor on purpose. Film 2.19 and 2.21 to 2.23 with a phone; the time to the stop is measured on the film.
+Run every step once by USB and once by radio, with **only that link open** (rule 7). Keep the app's window in front: anything else stops the motor on purpose ([ADR 0033](adr/0033-motors-stop-when-not-in-front.md)). Film 2.19 and 2.21 to 2.23 with a phone; the time to the stop is measured on the film.
 
 | # | Do | Pass when |
 |---|---|---|

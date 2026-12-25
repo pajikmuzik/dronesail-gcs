@@ -120,6 +120,9 @@ pub enum Input {
         system_id: u8,
         action: VehicleAction,
     },
+    /// The app's window is no longer the one in front: stop every motor that
+    /// may run by a test of this GCS (ADR 0033).
+    StopMotorTests,
     /// The pilot asked for a mission transfer; answered with
     /// [`Action::MissionDone`].
     Mission {
@@ -547,6 +550,7 @@ impl Core {
                 system_id,
                 action,
             } => self.start_action(request_id, system_id, action, now),
+            Input::StopMotorTests => self.stop_motor_tests(now),
             Input::Mission {
                 request_id,
                 system_id,
@@ -1541,6 +1545,23 @@ impl Core {
         self.motor_holds.remove(&system_id);
         tracing::info!(system_id, "motor test: stopped by the pilot");
         self.send_motor_stop(system_id, now)
+    }
+
+    /// Stops the motors of every vehicle, held or not. Nothing starts them
+    /// again: a later renewal finds no hold.
+    fn stop_motor_tests(&mut self, now: Instant) {
+        let systems: BTreeSet<u8> = self
+            .motor_holds
+            .keys()
+            .chain(self.motor_spun.keys())
+            .copied()
+            .filter(|&system_id| self.motor_may_run(system_id, now))
+            .collect();
+        for system_id in systems {
+            self.motor_holds.remove(&system_id);
+            tracing::info!(system_id, "motor test: stopped, the app is not in front");
+            self.send_motor_stop(system_id, now);
+        }
     }
 
     fn renew_motor_hold(&mut self, system_id: u8, target: HoldTarget, now: Instant) -> ActionResult {

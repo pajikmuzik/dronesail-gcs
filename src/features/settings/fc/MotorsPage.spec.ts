@@ -288,7 +288,7 @@ describe('MotorsPage', () => {
     expect(value(wrapper, 'M1')).toBe('0%')
     vehicleAction.mockClear()
     await advance(1700)
-    expect(status(wrapper)).toContain('The vehicle ended the test')
+    expect(status(wrapper)).toContain('The test has ended')
     await thumb.trigger('pointermove', { pointerId: 1, clientY: 260 })
     await advance(1000)
     expect(vehicleAction).not.toHaveBeenCalled()
@@ -426,6 +426,25 @@ describe('MotorsPage', () => {
     wrapper.unmount()
     mounted.pop()
     expect(sentActions().at(-1)).toEqual(STOP)
+  })
+
+  it('says why when the core stops the test because the app is not in front', async () => {
+    useFakeClock()
+    const wrapper = await mountPage()
+    await unlock(wrapper)
+    await press(wrapper, 'M1', 'ArrowUp')
+    vehicleAction.mockResolvedValue({ outcome: 'unavailable', reason: 'not_in_front' })
+    await advance(1700)
+    expect(value(wrapper, 'M1')).toBe('0%')
+    // Nothing starts again by itself.
+    vehicleAction.mockClear()
+    vehicleAction.mockResolvedValue({ outcome: 'accepted' })
+    await advance(3000)
+    expect(status(wrapper)).toContain('not the window in front')
+    expect(sentActions()).toEqual([])
+    await press(wrapper, 'M1', 'ArrowUp')
+    expect(value(wrapper, 'M1')).toBe('1%')
+    expect(status(wrapper)).not.toContain('not the window in front')
   })
 
   it('keeps going when the vehicle arms for the test, and locks when it arms otherwise', async () => {

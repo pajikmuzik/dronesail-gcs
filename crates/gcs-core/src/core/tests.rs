@@ -1182,6 +1182,38 @@ fn a_motor_hold_stops_when_the_page_stops_renewing_it() {
 }
 
 #[test]
+fn motors_stop_when_the_app_is_not_in_front() {
+    let t0 = Instant::now();
+    let at = |ms| t0 + Duration::from_millis(ms);
+    let (mut core, _) = holding_on_two_links(t0);
+    let out = core.handle(Input::StopMotorTests, at(100));
+    assert_eq!(motor_tests_on(&out, TCP), [STOP]);
+    assert_eq!(motor_tests_on(&out, UDP), [STOP]);
+    // The page may go on renewing: that starts nothing.
+    let out = act(&mut core, renew(2, 10.0), at(200));
+    assert!(motor_tests(&out).is_empty());
+    assert_eq!(done(&out), unavailable(ActionUnavailable::MotorTestEnded));
+    assert_eq!(idle(&mut core, at(200), 30), []);
+    // No motor can run any more: a stop would only start a test with no time.
+    assert!(motor_tests(&core.handle(Input::StopMotorTests, at(3500))).is_empty());
+}
+
+#[test]
+fn a_start_not_yet_answered_stops_when_the_app_is_not_in_front() {
+    let t0 = Instant::now();
+    let at = |ms| t0 + Duration::from_millis(ms);
+    let (mut core, mut v) = connected_core(t0);
+    act(&mut core, hold(2, 10.0), t0);
+    let out = core.handle(Input::StopMotorTests, at(20));
+    assert_eq!(motor_tests(&out), [STOP]);
+    // The answer to the start comes late, and wakes nothing.
+    let accepted = v.ack(MavCmd::MAV_CMD_DO_MOTOR_TEST, MavResult::MAV_RESULT_ACCEPTED);
+    let out = core.handle(rx(TCP, vec![accepted]), at(50));
+    assert!(motor_tests(&out).is_empty());
+    assert_eq!(idle(&mut core, at(50), 40), []);
+}
+
+#[test]
 fn renewing_never_starts_a_motor_test() {
     let t0 = Instant::now();
     let (mut core, _) = connected_core(t0);

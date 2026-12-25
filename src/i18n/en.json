@@ -1169,6 +1169,7 @@
       "out_of_range": "A value is outside the allowed range.",
       "motor_test_running": "A motor test is still running. Stop it first.",
       "motor_test_ended": "The motor test is already over.",
+      "not_in_front": "Motors only turn while the app is the window in front.",
       "calibrating": "A calibration is running. Finish or stop it first.",
       "calibration_moved": "The calibration has moved on. Follow the step shown now.",
       "no_mission": "The vehicle has no mission. Write one in Plan first."
@@ -2124,7 +2125,8 @@
         "spinning": "{name} spinning at {pct} %.",
         "spinningAll": "All motors spinning at {pct} %.",
         "stopping": "Stopping…",
-        "ended": "The vehicle ended the test. Raise a slider to start again.",
+        "ended": "The test has ended. Raise a slider to start again.",
+        "leftFront": "Stopped, because the app was not the window in front. Raise a slider to start again.",
         "ready": "Ready. Raise a slider to spin a motor.",
         "locked": "Turn on the motor test and tick that the propellers are removed.",
         "armed": "Disarm the vehicle first.",

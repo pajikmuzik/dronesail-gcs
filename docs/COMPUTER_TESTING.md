@@ -116,7 +116,7 @@ Only when C has passed, and with a go for each step. These stops depend on how t
 | # | Do | Pass when |
 |---|---|---|
 | D.1 | Motor test: M1 at 5 %, up in small steps until it turns, 10 % at most. Slider to 0. Again, with **Stop** | It stops within about 1 s both times |
-| D.2 | While M1 turns: **minimise** the window | Stops within 2 s, and stays off when the window is back |
+| D.2 | While M1 turns, one after another: **minimise** the window; click into another program's window; lock the screen | Stops within 2 s each time, stays off when the window is back, and the page says why |
 | D.3 | While M1 turns: leave the page | Stops within 2 s |
 | D.4 | While M1 turns: pull the USB cable | Stops within 2 s, and doesn't start again when the cable is back |
 | D.5 | While M1 turns: close the app | Stops within 2 s |

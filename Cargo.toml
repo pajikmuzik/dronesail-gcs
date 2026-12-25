@@ -61,6 +61,9 @@ bytes = "1.12"
 # were already in the app through Tauri.
 objc2 = "0.6.5"
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "NSObject", "NSProcessInfo", "NSString"] }
+# Windows only: which window is in front (ADR 0033). Safe wrappers, no `unsafe`
+# of our own.
+winsafe = { version = "0.0.29", features = ["user"] }
 fs4 = { version = "1.1", default-features = false, features = ["sync"] }
 
 [workspace.lints.rust]

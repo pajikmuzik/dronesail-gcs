@@ -4,31 +4,31 @@
    "@floating-ui/core",
    "1.8.0",
    "MIT",
-   150
+   151
   ],
   [
    "@floating-ui/dom",
    "1.8.0",
    "MIT",
-   150
+   151
   ],
   [
    "@floating-ui/utils",
    "0.2.12",
    "MIT",
-   150
+   151
   ],
   [
    "@floating-ui/vue",
    "2.0.1",
    "MIT",
-   148
+   149
   ],
   [
    "@fontsource-variable/inter",
    "5.3.1",
    "OFL-1.1",
-   112
+   113
   ],
   [
    "@internationalized/number",
@@ -40,37 +40,37 @@
    "@intlify/core-base",
    "11.4.29",
    "MIT",
-   201
+   202
   ],
   [
    "@intlify/message-compiler",
    "11.4.29",
    "MIT",
-   201
+   202
   ],
   [
    "@intlify/shared",
    "11.4.29",
    "MIT",
-   201
+   202
   ],
   [
    "@lucide/vue",
    "1.90.0",
    "ISC",
-   120
+   121
   ],
   [
    "@mapbox/jsonlint-lines-primitives",
    "2.0.3",
    "MIT",
-   125
+   126
   ],
   [
    "@mapbox/point-geometry",
    "1.1.0",
    "ISC",
-   103
+   104
   ],
   [
    "@mapbox/tiny-sdf",
@@ -88,19 +88,19 @@
    "@mapbox/vector-tile",
    "3.0.0",
    "BSD-3-Clause",
-   102
+   103
   ],
   [
    "@maplibre/geojson-vt",
    "7.0.1",
    "ISC",
-   205
+   206
   ],
   [
    "@maplibre/maplibre-gl-style-spec",
    "27.7.0",
    "ISC",
-   87
+   88
   ],
   [
    "@maplibre/mlt",
@@ -112,7 +112,7 @@
    "@maplibre/vt-pbf",
    "4.3.4",
    "MIT",
-   204
+   205
   ],
   [
    "@protomaps/basemaps",
@@ -130,49 +130,49 @@
    "@vue/reactivity",
    "3.5.47",
    "MIT",
-   197
+   198
   ],
   [
    "@vue/runtime-core",
    "3.5.47",
    "MIT",
-   197
+   198
   ],
   [
    "@vue/runtime-dom",
    "3.5.47",
    "MIT",
-   197
+   198
   ],
   [
    "@vue/shared",
    "3.5.47",
    "MIT",
-   197
+   198
   ],
   [
    "@vueuse/core",
    "14.4.0",
    "MIT",
-   141
+   142
   ],
   [
    "@vueuse/shared",
    "14.4.0",
    "MIT",
-   141
+   142
   ],
   [
    "adler2",
    "2.0.1",
    "MIT",
-   173
+   174
   ],
   [
    "aho-corasick",
    "1.1.5",
    "MIT",
-   186
+   187
   ],
   [
    "alloc-no-stdlib",
@@ -184,91 +184,91 @@
    "alloc-stdlib",
    "0.3.0",
    "BSD-3-Clause",
-   106
+   107
   ],
   [
    "anyhow",
    "1.0.105",
    "MIT",
-   173
+   174
   ],
   [
    "aria-hidden",
    "1.2.6",
    "MIT",
-   128
+   129
   ],
   [
    "async-broadcast",
    "0.7.2",
    "MIT",
-   200
+   201
   ],
   [
    "async-channel",
    "2.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-executor",
    "1.14.1",
    "MIT",
-   173
+   174
   ],
   [
    "async-io",
    "2.7.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-lock",
    "3.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-process",
    "2.6.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-recursion",
    "1.2.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-signal",
    "0.2.15",
    "MIT",
-   173
+   174
   ],
   [
    "async-task",
    "4.8.0",
    "MIT",
-   173
+   174
   ],
   [
    "async-trait",
    "0.1.92",
    "MIT",
-   173
+   174
   ],
   [
    "atk",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "atk-sys",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "atomic-waker",
@@ -280,13 +280,13 @@
    "atomic-waker",
    "1.1.2",
    "MIT",
-   173
+   174
   ],
   [
    "aws-lc-rs",
    "1.19.0",
    "ISC",
-   123
+   124
   ],
   [
    "aws-lc-sys",
@@ -298,55 +298,55 @@
    "aws-lc-sys",
    "0.47.0",
    "BSD-3-Clause",
-   106
+   107
   ],
   [
    "aws-lc-sys",
    "0.47.0",
    "ISC",
-   123
+   124
   ],
   [
    "aws-lc-sys",
    "0.47.0",
    "MIT",
-   191
+   192
   ],
   [
    "base64",
    "0.21.7",
    "MIT",
-   185
+   186
   ],
   [
    "base64",
    "0.22.1",
    "MIT",
-   185
+   186
   ],
   [
    "base64",
    "0.23.1",
    "MIT",
-   203
+   204
   ],
   [
    "bidi-js",
    "1.1.0",
    "MIT",
-   89
+   90
   ],
   [
    "bit-set",
    "0.11.1",
    "MIT",
-   95
+   96
   ],
   [
    "bit-vec",
    "0.10.2",
    "MIT",
-   95
+   96
   ],
   [
    "bitflags",
@@ -370,13 +370,13 @@
    "block2",
    "0.6.2",
    "MIT",
-   162
+   163
   ],
   [
    "blocking",
    "1.7.0",
    "MIT",
-   173
+   174
   ],
   [
    "brotli",
@@ -394,13 +394,13 @@
    "brotli-decompressor",
    "6.4.2",
    "MIT",
-   162
+   163
   ],
   [
    "byteorder",
    "1.5.1",
    "MIT",
-   186
+   187
   ],
   [
    "bytes",
@@ -412,37 +412,37 @@
    "cairo-rs",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "cairo-sys-rs",
    "0.22.9",
    "MIT",
-   175
+   176
   ],
   [
    "camino",
    "1.2.6",
    "MIT",
-   173
+   174
   ],
   [
    "cargo-platform",
    "0.3.0",
    "MIT",
-   173
+   174
   ],
   [
    "cargo_metadata",
    "0.23.1",
    "MIT",
-   173
+   174
   ],
   [
    "cfb",
    "0.14.0",
    "MIT",
-   131
+   132
   ],
   [
    "cfg-if",
@@ -454,13 +454,13 @@
    "concurrent-queue",
    "2.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "const-oid",
    "0.10.3",
    "MIT",
-   88
+   89
   ],
   [
    "cookie",
@@ -496,73 +496,73 @@
    "cpufeatures",
    "0.3.2",
    "MIT",
-   88
+   89
   ],
   [
    "crc-any",
    "2.5.1",
    "MIT",
-   135
+   136
   ],
   [
    "crc32fast",
    "1.5.6",
    "MIT",
-   134
+   135
   ],
   [
    "crossbeam-channel",
    "0.5.17",
    "MIT",
-   198
+   199
   ],
   [
    "crossbeam-utils",
    "0.8.23",
    "MIT",
-   198
+   199
   ],
   [
    "crypto-common",
    "0.2.2",
    "MIT",
-   90
+   91
   ],
   [
    "cssparser",
    "0.38.0",
    "MPL-2.0",
-   171
+   172
   ],
   [
    "cssparser-macros",
    "0.7.1",
    "MPL-2.0",
-   171
+   172
   ],
   [
    "ctor",
    "1.0.14",
    "MIT",
-   176
+   177
   ],
   [
    "darling",
    "0.21.3",
    "MIT",
-   132
+   133
   ],
   [
    "darling_core",
    "0.21.3",
    "MIT",
-   132
+   133
   ],
   [
    "darling_macro",
    "0.21.3",
    "MIT",
-   132
+   133
   ],
   [
    "dbus",
@@ -574,19 +574,19 @@
    "deranged",
    "0.5.9",
    "MIT",
-   99
+   100
   ],
   [
    "derive_more",
    "2.1.1",
    "MIT",
-   193
+   194
   ],
   [
    "derive_more-impl",
    "2.1.1",
    "MIT",
-   193
+   194
   ],
   [
    "digest",
@@ -610,31 +610,31 @@
    "dispatch2",
    "0.3.1",
    "MIT",
-   162
+   163
   ],
   [
    "displaydoc",
    "0.2.7",
    "MIT",
-   173
+   174
   ],
   [
    "dlopen2",
    "0.8.2",
    "MIT",
-   162
+   163
   ],
   [
    "dlopen2_derive",
    "0.4.3",
    "MIT",
-   162
+   163
   ],
   [
    "dom_query",
    "0.30.0",
    "MIT",
-   158
+   159
   ],
   [
    "dpi",
@@ -646,19 +646,19 @@
    "dpi",
    "0.1.2",
    "MIT",
-   162
+   163
   ],
   [
    "dtoa",
    "1.0.11",
    "MIT",
-   173
+   174
   ],
   [
    "dtoa-short",
    "0.3.5",
    "MPL-2.0",
-   171
+   172
   ],
   [
    "dunce",
@@ -670,25 +670,25 @@
    "dyn-clone",
    "1.0.20",
    "MIT",
-   173
+   174
   ],
   [
    "earcut",
    "3.2.4",
    "ISC",
-   121
+   122
   ],
   [
    "embed_plist",
    "1.2.2",
    "MIT",
-   143
+   144
   ],
   [
    "endi",
    "1.1.1",
    "MIT",
-   173
+   174
   ],
   [
    "enumflags2",
@@ -712,7 +712,7 @@
    "erased-serde",
    "0.4.11",
    "MIT",
-   173
+   174
   ],
   [
    "errno",
@@ -724,37 +724,37 @@
    "event-listener",
    "5.4.2",
    "MIT",
-   173
+   174
   ],
   [
    "event-listener-strategy",
    "0.5.4",
    "MIT",
-   173
+   174
   ],
   [
    "fast_hilbert",
    "2.1.0",
    "MIT",
-   146
+   147
   ],
   [
    "fastrand",
    "2.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "fdeflate",
    "0.3.7",
    "MIT",
-   169
+   170
   ],
   [
    "field-offset",
    "0.3.6",
    "MIT",
-   126
+   127
   ],
   [
    "flate2",
@@ -772,7 +772,7 @@
    "foldhash",
    "0.2.0",
    "Zlib",
-   100
+   101
   ],
   [
    "foreign-types",
@@ -838,7 +838,7 @@
    "futures-lite",
    "2.7.0",
    "MIT",
-   173
+   174
   ],
   [
    "futures-macro",
@@ -868,43 +868,43 @@
    "gdk",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gdk-pixbuf",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "gdk-pixbuf-sys",
    "0.22.9",
    "MIT",
-   175
+   176
   ],
   [
    "gdk-sys",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gdkwayland-sys",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gdkx11",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gdkx11-sys",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "getrandom",
@@ -922,13 +922,13 @@
    "gio",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "gio-sys",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "gl-matrix",
@@ -940,19 +940,19 @@
    "glib",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "glib-macros",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "glib-sys",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "glob",
@@ -964,25 +964,25 @@
    "gobject-sys",
    "0.22.9",
    "MIT",
-   175
+   176
   ],
   [
    "gtk",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gtk-sys",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "gtk3-macros",
    "0.19.0",
    "MIT",
-   175
+   176
   ],
   [
    "h2",
@@ -1042,7 +1042,7 @@
    "hybrid-array",
    "0.4.16",
    "MIT",
-   91
+   92
   ],
   [
    "hyper",
@@ -1060,61 +1060,61 @@
    "hyper-util",
    "0.1.22",
    "MIT",
-   98
+   99
   ],
   [
    "ico",
    "0.6.0",
    "MIT",
-   133
+   134
   ],
   [
    "icu_collections",
    "2.1.1",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_locale_core",
    "2.1.1",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_normalizer",
    "2.1.1",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_normalizer_data",
    "2.1.1",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_properties",
    "2.1.2",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_properties_data",
    "2.1.2",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "icu_provider",
    "2.1.1",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "ident_case",
    "1.0.1",
    "MIT",
-   170
+   171
   ],
   [
    "idna",
@@ -1126,7 +1126,7 @@
    "idna_adapter",
    "1.2.1",
    "MIT",
-   110
+   111
   ],
   [
    "indexmap",
@@ -1138,13 +1138,13 @@
    "infer",
    "0.22.0",
    "MIT",
-   136
+   137
   ],
   [
    "integer-encoding",
    "4.1.0",
    "MIT",
-   192
+   193
   ],
   [
    "io-kit-sys",
@@ -1156,61 +1156,61 @@
    "ipnet",
    "2.12.3",
    "MIT",
-   113
+   114
   ],
   [
    "is-docker",
    "0.2.0",
    "MIT",
-   159
+   160
   ],
   [
    "is-wsl",
    "0.4.0",
    "MIT",
-   159
+   160
   ],
   [
    "itoa",
    "1.0.19",
    "MIT",
-   173
+   174
   ],
   [
    "javascriptcore-rs",
    "2.1.0",
    "MIT",
-   178
+   179
   ],
   [
    "javascriptcore-rs-sys",
    "2.1.0",
    "MIT",
-   177
+   178
   ],
   [
    "json-patch",
    "5.0.0",
    "MIT",
-   130
+   131
   ],
   [
    "json-stringify-pretty-compact",
    "4.0.0",
    "MIT",
-   183
+   184
   ],
   [
    "jsonptr",
    "0.8.2",
    "MIT",
-   153
+   154
   ],
   [
    "kdbush",
    "4.1.0",
    "ISC",
-   122
+   123
   ],
   [
    "keyboard-types",
@@ -1222,13 +1222,13 @@
    "lazy_static",
    "1.5.1",
    "MIT",
-   173
+   174
   ],
   [
    "libc",
    "0.2.191",
    "MIT",
-   109
+   110
   ],
   [
    "libdbus-sys",
@@ -1246,13 +1246,13 @@
    "linux-raw-sys",
    "0.12.1",
    "MIT",
-   173
+   174
   ],
   [
    "litemap",
    "0.8.3",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "lock_api",
@@ -1276,7 +1276,7 @@
    "maplibre-gl",
    "6.22.0",
    "BSD-3-Clause",
-   97
+   98
   ],
   [
    "markup5ever",
@@ -1294,25 +1294,25 @@
    "mavlink",
    "0.21.0",
    "MIT",
-   162
+   163
   ],
   [
    "mavlink-bindgen",
    "0.21.0",
    "MIT",
-   162
+   163
   ],
   [
    "mavlink-core",
    "0.21.0",
    "MIT",
-   162
+   163
   ],
   [
    "memchr",
    "2.8.4",
    "MIT",
-   186
+   187
   ],
   [
    "memoffset",
@@ -1330,13 +1330,7 @@
    "minimist",
    "1.2.8",
    "MIT",
-   208
-  ],
-  [
-   "miniz_oxide",
-   "0.8.9",
-   "MIT",
-   167
+   209
   ],
   [
    "miniz_oxide",
@@ -1346,15 +1340,21 @@
   ],
   [
    "miniz_oxide",
-   "0.9.1",
+   "0.8.9",
    "MIT",
-   167
+   169
   ],
   [
    "miniz_oxide",
    "0.9.1",
    "MIT",
    168
+  ],
+  [
+   "miniz_oxide",
+   "0.9.1",
+   "MIT",
+   169
   ],
   [
    "mio",
@@ -1366,13 +1366,13 @@
    "mio-serial",
    "5.0.7",
    "MIT",
-   196
+   197
   ],
   [
    "muda",
    "0.22.2",
    "MIT",
-   156
+   157
   ],
   [
    "murmurhash-js",
@@ -1390,25 +1390,25 @@
    "nix",
    "0.26.4",
    "MIT",
-   187
+   188
   ],
   [
    "nix",
    "0.31.4",
    "MIT",
-   187
+   188
   ],
   [
    "nu-ansi-term",
    "0.50.3",
    "MIT",
-   179
+   180
   ],
   [
    "num-conv",
    "0.1.0",
    "MIT",
-   93
+   94
   ],
   [
    "num-derive",
@@ -1426,79 +1426,79 @@
    "objc2",
    "0.6.5",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-app-kit",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-core-foundation",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-core-graphics",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-encode",
    "4.1.0",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-exception-helper",
    "0.1.1",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-foundation",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-quartz-core",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-uniform-type-identifiers",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "objc2-web-kit",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "ohash",
    "2.0.12",
    "MIT",
-   163
+   164
   ],
   [
    "once_cell",
    "1.21.4",
    "MIT",
-   173
+   174
   ],
   [
    "open",
    "5.4.5",
    "MIT",
-   207
+   208
   ],
   [
    "openssl-probe",
@@ -1510,31 +1510,31 @@
    "option-ext",
    "0.2.0",
    "MPL-2.0",
-   172
+   173
   ],
   [
    "ordered-stream",
    "0.2.1",
    "MIT",
-   173
+   174
   ],
   [
    "pango",
    "0.22.9",
    "MIT",
-   175
+   176
   ],
   [
    "pango-sys",
    "0.22.11",
    "MIT",
-   175
+   176
   ],
   [
    "parking",
    "2.2.1",
    "MIT",
-   173
+   174
   ],
   [
    "parking_lot",
@@ -1552,7 +1552,7 @@
    "pbf",
    "5.2.1",
    "BSD-3-Clause",
-   105
+   106
   ],
   [
    "percent-encoding",
@@ -1564,43 +1564,43 @@
    "phf",
    "0.14.0",
    "MIT",
-   184
+   185
   ],
   [
    "phf_generator",
    "0.14.0",
    "MIT",
-   184
+   185
   ],
   [
    "phf_macros",
    "0.14.0",
    "MIT",
-   184
+   185
   ],
   [
    "phf_shared",
    "0.14.0",
    "MIT",
-   184
+   185
   ],
   [
    "pin-project-lite",
    "0.2.19",
    "MIT",
-   173
+   174
   ],
   [
    "pinia",
    "4.1.0",
    "MIT",
-   199
+   200
   ],
   [
    "piper",
    "0.2.5",
    "MIT",
-   173
+   174
   ],
   [
    "plist",
@@ -1612,7 +1612,7 @@
    "pmtiles",
    "0.28.1",
    "MIT",
-   155
+   156
   ],
   [
    "png",
@@ -1624,79 +1624,79 @@
    "polling",
    "3.12.0",
    "MIT",
-   173
+   174
   ],
   [
    "potential_utf",
    "0.1.6",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "potpack",
    "2.1.0",
    "ISC",
-   119
+   120
   ],
   [
    "powerfmt",
    "0.2.1",
    "MIT",
-   94
+   95
   ],
   [
    "precomputed-hash",
    "0.1.1",
    "MIT",
-   129
+   130
   ],
   [
    "proc-macro-crate",
    "3.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "proc-macro2",
    "1.0.107",
    "MIT",
-   173
+   174
   ],
   [
    "protocol-buffers-schema",
    "3.6.1",
    "MIT",
-   180
+   181
   ],
   [
    "quick-xml",
    "0.38.4",
    "MIT",
-   194
+   195
   ],
   [
    "quick-xml",
    "0.41.0",
    "MIT",
-   194
+   195
   ],
   [
    "quickselect",
    "3.0.0",
    "ISC",
-   118
+   119
   ],
   [
    "quote",
    "1.0.47",
    "MIT",
-   173
+   174
   ],
   [
    "raw-window-handle",
    "0.6.2",
    "MIT",
-   138
+   139
   ],
   [
    "regex",
@@ -1720,13 +1720,13 @@
    "reka-ui",
    "2.12.0",
    "MIT",
-   160
+   161
   ],
   [
    "require-from-string",
    "2.0.2",
    "MIT",
-   206
+   207
   ],
   [
    "reqwest",
@@ -1738,25 +1738,25 @@
    "rfd",
    "0.18.0",
    "MIT",
-   142
+   143
   ],
   [
    "rfd",
    "0.18.0",
    "MIT",
-   152
+   153
   ],
   [
    "rustc-hash",
    "2.1.4",
    "MIT",
-   173
+   174
   ],
   [
    "rustix",
    "1.1.6",
    "MIT",
-   173
+   174
   ],
   [
    "rustls",
@@ -1774,25 +1774,25 @@
    "rustls-pki-types",
    "1.16.0",
    "MIT",
-   92
+   93
   ],
   [
    "rustls-platform-verifier",
    "0.7.1",
    "MIT",
-   151
+   152
   ],
   [
    "rustls-webpki",
    "0.103.17",
    "ISC",
-   116
+   117
   ],
   [
    "same-file",
    "1.0.6",
    "MIT",
-   195
+   196
   ],
   [
    "schannel",
@@ -1804,7 +1804,7 @@
    "schemars",
    "0.8.22",
    "MIT",
-   137
+   138
   ],
   [
    "schemars_derive",
@@ -1816,7 +1816,7 @@
    "schemars_derive",
    "0.8.22",
    "MIT",
-   137
+   138
   ],
   [
    "scopeguard",
@@ -1828,37 +1828,37 @@
    "security-framework",
    "3.7.0",
    "MIT",
-   190
+   191
   ],
   [
    "security-framework-sys",
    "2.17.0",
    "MIT",
-   190
+   191
   ],
   [
    "selectors",
    "0.41.0",
    "MPL-2.0",
-   172
+   173
   ],
   [
    "semver",
    "1.0.28",
    "MIT",
-   173
+   174
   ],
   [
    "serde",
    "1.0.230",
    "MIT",
-   173
+   174
   ],
   [
    "serde-untagged",
    "0.1.9",
    "MIT",
-   173
+   174
   ],
   [
    "serde_arrays",
@@ -1870,37 +1870,37 @@
    "serde_core",
    "1.0.230",
    "MIT",
-   173
+   174
   ],
   [
    "serde_derive",
    "1.0.230",
    "MIT",
-   173
+   174
   ],
   [
    "serde_derive_internals",
    "0.29.1",
    "MIT",
-   173
+   174
   ],
   [
    "serde_json",
    "1.0.157",
    "MIT",
-   173
+   174
   ],
   [
    "serde_repr",
    "0.1.21",
    "MIT",
-   173
+   174
   ],
   [
    "serde_spanned",
    "1.1.3",
    "MIT",
-   107
+   108
   ],
   [
    "serde_with",
@@ -1918,25 +1918,25 @@
    "serialize-to-javascript",
    "0.1.2",
    "MIT",
-   147
+   148
   ],
   [
    "serialize-to-javascript-impl",
    "0.1.2",
    "MIT",
-   147
+   148
   ],
   [
    "serialport",
    "4.10.1",
    "MPL-2.0",
-   172
+   173
   ],
   [
    "servo_arc",
    "0.5.0",
    "MIT",
-   173
+   174
   ],
   [
    "sha2",
@@ -1960,13 +1960,13 @@
    "simd-adler32",
    "0.3.10",
    "MIT",
-   166
+   167
   ],
   [
    "siphasher",
    "1.0.5",
    "MIT",
-   175
+   176
   ],
   [
    "slab",
@@ -1990,43 +1990,43 @@
    "softbuffer",
    "0.4.8",
    "MIT",
-   114
+   115
   ],
   [
    "soup3",
    "0.9.0",
    "MIT",
-   177
+   178
   ],
   [
    "soup3-sys",
    "0.9.0",
    "MIT",
-   177
+   178
   ],
   [
    "specta",
    "2.0.0-rc.29",
    "MIT",
-   162
+   163
   ],
   [
    "specta-macros",
    "2.0.0-rc.29",
    "MIT",
-   162
+   163
   ],
   [
    "specta-serde",
    "0.0.16",
    "MIT",
-   162
+   163
   ],
   [
    "specta-typescript",
    "0.0.16",
    "MIT",
-   162
+   163
   ],
   [
    "stable_deref_trait",
@@ -2044,7 +2044,7 @@
    "strsim",
    "0.11.1",
    "MIT",
-   188
+   189
   ],
   [
    "subtle",
@@ -2056,7 +2056,7 @@
    "swift-rs",
    "1.0.9",
    "MIT",
-   96
+   97
   ],
   [
    "symlink",
@@ -2068,13 +2068,13 @@
    "syn",
    "2.0.119",
    "MIT",
-   173
+   174
   ],
   [
    "syn",
    "3.0.10",
    "MIT",
-   173
+   174
   ],
   [
    "sync_wrapper",
@@ -2086,13 +2086,13 @@
    "synstructure",
    "0.14.0",
    "MIT",
-   111
+   112
   ],
   [
    "tailwindcss",
    "4.3.5",
    "MIT",
-   164
+   165
   ],
   [
    "tao",
@@ -2104,73 +2104,73 @@
    "tauri",
    "2.13.0",
    "MIT",
-   127
+   128
   ],
   [
    "tauri-codegen",
    "2.8.0",
    "MIT",
-   127
+   128
   ],
   [
    "tauri-macros",
    "2.8.0",
    "MIT",
-   127
+   128
   ],
   [
    "tauri-plugin-dialog",
    "2.9.0",
    "MIT",
-   162
+   163
   ],
   [
    "tauri-plugin-fs",
    "2.8.0",
    "MIT",
-   162
+   163
   ],
   [
    "tauri-plugin-opener",
    "2.5.5",
    "MIT",
-   162
+   163
   ],
   [
    "tauri-runtime",
    "2.13.0",
    "MIT",
-   127
+   128
   ],
   [
    "tauri-runtime-wry",
    "2.13.0",
    "MIT",
-   127
+   128
   ],
   [
    "tauri-specta",
    "2.0.0-rc.30",
    "MIT",
-   154
+   155
   ],
   [
    "tauri-specta-macros",
    "2.0.0-rc.30",
    "MIT",
-   162
+   163
   ],
   [
    "tauri-specta-pin",
    "0.1.1",
    "MIT",
-   162
+   163
   ],
   [
    "tauri-utils",
    "2.11.0",
    "MIT",
-   127
+   128
   ],
   [
    "tempfile",
@@ -2188,13 +2188,13 @@
    "thiserror",
    "2.0.21",
    "MIT",
-   173
+   174
   ],
   [
    "thiserror-impl",
    "2.0.21",
    "MIT",
-   173
+   174
   ],
   [
    "thread_local",
@@ -2206,43 +2206,43 @@
    "time",
    "0.3.45",
    "MIT",
-   108
+   109
   ],
   [
    "time-core",
    "0.1.7",
    "MIT",
-   108
+   109
   ],
   [
    "time-macros",
    "0.2.25",
    "MIT",
-   108
+   109
   ],
   [
    "tinyqueue",
    "3.0.0",
    "ISC",
-   117
+   118
   ],
   [
    "tinystr",
    "0.8.5",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "tokio",
    "1.54.1",
    "MIT",
-   165
+   166
   ],
   [
    "tokio-macros",
    "2.7.2",
    "MIT",
-   140
+   141
   ],
   [
    "tokio-rustls",
@@ -2260,37 +2260,37 @@
    "tokio-util",
    "0.7.20",
    "MIT",
-   165
+   166
   ],
   [
    "toml",
    "1.2.3+spec-1.1.0",
    "MIT",
-   107
+   108
   ],
   [
    "toml_datetime",
    "1.1.3+spec-1.1.0",
    "MIT",
-   107
+   108
   ],
   [
    "toml_edit",
    "0.25.21+spec-1.1.0",
    "MIT",
-   107
+   108
   ],
   [
    "toml_parser",
    "1.1.7+spec-1.1.0",
    "MIT",
-   107
+   108
   ],
   [
    "toml_writer",
    "1.2.0+spec-1.1.0",
    "MIT",
-   107
+   108
   ],
   [
    "tower",
@@ -2344,7 +2344,7 @@
    "tracing-core",
    "0.1.36",
    "MIT",
-   181
+   182
   ],
   [
    "tracing-log",
@@ -2368,43 +2368,43 @@
    "twox-hash",
    "2.1.5",
    "MIT",
-   189
+   190
   ],
   [
    "typeid",
    "1.0.3",
    "MIT",
-   173
+   174
   ],
   [
    "typenum",
    "1.20.1",
    "MIT",
-   182
+   183
   ],
   [
    "uds_windows",
    "1.2.1",
    "MIT",
-   124
+   125
   ],
   [
    "unescaper",
    "0.1.10",
    "MIT",
-   157
+   158
   ],
   [
    "unicode-ident",
    "1.0.27",
    "MIT",
-   173
+   174
   ],
   [
    "unicode-ident",
    "1.0.27",
    "Unicode-3.0",
-   209
+   210
   ],
   [
    "unicode-segmentation",
@@ -2422,7 +2422,7 @@
    "uplot",
    "1.6.32",
    "MIT",
-   202
+   203
   ],
   [
    "url",
@@ -2434,19 +2434,19 @@
    "urlpattern",
    "0.6.0",
    "MIT",
-   149
+   150
   ],
   [
    "utf8_iter",
    "1.1.0",
    "MIT",
-   115
+   116
   ],
   [
    "utf_types",
    "1.0.0",
    "MIT",
-   115
+   116
   ],
   [
    "uuid",
@@ -2458,19 +2458,19 @@
    "vue-i18n",
    "11.4.29",
    "MIT",
-   201
+   202
   ],
   [
    "vue-router",
    "5.7.0",
    "MIT",
-   199
+   200
   ],
   [
    "walkdir",
    "2.5.1",
    "MIT",
-   186
+   187
   ],
   [
    "want",
@@ -2482,7 +2482,7 @@
    "web-time",
    "1.1.0",
    "MIT",
-   161
+   162
   ],
   [
    "web_atoms",
@@ -2506,19 +2506,19 @@
    "webview2-com",
    "0.39.1",
    "MIT",
-   162
+   163
   ],
   [
    "webview2-com-macros",
    "0.8.1",
    "MIT",
-   162
+   163
   ],
   [
    "webview2-com-sys",
    "0.39.1",
    "MIT",
-   162
+   163
   ],
   [
    "winapi",
@@ -2530,259 +2530,265 @@
    "winapi-util",
    "0.1.11",
    "MIT",
-   195
+   196
   ],
   [
    "window-vibrancy",
    "0.8.1",
    "MIT",
-   144
+   145
   ],
   [
    "windows",
    "0.61.3",
    "MIT",
-   162
+   163
   ],
   [
    "windows",
    "0.62.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-collections",
    "0.2.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-collections",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-core",
    "0.61.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-core",
    "0.62.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-future",
    "0.2.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-future",
    "0.3.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-implement",
    "0.60.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-interface",
    "0.59.3",
    "MIT",
-   162
+   163
   ],
   [
    "windows-link",
    "0.1.3",
    "MIT",
-   162
+   163
   ],
   [
    "windows-link",
    "0.101.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-link",
    "0.2.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-numerics",
    "0.2.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-numerics",
    "0.3.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-result",
    "0.3.4",
    "MIT",
-   162
+   163
   ],
   [
    "windows-result",
    "0.4.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-strings",
    "0.4.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-strings",
    "0.5.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-sys",
    "0.101.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-sys",
    "0.52.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-sys",
    "0.61.2",
    "MIT",
-   162
+   163
   ],
   [
    "windows-targets",
    "0.52.6",
    "MIT",
-   162
+   163
   ],
   [
    "windows-threading",
    "0.1.0",
    "MIT",
-   162
+   163
   ],
   [
    "windows-threading",
    "0.2.1",
    "MIT",
-   162
+   163
   ],
   [
    "windows-version",
    "0.1.7",
    "MIT",
-   162
+   163
   ],
   [
    "windows_x86_64_gnu",
    "0.52.6",
    "MIT",
-   162
+   163
   ],
   [
    "windows_x86_64_msvc",
    "0.52.6",
    "MIT",
-   162
+   163
   ],
   [
    "winnow",
    "1.0.5",
    "MIT",
-   174
+   175
+  ],
+  [
+   "winsafe",
+   "0.0.29",
+   "MIT",
+   87
   ],
   [
    "writeable",
    "0.6.4",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "wry",
    "0.58.2",
    "MIT",
-   145
+   146
   ],
   [
    "x11",
    "2.21.0",
    "MIT",
-   173
+   174
   ],
   [
    "x11-dl",
    "2.21.0",
    "MIT",
-   173
+   174
   ],
   [
    "yoke",
    "0.8.4",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "yoke-derive",
    "0.8.4",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zbus",
    "5.19.0",
    "MIT",
-   101
+   102
   ],
   [
    "zbus_macros",
    "5.19.0",
    "MIT",
-   101
+   102
   ],
   [
    "zbus_names",
    "4.3.5",
    "MIT",
-   101
+   102
   ],
   [
    "zcheapstr",
    "1.4.0",
    "MIT",
-   104
+   105
   ],
   [
    "zerofrom",
    "0.1.8",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zerofrom-derive",
    "0.1.8",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zeroize",
@@ -2794,19 +2800,19 @@
    "zerotrie",
    "0.2.5",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zerovec",
    "0.11.9",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zerovec-derive",
    "0.11.7",
    "Unicode-3.0",
-   210
+   211
   ],
   [
    "zlib-rs",
@@ -2818,31 +2824,31 @@
    "zmij",
    "1.0.23",
    "MIT",
-   173
+   174
   ],
   [
    "zustand",
    "5.1.0",
    "MIT",
-   139
+   140
   ],
   [
    "zvariant",
    "5.15.1",
    "MIT",
-   101
+   102
   ],
   [
    "zvariant_derive",
    "5.15.1",
    "MIT",
-   101
+   102
   ],
   [
    "zvariant_utils",
    "4.2.0",
    "MIT",
-   173
+   174
   ]
  ],
  "texts": [
@@ -2933,6 +2939,7 @@
   "Copyright (c) 2019 Tower Contributors\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2019-2021 Tower Contributors\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2019-2026 Sean McArthur & Hyper Contributors\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
+  "Copyright (c) 2019-present, Rodrigo Cesar de Freitas Dias\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.",
   "Copyright (c) 2020, MapLibre contributors\n\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n    * Redistributions of source code must retain the above copyright notice,\n      this list of conditions and the following disclaimer.\n    * Redistributions in binary form must reproduce the above copyright notice,\n      this list of conditions and the following disclaimer in the documentation\n      and/or other materials provided with the distribution.\n    * Neither the name of MapLibre GL JS nor the names of its contributors\n      may be used to endorse or promote products derived from this software\n      without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR\nCONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,\nEXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,\nPROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR\nPROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\nLIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n\n-------------------------------------------------------------------------------\n\nContains code from mapbox-gl-js v1.13 and earlier\n\nVersion v1.13 of mapbox-gl-js and earlier are licensed under a BSD-3-Clause license\n\nCopyright (c) 2020, Mapbox\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice,\n  this list of conditions and the following disclaimer.\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n* Neither the name of Mapbox GL JS nor the names of its contributors\n  may be used to endorse or promote products derived from this software\n  without specific prior written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR\nCONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,\nEXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,\nPROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR\nPROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF\nLIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING\nNEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,\nEVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n\n\n-------------------------------------------------------------------------------\n\nContains code from glfx.js\n\nCopyright (C) 2011 by Evan Wallace\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in\nall copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN\nTHE SOFTWARE.\n\n--------------------------------------------------------------------------------\n\nContains a portion of d3-color https://github.com/d3/d3-color\n\nCopyright 2010-2016 Mike Bostock\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without modification,\nare permitted provided that the following conditions are met:\n\n* Redistributions of source code must retain the above copyright notice, this\n  list of conditions and the following disclaimer.\n\n* Redistributions in binary form must reproduce the above copyright notice,\n  this list of conditions and the following disclaimer in the documentation\n  and/or other materials provided with the distribution.\n\n* Neither the name of the author nor the names of contributors may be used to\n  endorse or promote products derived from this software without specific prior\n  written permission.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\" AND\nANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED\nWARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR\nANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES\n(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;\nLOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON\nANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS\nSOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
   "Copyright (c) 2020-2026 The RustCrypto Project Developers\n\nPermission is hereby granted, free of charge, to any\nperson obtaining a copy of this software and associated\ndocumentation files (the \"Software\"), to deal in the\nSoftware without restriction, including without\nlimitation the rights to use, copy, modify, merge,\npublish, distribute, sublicense, and/or sell copies of\nthe Software, and to permit persons to whom the Software\nis furnished to do so, subject to the following\nconditions:\n\nThe above copyright notice and this permission notice\nshall be included in all copies or substantial portions\nof the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF\nANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED\nTO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A\nPARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT\nSHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY\nCLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR\nIN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER\nDEALINGS IN THE SOFTWARE.",
   "Copyright (c) 2021 Jason Johnston\n\nMIT License\n\nPermission is hereby granted, free of charge, to any person obtaining\na copy of this software and associated documentation files (the\n\"Software\"), to deal in the Software without restriction, including\nwithout limitation the rights to use, copy, modify, merge, publish,\ndistribute, sublicense, and/or sell copies of the Software, and to\npermit persons to whom the Software is furnished to do so, subject to\nthe following conditions:\n\nThe above copyright notice and this permission notice shall be\nincluded in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND\nNONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE\nLIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION\nOF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION\nWITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",

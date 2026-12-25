@@ -12,6 +12,7 @@ mod files;
 mod firmware;
 mod gcs;
 mod identity;
+pub mod in_front;
 mod logging;
 mod logs;
 mod maps;
@@ -141,6 +142,12 @@ fn app_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wr
     Ok(menu)
 }
 
+/// The settings and pages built into the app. Only here, because macOS allows
+/// them once in a program; the examples use it too.
+pub fn context() -> tauri::Context {
+    tauri::generate_context!()
+}
+
 pub fn run() {
     let start = start_time::StartTime::now();
     let builder = specta_builder();
@@ -165,12 +172,17 @@ pub fn run() {
                 webview.app_handle().state::<files::LocalPicks>().clear();
             }
         })
-        .on_window_event(|window, event| {
-            if let WindowEvent::CloseRequested { api, .. } = event
-                && firmware::keeps_app_open(window.app_handle())
-            {
+        .on_window_event(|window, event| match event {
+            WindowEvent::CloseRequested { api, .. } if firmware::keeps_app_open(window.app_handle()) => {
                 api.prevent_close();
             }
+            // Minimised, or another window is in front (ADR 0033).
+            WindowEvent::Focused(false) => {
+                if let Some(gcs) = window.try_state::<gcs::Gcs>() {
+                    let _ = gcs.0.stop_motor_tests();
+                }
+            }
+            _ => {}
         })
         .register_asynchronous_uri_scheme_protocol("tile", |ctx, request, responder| {
             let Some(tiles) = ctx
@@ -231,7 +243,7 @@ pub fn run() {
             app.manage(start);
             Ok(())
         })
-        .build(tauri::generate_context!())
+        .build(context())
         .unwrap_or_else(|err| {
             tracing::error!(%err, "failed to build the Tauri application");
             std::process::exit(1);

@@ -164,11 +164,12 @@ const status = computed(() => {
   if (linkLostDuringTest.value) return t('fc.motors.test.linkLostRunning')
   if (blocked.value) return blocked.value
   if (settling.value) return t('fc.motors.test.stopping')
+  if (ended.value === 'left_front') return t('fc.motors.test.leftFront')
   return ended.value ? t('fc.motors.test.ended') : t('fc.motors.test.ready')
 })
 const statusTone = computed(() => {
   if (held.value) return 'font-medium text-accent'
-  return linkLostDuringTest.value || blocked.value || (ended.value && !settling.value)
+  return linkLostDuringTest.value || blocked.value || (ended.value !== null && !settling.value)
     ? 'text-warn'
     : 'text-fg-muted'
 })

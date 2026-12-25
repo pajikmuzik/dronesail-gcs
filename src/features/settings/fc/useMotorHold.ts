@@ -8,8 +8,8 @@ import { DISARM_WAIT_MS, HEARTBEAT_WAIT_MS, HOLD_RENEW_MS, HOLD_TICK_MS, type Mo
 /**
  * A held motor test (ADR 0010): `hold` starts it or moves it to another
  * motor or throttle, and it runs until `stop`. The core keeps the vehicle's
- * test alive only while this renews it, so a closed page, a hidden app or a
- * frozen window stops the motor. A renewal never starts a test: once the
+ * test alive only while this renews it, so a closed page or a frozen window
+ * stops the motor, and refuses it unless the app is in front (ADR 0033). A renewal never starts a test: once the
  * vehicle or the core has ended it, everything here goes back to 0.
  */
 export function useMotorHold() {
@@ -20,8 +20,11 @@ export function useMotorHold() {
   const held = ref<(MotorTarget & { systemId: number; pct: number }) | null>(null)
   /** Stopped, but the vehicle may still report the test's arm. */
   const settling = ref(false)
-  /** The last hold was ended by the vehicle or the core, not here. */
-  const ended = ref(false)
+  /**
+   * Why the last hold ended without the pilot: the app was not the window in front (ADR 0033), or
+   * anything else the vehicle or the core ended it for.
+   */
+  const ended = ref<'left_front' | 'other' | null>(null)
 
   /** Replies to an earlier hold must not touch this one. */
   let session = 0
@@ -75,12 +78,14 @@ export function useMotorHold() {
     renewing = true
     const mine = session
     let running = false
+    let leftFront = false
     try {
       const result = await vehicleAction({
         system_id: h.systemId,
         action: { kind: 'motor_test_update', ...values(h) },
       })
       running = result.outcome === 'accepted'
+      leftFront = result.outcome === 'unavailable' && result.reason === 'not_in_front'
     } catch (error) {
       console.error('motor test', error)
     } finally {
@@ -88,7 +93,7 @@ export function useMotorHold() {
     }
     if (running || mine !== session) return
     // A refused start says so itself (its toast).
-    ended.value = accepted
+    ended.value = accepted ? (leftFront ? 'left_front' : 'other') : null
     release()
   }
 
@@ -96,7 +101,7 @@ export function useMotorHold() {
     session += 1
     const mine = session
     accepted = false
-    ended.value = false
+    ended.value = null
     held.value = { ...target, systemId, pct }
     lastSystemId.value = systemId
     sent = JSON.stringify(values(held.value))
@@ -147,7 +152,9 @@ export function useMotorHold() {
   }
 
   const onVisibility = () => {
-    if (document.hidden) pressStop()
+    if (!document.hidden) return
+    if (held.value) ended.value = 'left_front'
+    pressStop()
   }
   document.addEventListener('visibilitychange', onVisibility)
   onBeforeUnmount(() => {

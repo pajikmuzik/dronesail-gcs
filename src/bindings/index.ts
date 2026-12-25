@@ -350,6 +350,11 @@ export type ActionUnavailable = "no_vehicle" |
 "motor_test_running" | 
 /**  The motor test to renew is over (the vehicle or the core ended it). */
 "motor_test_ended" | 
+/**
+ *  A motor test runs only while the app's window is the one in front
+ *  (ADR 0033).
+ */
+"not_in_front" | 
 /**  A sensor calibration is running. */
 "calibrating" | 
 /**  The vehicle does not wait for this calibration step (any more). */
