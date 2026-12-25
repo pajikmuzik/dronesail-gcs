@@ -108,7 +108,7 @@ impl Transport {
                         .open_native_async()
                         .map_err(|e| OpenError::Serial {
                             port: port.clone(),
-                            message: e.description,
+                            message: serial_open_message(e, port),
                         })?;
                 Ok(Self::Serial {
                     stream,
@@ -173,6 +173,28 @@ impl Transport {
             Self::Replay(_) => Ok(()),
         }
     }
+}
+
+/// The system's words, and on Windows a hint: it only says "Access is denied"
+/// for a port that another program has open.
+fn serial_open_message(error: tokio_serial::Error, port: &str) -> String {
+    // The library gives the same kind for "denied" and "not found", and the
+    // words are in the system's language. A port that is listed was denied.
+    let denied = cfg!(windows)
+        && error.kind == tokio_serial::ErrorKind::NoDevice
+        && list_serial_ports().is_ok_and(|ports| ports.iter().any(|p| p.name.eq_ignore_ascii_case(port)));
+    if denied {
+        with_in_use_hint(&error.description)
+    } else {
+        error.description
+    }
+}
+
+fn with_in_use_hint(message: &str) -> String {
+    format!(
+        "{}. Another program may be using this port; close it there and try again.",
+        message.trim_end_matches('.')
+    )
 }
 
 /// Reads from a serial port. `Ok(0)` means the port is gone; with
@@ -409,6 +431,14 @@ mod tests {
             0
         );
         assert!(start.elapsed() >= Duration::from_millis(1900));
+    }
+
+    #[test]
+    fn a_denied_port_says_that_another_program_may_use_it() {
+        assert_eq!(
+            with_in_use_hint("Access is denied."),
+            "Access is denied. Another program may be using this port; close it there and try again."
+        );
     }
 
     #[tokio::test]
