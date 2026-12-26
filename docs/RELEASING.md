@@ -20,12 +20,12 @@ On GitHub, in the project's **Settings → Environments**:
 
 ## Every time
 
-1. **Prepare.** On a branch, set the version in `Cargo.toml`, `package.json` and `src-tauri/tauri.conf.json`, and run `npm install` and `cargo check` so that the lock files follow. Write `docs/releases/<version>.md`. Its text stands on the release page, so its links name the tag.
+1. **Prepare.** On a branch, set the version in `Cargo.toml`, `package.json` and `src-tauri/tauri.conf.json`, and run `npm install` and `cargo check` so that the lock files follow. As long as the app is an alpha, the version ends in `-alpha`, and the number goes up every time: `0.1.0-alpha`, `0.1.1-alpha`. Write `docs/releases/<version>.md`. Its text stands on the release page, so its links name the tag.
 2. **Merge** into `main` and wait until **CI** is green.
 3. **Tag** that commit, for example:
 
    ```bash
-   git fetch origin && git tag v0.1.0 origin/main && git push origin v0.1.0
+   git fetch origin && git tag v0.1.0-alpha origin/main && git push origin v0.1.0-alpha
    ```
 
 4. **Allow the signing.** Under **Actions → Release** the run stops at **Sign the updates** after about 20 minutes. Look that the builds are green, then **Review deployments → release → Approve and deploy**.

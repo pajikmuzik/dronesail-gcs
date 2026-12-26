@@ -1,6 +1,6 @@
 name: Release
 
-# A tag like v0.1.0 builds, tests and signs the installers and puts them into a
+# A tag like v0.1.0-alpha builds, tests and signs the installers and puts them into a
 # DRAFT that only the maintainer sees and publishes (docs/RELEASING.md, ADR 0036).
 on:
   push:
@@ -91,4 +91,4 @@ jobs:
       - run: |
           version=${GITHUB_REF_NAME#v}
           gh release create "$GITHUB_REF_NAME" files/* --draft --verify-tag \
-            --title "$version (alpha)" --notes-file "docs/releases/$version.md"
+            --title "DroneSail GCS $version" --notes-file "docs/releases/$version.md"

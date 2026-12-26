@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "DroneSail GCS",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha",
   "identifier": "io.github.pajikmuzik.dronesail",
   "build": {
     "beforeDevCommand": "npm run dev",
