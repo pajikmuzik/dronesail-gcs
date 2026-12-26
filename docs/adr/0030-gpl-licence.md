@@ -11,6 +11,7 @@ Until now the project was private, with permissive dependencies only, so that an
 - **A new licence** needs a look at the FSF's list first, then an entry in `about.toml` (Rust) or `tools/licences/generate.mjs` (npm) and here.
 - **`npm run licences` lists what is really in the app:** the Rust packages of all three systems from `cargo-about`, without tools used only for building or testing, and the npm packages that the bundler puts into the app. It fails on any licence outside the list. The result is `THIRD-PARTY.md`, and Settings → Preferences → About shows it with every licence text. CI runs it too, and fails when the list is out of date.
 - **The map data** in the app comes from OpenStreetMap under the ODbL, which covers the data and not the program. The map and the About page name it.
+- **The AppImage** also carries system libraries of Ubuntu, many of them under the LGPL. That is separate from this list; see [ADR 0036](0036-releases.md).
 - **ArduPilot's OSD fonts** are still not shipped ([ADR 0014](0014-osd-editor.md)): their licence isn't stated clearly.
 
 ## Consequences

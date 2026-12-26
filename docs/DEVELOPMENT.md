@@ -69,3 +69,5 @@ It also takes the pictures of the user guide (`tools/bench/pictures.py`). They s
 ```bash
 python3 tools/installers/try_start.py --needs-map "target/release/bundle/macos/DroneSail GCS.app/Contents/MacOS/dronesail-gcs"
 ```
+
+How a version is released: [RELEASING.md](RELEASING.md).

@@ -1,0 +1,94 @@
+name: Release
+
+# A tag like v0.1.0 builds, tests and signs the installers and puts them into a
+# DRAFT that only the maintainer sees and publishes (docs/RELEASING.md, ADR 0036).
+on:
+  push:
+    tags: ['v*']
+
+concurrency:
+  group: release-${{ github.ref }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Tag, versions and notes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - run: node tools/release/release.mjs check "$GITHUB_REF_NAME"
+      - name: The tag is on main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo '::error::Tag a commit of main'; exit 1; }
+
+  installers:
+    name: Installers
+    needs: check
+    uses: ./.github/workflows/installers.yml
+
+  # The only job that sees the update key. It runs nothing of the build, and it
+  # waits until the maintainer allows it (environment "release").
+  sign:
+    name: Sign the updates
+    needs: installers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'installers-*', merge-multiple: true, path: files }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - run: node tools/release/release.mjs sign files
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: signatures
+          path: files/*.sig
+          if-no-files-found: error
+          retention-days: 14
+
+  draft:
+    name: Draft release
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'installers-*', merge-multiple: true, path: files }
+      - uses: actions/download-artifact@v7
+        with: { name: signatures, path: files }
+      - name: Check the signatures with the key in the app
+        run: |
+          node tools/release/release.mjs files files
+          rm files/*.sig
+      - name: Never touch a published release
+        run: |
+          draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft 2> /dev/null || echo none)
+          case "$draft" in
+            none) ;;
+            true) gh release delete "$GITHUB_REF_NAME" --yes ;;
+            *) echo "::error::$GITHUB_REF_NAME is already published"; exit 1 ;;
+          esac
+      # Proves that GitHub built these files from this tag.
+      - uses: actions/attest@v4
+        with:
+          subject-path: files/*
+      - run: |
+          version=${GITHUB_REF_NAME#v}
+          gh release create "$GITHUB_REF_NAME" files/* --draft --verify-tag \
+            --title "$version (alpha)" --notes-file "docs/releases/$version.md"

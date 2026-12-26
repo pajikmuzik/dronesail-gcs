@@ -40,3 +40,4 @@ To change a decision, add a new ADR that supersedes the old one; don't edit an a
 | [0033](0033-motors-stop-when-not-in-front.md) | Motors turn only while the app is in front (amends 0010) | Accepted |
 | [0034](0034-nvidia-on-linux.md) | More open files with NVIDIA's driver on Linux | Accepted |
 | [0035](0035-updates-in-the-app.md) | Updates from inside the app | Accepted |
+| [0036](0036-releases.md) | Releases: built by GitHub, signed apart, published by hand | Accepted |
