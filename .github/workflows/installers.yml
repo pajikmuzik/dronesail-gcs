@@ -30,7 +30,10 @@ jobs:
           - { name: windows-x64, os: windows-latest, bundles: nsis }
           # The oldest Ubuntu with WebKitGTK 4.1: what is built here also runs
           # on newer systems, but not the other way round (ADR 0032).
-          - { name: linux-x64, os: ubuntu-22.04, bundles: 'deb,appimage' }
+          - { name: linux-x64, os: ubuntu-22.04, bundles: deb }
+          # An AppImage carries the web view of the system it is built on, and
+          # the one of 22.04 is slow with NVIDIA's driver (ADR 0032).
+          - { name: linux-x64-appimage, os: ubuntu-24.04, bundles: appimage }
     steps:
       - uses: actions/checkout@v7
       - name: Linux system libraries for Tauri
@@ -51,6 +54,7 @@ jobs:
         shell: bash
         run: |
           mkdir installers
+          system='${{ matrix.name }}'
           version=$(node -p "require('./src-tauri/tauri.conf.json').version")
           cd target/release/bundle
           for file in dmg/*.dmg nsis/*-setup.exe appimage/*.AppImage deb/*.deb; do
@@ -59,7 +63,7 @@ jobs:
               *-setup.exe) end='-setup.exe' ;;
               *) end=".${file##*.}" ;;
             esac
-            cp "$file" "$GITHUB_WORKSPACE/installers/DroneSail-GCS_${version}_${{ matrix.name }}${end}"
+            cp "$file" "$GITHUB_WORKSPACE/installers/DroneSail-GCS_${version}_${system%-appimage}${end}"
           done
           ls -l "$GITHUB_WORKSPACE/installers"
       - uses: actions/upload-artifact@v7
@@ -134,7 +138,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
-        with: { name: installers-linux-x64, path: installers }
+        with: { pattern: 'installers-linux-x64*', merge-multiple: true, path: installers }
       # A screen, and the graphics libraries that every desktop has. An AppImage
       # always takes those from the system, because they belong to its driver.
       - run: |
@@ -143,6 +147,8 @@ jobs:
       # The AppImage first: the .deb installs WebKitGTK, which would hide a
       # library missing in the AppImage.
       - name: AppImage
+        # Needs a newer C library than 22.04 has.
+        if: matrix.os != 'ubuntu-22.04'
         run: |
           chmod +x installers/*.AppImage
           xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- python3 tools/installers/try_start.py \

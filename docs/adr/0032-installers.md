@@ -10,12 +10,14 @@ Pilots should be able to use the app without building it. There is no paid certi
 |---|---|---|
 | macOS, Apple Silicon | `.dmg` | macOS 13.3 or later |
 | Windows, 64-bit | `-setup.exe` (NSIS) | WebView2, which the setup downloads if it is missing |
-| Linux, 64-bit | AppImage and `.deb` | a system at least as new as Ubuntu 22.04 |
+| Linux, 64-bit | `.deb` | Ubuntu 22.04, Debian 12, or newer |
+| Linux, 64-bit | AppImage, for systems without `.deb` | a system at least as new as Ubuntu 24.04 (glibc 2.39) |
 
 - **GitHub builds them,** never someone's own computer (`.github/workflows/installers.yml`). Each one is then installed on a clean machine, where `tools/installers/try_start.py` starts the app and waits until its page and map are on screen.
 - **macOS:** signed "ad hoc", without an Apple account. Apple Silicon starts no app from the internet without a signature. macOS still makes the user allow the app once in Privacy & Security. The styles need the web view of Safari 16.4, which came with macOS 13.3.
 - **Windows:** NSIS only, installed for one user, so it needs no administrator. A second format (MSI) would be one more to test, with nothing gained.
-- **Linux:** built on Ubuntu 22.04, the oldest one with WebKitGTK 4.1. A program built on a newer system asks for a newer C library than older systems have.
+- **Linux, `.deb`:** built on Ubuntu 22.04, the oldest one with WebKitGTK 4.1. A program built on a newer system asks for a newer C library than older systems have. It uses the web view of the system.
+- **Linux, AppImage:** built on Ubuntu 24.04 (changed 2026-12-26). It carries the web view of the system it was built on. With the one of 22.04 (WebKitGTK 2.50.4) the map lagged on a computer with an NVIDIA card, while the `.deb` was smooth there with 2.52.6, the version that 24.04 has too. People on older systems use the `.deb`.
 - **File names** have no spaces: `DroneSail-GCS_<version>_<system>`.
 
 ## Consequences

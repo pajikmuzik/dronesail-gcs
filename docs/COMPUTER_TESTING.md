@@ -21,7 +21,7 @@ Do them in this order. For C and D the [safety rules](DRONE_TESTING.md#safety-ru
    echo $XDG_SESSION_TYPE
    ```
 
-2. Get the files: on GitHub under **Actions → Installers**, open the newest green run of the branch. At the bottom, under **Artifacts**, are `installers-windows-x64` and `installers-linux-x64`. You must be signed in. Unpack the zip.
+2. Get the files: on GitHub under **Actions → Installers**, open the newest green run of the branch. At the bottom, under **Artifacts**, are `installers-windows-x64`, `installers-linux-x64` (`.deb`) and `installers-linux-x64-appimage`. You must be signed in. Unpack the zip.
 
 ## A. Install and look
 
@@ -35,11 +35,11 @@ Do them in this order. For C and D the [safety rules](DRONE_TESTING.md#safety-ru
 
 ### Linux
 
-Ubuntu, Debian and Mint: do both files. Other systems: only the AppImage.
+Ubuntu, Debian and Mint: do both files; the AppImage needs Ubuntu 24.04 or as new a system. Other systems: only the AppImage.
 
 | # | Do | Pass when |
 |---|---|---|
-| A.4 | In the folder with the files: `chmod +x DroneSail-GCS_*.AppImage`, then `./DroneSail-GCS_*.AppImage` | The safety notice, then the first-start guide. Note about how long it takes. If the window stays empty, copy what the terminal says |
+| A.4 | In the folder with the files: `chmod +x DroneSail-GCS_*.AppImage`, then `./DroneSail-GCS_*.AppImage` | The safety notice, then the first-start guide. Note about how long it takes. The map moves as smoothly as in the installed app. If the window stays empty, copy what the terminal says |
 | A.5 | Close it. `sudo apt install ./DroneSail-GCS_*.deb`, then start it from the list of apps | It starts, with its icon and name. A note about the user `_apt` is harmless |
 
 Use the `.deb` for the rest if you have it.
