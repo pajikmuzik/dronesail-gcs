@@ -18,7 +18,7 @@ use gcs_types::{
     ActionResult, ActionUnavailable, AttitudeSample, CommandRejection, FileError, GcsSnapshot, GcsWarning,
     InspectorSnapshot, LinkConfig, LinkId, LinkInfo, LinkRequest, LogError, MessageDirection, MissionError,
     MissionResult, OsdMenuError, OsdMenuOp, OsdMenuResult, OutputConfig, OutputInfo, ParamError, ParamList,
-    ParamResult, ParamSetResult, StatusMessage, StreamGroup, VehicleAction, VehicleClass,
+    ParamResult, ParamSetResult, StatusMessage, StreamGroup, UpdateBlocker, VehicleAction, VehicleClass,
 };
 use mavlink::types::CharArray;
 use mavlink::{Message, MessageData};
@@ -2944,6 +2944,44 @@ impl Core {
             vehicles,
             tlog: None,
             warnings: self.warnings.clone(),
+            update_blocker: self.update_blocker(now),
+        }
+    }
+
+    /// What goes on that closing the app would cut off. A vehicle that was
+    /// armed when it was last heard counts as armed: it may still fly.
+    fn update_blocker(&self, now: Instant) -> Option<UpdateBlocker> {
+        let motor = || {
+            self.motor_holds
+                .keys()
+                .chain(self.motor_spun.keys())
+                .any(|&system_id| self.motor_may_run(system_id, now))
+        };
+        let armed =
+            || self.registry.vehicles().any(|v| v.armed()) || self.arming.values().any(|&until| now < until);
+        let calibration = || {
+            self.calibrations
+                .values()
+                .any(|c| c.busy(now) || c.compass_unfinished())
+        };
+        let transfer = !(self.transfers.is_empty()
+            && self.param_runs.is_empty()
+            && self.param_writes.is_empty()
+            && self.menu_runs.is_empty()
+            && self.log_runs.is_empty()
+            && self.file_runs.is_empty());
+        if motor() {
+            Some(UpdateBlocker::MotorTest)
+        } else if armed() {
+            Some(UpdateBlocker::Armed)
+        } else if calibration() {
+            Some(UpdateBlocker::Calibration)
+        } else if transfer {
+            Some(UpdateBlocker::Transfer)
+        } else if !self.runs.is_empty() {
+            Some(UpdateBlocker::Command)
+        } else {
+            None
         }
     }
 

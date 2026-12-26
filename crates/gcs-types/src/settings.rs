@@ -159,6 +159,8 @@ pub struct Settings {
     pub favourite_params: Vec<String>,
     /// The user pressed "I understand" on the safety notice (ADR 0031).
     pub safety_notice_accepted: bool,
+    /// Ask GitHub for a new version when the app starts (ADR 0035).
+    pub update_check_at_start: bool,
     /// The first-run guide was read or skipped.
     pub first_run_guide_done: bool,
     /// What the pilot confirmed in the first-setup guide: by flight controller
@@ -186,6 +188,7 @@ impl Default for Settings {
             live_layouts: BTreeMap::new(),
             favourite_params: Vec::new(),
             safety_notice_accepted: false,
+            update_check_at_start: true,
             first_run_guide_done: false,
             setup_confirmations: BTreeMap::new(),
         }

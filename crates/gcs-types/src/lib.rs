@@ -27,6 +27,7 @@ pub mod settings;
 pub mod sitl;
 pub mod snapshot;
 pub mod telemetry;
+pub mod update;
 pub mod vehicle;
 
 pub use action::{ActionRequest, ActionResult, ActionUnavailable, CommandRejection, VehicleAction};
@@ -84,4 +85,5 @@ pub use telemetry::{
     Rangefinder, RcInput, SensorHealth, ServoOutputs, Severity, StatusMessage, StreamGroup, SystemHealth,
     Terrain, VehicleTelemetry, Vfr, Vibration, Wind,
 };
+pub use update::{UpdateBlocker, UpdateError, UpdateState, UpdateStatus, UpdateWay};
 pub use vehicle::{GcsWarning, PeripheralInfo, SystemStatus, VehicleClass, VehicleInfo};
