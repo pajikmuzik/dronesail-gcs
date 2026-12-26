@@ -29,7 +29,7 @@ A desktop ground control station for [ArduPilot](https://ardupilot.org): multico
 
 ## What was tested
 
-The setup, the links and the motor functions were tested on **one real quadcopter on a bench, on macOS**. **Everything in the air was tested only in ArduPilot's simulator**, and so were planes, rovers and boats. On Windows and Linux only the automatic checks have run so far; nobody has used the app there with a vehicle yet. The details are in [What was tested, and on what](docs/user/tested.md).
+The setup, the links and the motor functions were tested on **one real quadcopter on a bench**, on macOS, and a shorter list of tests also on one Windows and one Ubuntu computer. **Everything in the air was tested only in ArduPilot's simulator**, and so were planes, rovers and boats. Nobody has flown with this app yet. The details are in [What was tested, and on what](docs/user/tested.md).
 
 ## Get it
 
