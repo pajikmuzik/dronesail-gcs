@@ -21,7 +21,7 @@ withDefaults(
     :aria-busy="kind === 'loading' || undefined"
   >
     <slot name="icon">
-      <LoaderCircle v-if="kind === 'loading'" class="size-5 animate-spin text-fg-subtle" aria-hidden="true" />
+      <LoaderCircle v-if="kind === 'loading'" class="size-5 icon-spin text-fg-subtle" aria-hidden="true" />
       <CircleAlert v-else-if="kind === 'error'" class="size-5 text-bad" aria-hidden="true" />
       <Inbox v-else class="size-5 text-fg-subtle" aria-hidden="true" />
     </slot>

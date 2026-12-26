@@ -229,7 +229,7 @@ async function save() {
             :placeholder="gcs.loadingPorts ? t('connect.searchingPorts') : t('connect.noSerialPorts')"
           />
           <IconButton variant="secondary" :label="t('connect.refreshPorts')" @click="refreshPorts">
-            <RefreshCw class="size-4" :class="{ 'animate-spin': gcs.loadingPorts }" aria-hidden="true" />
+            <RefreshCw class="size-4" :class="{ 'icon-spin': gcs.loadingPorts }" aria-hidden="true" />
           </IconButton>
           <SelectField
             v-model="baud"

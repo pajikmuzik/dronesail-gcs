@@ -275,7 +275,7 @@ watch([() => files.vehicle?.system_id, () => folder.value.path], () => (makeProb
             data-testid="files-refresh"
             @click="files.refresh()"
           >
-            <RefreshCw class="size-4" :class="{ 'animate-spin': folder.reading }" aria-hidden="true" />
+            <RefreshCw class="size-4" :class="{ 'icon-spin': folder.reading }" aria-hidden="true" />
           </IconButton>
         </div>
 

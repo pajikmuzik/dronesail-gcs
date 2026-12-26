@@ -34,7 +34,7 @@ const classes = computed(() => [
 
 <template>
   <button :type="type" :class="classes" :disabled="disabled || loading" :aria-busy="loading || undefined">
-    <LoaderCircle v-if="loading" class="size-4 animate-spin" aria-hidden="true" />
+    <LoaderCircle v-if="loading" class="size-4 icon-spin" aria-hidden="true" />
     <slot name="icon" />
     <slot />
   </button>

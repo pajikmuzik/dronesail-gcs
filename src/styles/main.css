@@ -105,6 +105,25 @@
   }
 }
 
+/*
+ * A turning icon, instead of Tailwind's `animate-spin`. It turns the shapes
+ * inside the icon: if the icon itself turns, the web view gives it a layer of
+ * its own on the graphics card, and on Linux with an NVIDIA card that one
+ * wobbled and showed a line at its edge.
+ */
+@utility icon-spin {
+  & > * {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: icon-spin 1s linear infinite;
+  }
+}
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @layer base {
   /*
    * Scrollbars take their own room, never lie on top of the content. macOS
