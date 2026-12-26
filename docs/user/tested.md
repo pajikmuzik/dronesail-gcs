@@ -41,7 +41,7 @@ What was tested on both:
 - **Over USB:** connecting, reading and writing parameters, restarting the drone, coming back after a pulled cable, and a firmware **test run**, which writes nothing. Nothing was flashed.
 - **Motor test,** without propellers: the motor stops with the slider and with Stop, when the window is minimised, another window is active, the screen is locked, the page is left, the cable is pulled or the app is closed.
 
-ELRS was not tried on either. Other ground stations had been used on the Windows computer before, so we don't know whether a new one asks for a USB driver. The Ubuntu computer opened the serial port without the `dialout` step of [Install](install.md); others may need it. With NVIDIA's driver on Linux the app has [a known problem](problems.md).
+ELRS was not tried on either. Other ground stations had been used on the Windows computer before, so we don't know whether a new one asks for a USB driver. On the Ubuntu computer the user was already in the group `dialout`, so what the app says without that permission was not seen there; do that step of [Install](install.md). With NVIDIA's driver on Linux the app has [a known problem](problems.md).
 
 ## Tested only in the simulator
 
