@@ -27,6 +27,7 @@ mod sitl;
 mod start_time;
 mod support;
 mod tiles;
+mod updates;
 mod whole_file;
 mod window_state;
 
@@ -114,6 +115,13 @@ pub fn specta_builder() -> Builder<tauri::Wry> {
         start_time::report_start,
         support::open_report_page,
         support::open_log_folder,
+        updates::update_check,
+        updates::update_download,
+        updates::update_cancel,
+        updates::update_install,
+        updates::update_restart,
+        updates::open_release_page,
+        updates::subscribe_updates,
     ])
 }
 
@@ -130,7 +138,7 @@ const QUIT_ID: &str = "quit";
 
 /// Tauri's own menu with another Quit item. The built-in one ends the process
 /// at once (`terminate:`), and nothing could keep the app open while a board
-/// is being flashed. This one asks [`firmware::keeps_app_open`] first.
+/// is being flashed. This one asks [`keeps_app_open`] first.
 #[cfg(target_os = "macos")]
 fn app_menu(app: &tauri::AppHandle) -> tauri::Result<tauri::menu::Menu<tauri::Wry>> {
     use tauri::menu::{Menu, MenuItem, MenuItemKind, PredefinedMenuItem};
@@ -151,6 +159,12 @@ pub fn context() -> tauri::Context {
     tauri::generate_context!()
 }
 
+/// Whether closing the app now would leave a board or the app itself half
+/// written.
+fn keeps_app_open(app: &tauri::AppHandle) -> bool {
+    firmware::keeps_app_open(app) || updates::keeps_app_open(app)
+}
+
 pub fn run() {
     #[cfg(target_os = "linux")]
     linux_graphics::raise_limit();
@@ -166,6 +180,7 @@ pub fn run() {
     });
     app.plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(builder.invoke_handler())
         .on_page_load(|webview, payload| {
             // A reload skips the page's own clean-up.
@@ -178,7 +193,7 @@ pub fn run() {
             }
         })
         .on_window_event(|window, event| match event {
-            WindowEvent::CloseRequested { api, .. } if firmware::keeps_app_open(window.app_handle()) => {
+            WindowEvent::CloseRequested { api, .. } if keeps_app_open(window.app_handle()) => {
                 api.prevent_close();
             }
             WindowEvent::Resized(_) | WindowEvent::CloseRequested { .. } => window_state::remember(window),
@@ -234,6 +249,12 @@ pub fn run() {
                 maps.library(),
                 &store.get(),
             );
+            let updates =
+                updates::Updates::new(app.handle(), gcs.0.subscribe(), firmware.watch(), maps.watch());
+            if store.get().update_check_at_start && !tauri::is_dev() {
+                updates.check_after_start(app.handle());
+            }
+            app.manage(updates);
             app.manage(maps);
             app.manage(tiles);
             app.manage(param_meta::ParamMetaStore::new(
@@ -262,9 +283,12 @@ pub fn run() {
             std::process::exit(1);
         })
         .run(|app, event| match event {
-            RunEvent::ExitRequested { api, .. } if firmware::keeps_app_open(app) => api.prevent_exit(),
+            RunEvent::ExitRequested { api, .. } if keeps_app_open(app) => api.prevent_exit(),
             // Simulators started by the GCS must not outlive it.
-            RunEvent::Exit => app.state::<sitl::Sitl>().stop_all(),
+            RunEvent::Exit => {
+                app.state::<sitl::Sitl>().stop_all();
+                app.state::<updates::Updates>().open_again();
+            }
             _ => {}
         });
 }

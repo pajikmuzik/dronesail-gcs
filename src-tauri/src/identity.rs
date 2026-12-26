@@ -80,6 +80,19 @@ mod tests {
         (base, old.join("settings.json"), new)
     }
 
+    /// The update check compares the version of `tauri.conf.json`; the page and
+    /// the log show the one of `Cargo.toml` (ADR 0035).
+    #[test]
+    fn every_file_names_the_same_version() {
+        for file in [
+            include_str!("../tauri.conf.json"),
+            include_str!("../../package.json"),
+        ] {
+            let json: serde_json::Value = serde_json::from_str(file).unwrap();
+            assert_eq!(json["version"], env!("CARGO_PKG_VERSION"));
+        }
+    }
+
     #[test]
     fn old_settings_are_copied_once() {
         let (_base, old, new) = folders();

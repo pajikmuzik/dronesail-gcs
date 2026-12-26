@@ -40,7 +40,7 @@ There is no release yet. Installers come with the first alpha; see the [roadmap]
 | Tool | Version | Notes |
 |---|---|---|
 | Node.js | 24 LTS or newer | `npm` comes with it |
-| Rust | stable (1.88+, edition 2024) | via `rustup` |
+| Rust | stable (1.95+, edition 2024) | via `rustup` |
 | macOS | Xcode Command Line Tools | `xcode-select --install` |
 | Windows | Microsoft C++ Build Tools, WebView2 | see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) |
 | Linux | `libwebkit2gtk-4.1-dev` and friends | see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) |

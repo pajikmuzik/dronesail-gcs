@@ -238,6 +238,25 @@ export const commands = {
 	openReportPage: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_report_page", undefined, options),
 	/** Opens the folder with the app's log files in the file manager. */
 	openLogFolder: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_log_folder", undefined, options),
+	/** Asks GitHub for the newest version. */
+	updateCheck: (options?: InvokeOptions) => __TAURI_INVOKE<null>("update_check", undefined, options),
+	/**
+	 * Downloads the version the last check found. How it goes comes through
+	 * [`subscribe_updates`].
+	 */
+	updateDownload: (options?: InvokeOptions) => __TAURI_INVOKE<null>("update_download", undefined, options),
+	updateCancel: (options?: InvokeOptions) => __TAURI_INVOKE<void>("update_cancel", undefined, options),
+	/**
+	 * Installs the downloaded version and starts the app again. The UI has
+	 * asked the user.
+	 */
+	updateInstall: (options?: InvokeOptions) => __TAURI_INVOKE<null>("update_install", undefined, options),
+	/** Starts the app again after an update that is already in place. */
+	updateRestart: (options?: InvokeOptions) => __TAURI_INVOKE<void>("update_restart", undefined, options),
+	/** Opens the page of the newest version in the user's browser. */
+	openReleasePage: (options?: InvokeOptions) => __TAURI_INVOKE<null>("open_release_page", undefined, options),
+	/** Streams the state of updates to the UI, starting with the present one. */
+	subscribeUpdates: (onState: Channel<UpdateState_Serialize>, options?: InvokeOptions) => __TAURI_INVOKE<void>("subscribe_updates", { onState }, options),
 };
 
 /** Built-in Tauri events */
@@ -1082,6 +1101,8 @@ export type GcsSnapshot_Deserialize = {
 	vehicles: VehicleInfo_Deserialize[],
 	tlog?: TlogInfo | null,
 	warnings: GcsWarning[],
+	/**  What goes on with a vehicle that closing the app would cut off. */
+	update_blocker?: UpdateBlocker | null,
 };
 
 /**
@@ -1094,6 +1115,8 @@ export type GcsSnapshot_Serialize = {
 	vehicles: VehicleInfo_Serialize[],
 	tlog: TlogInfo | null,
 	warnings: GcsWarning[],
+	/**  What goes on with a vehicle that closing the app would cut off. */
+	update_blocker: UpdateBlocker | null,
 };
 
 /**  Notable conditions the UI should surface. */
@@ -3433,6 +3456,8 @@ export type Settings_Deserialize = {
 	favourite_params?: string[],
 	/**  The user pressed "I understand" on the safety notice (ADR 0031). */
 	safety_notice_accepted?: boolean,
+	/**  Ask GitHub for a new version when the app starts (ADR 0035). */
+	update_check_at_start?: boolean,
 	/**  The first-run guide was read or skipped. */
 	first_run_guide_done?: boolean,
 	/**
@@ -3488,6 +3513,8 @@ export type Settings_Serialize = {
 	favourite_params: string[],
 	/**  The user pressed "I understand" on the safety notice (ADR 0031). */
 	safety_notice_accepted: boolean,
+	/**  Ask GitHub for a new version when the app starts (ADR 0035). */
+	update_check_at_start: boolean,
 	/**  The first-run guide was read or skipped. */
 	first_run_guide_done: boolean,
 	/**
@@ -3799,6 +3826,88 @@ export type TransferStage = "upload" | "download" |
  *  formatting in the UI.
  */
 export type UnitSystem = "metric" | "imperial";
+
+/**  Why the app must not be updated now: it would close in the middle of this. */
+export type UpdateBlocker = 
+/**  A motor may turn in a motor test. */
+"motor_test" | 
+/**  A vehicle is armed or being armed, or was when it was last heard. */
+"armed" | "calibration" | 
+/**  A mission, parameters, a log or a file is on its way. */
+"transfer" | 
+/**  A vehicle hasn't answered a command yet. */
+"command" | 
+/**  A board is being flashed or tried. */
+"flashing" | "map_download";
+
+export type UpdateError = 
+/**  The server has no release that tells about its version. */
+{ kind: "not_published" } | 
+/**  The release has no file for this system. */
+{ kind: "no_package" } | 
+/**
+ *  The file is not the one the developer signed, or not this version.
+ *  It was thrown away.
+ */
+{ kind: "signature" } | { kind: "too_large" } | { kind: "network"; message: string } | 
+/**  The new files couldn't be put in place. The old app stays. */
+{ kind: "install"; message: string };
+
+/**  Everything about updates, sent whenever any of it changes. */
+export type UpdateState = UpdateState_Serialize | UpdateState_Deserialize;
+
+/**  Everything about updates, sent whenever any of it changes. */
+export type UpdateState_Deserialize = {
+	status: UpdateStatus_Deserialize,
+	blocker?: UpdateBlocker | null,
+	way: UpdateWay,
+};
+
+/**  Everything about updates, sent whenever any of it changes. */
+export type UpdateState_Serialize = {
+	status: UpdateStatus_Serialize,
+	blocker: UpdateBlocker | null,
+	way: UpdateWay,
+};
+
+export type UpdateStatus = UpdateStatus_Serialize | UpdateStatus_Deserialize;
+
+export type UpdateStatus_Deserialize = 
+/**  Not looked for since the app started. */
+{ state: "idle" } | { state: "checking" } | { state: "up_to_date" } | { state: "available"; version: string } | { state: "downloading"; version: string; done_bytes: number | null; total_bytes?: number | null } | 
+/**  Downloaded, and its signature is right. */
+{ state: "ready"; version: string } | { state: "installing"; version: string } | 
+/**
+ *  In place, but the running app is still the old one: a vehicle became
+ *  busy in the meantime.
+ */
+{ state: "installed"; version: string } | { state: "failed"; error: UpdateError };
+
+export type UpdateStatus_Serialize = 
+/**  Not looked for since the app started. */
+{ state: "idle" } | { state: "checking" } | { state: "up_to_date" } | { state: "available"; version: string } | { state: "downloading"; version: string; done_bytes: number | null; total_bytes: number | null } | 
+/**  Downloaded, and its signature is right. */
+{ state: "ready"; version: string } | { state: "installing"; version: string } | 
+/**
+ *  In place, but the running app is still the old one: a vehicle became
+ *  busy in the meantime.
+ */
+{ state: "installed"; version: string } | { state: "failed"; error: UpdateError };
+
+/**  How a new version gets onto this computer. */
+export type UpdateWay = 
+/**  The app replaces itself. */
+"in_app" | 
+/**
+ *  From the download page: the `.deb`, whose files belong to the system's
+ *  package manager, and builds that are not from an installer.
+ */
+"page" | 
+/**
+ *  macOS runs the app from the disk image or a read-only copy. It has to
+ *  be moved to Applications first.
+ */
+"move_app";
 
 export type UsbId = {
 	vid: number,
