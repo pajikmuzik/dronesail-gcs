@@ -36,3 +36,8 @@ To change a decision, add a new ADR that supersedes the old one; don't edit an a
 | [0029](0029-first-setup-guide.md) | First setup: step states, confirmations and reviewed writes (extends 0013) | Accepted |
 | [0030](0030-gpl-licence.md) | GPL-3.0-or-later, and which licences may go into the app (replaces the licensing part of 0001) | Accepted |
 | [0031](0031-safety-notice-and-bug-reports.md) | Safety notice at the first start, and bug reports | Accepted |
+| [0032](0032-installers.md) | Installers and the systems they are for | Accepted |
+| [0033](0033-motors-stop-when-not-in-front.md) | Motors turn only while the app is in front (amends 0010) | Accepted |
+| [0034](0034-nvidia-on-linux.md) | More open files with NVIDIA's driver on Linux | Accepted |
+| [0035](0035-updates-in-the-app.md) | Updates from inside the app | Accepted |
+| [0036](0036-releases.md) | Releases: built by GitHub, signed apart, published by hand | Accepted |

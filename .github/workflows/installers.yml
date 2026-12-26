@@ -1,0 +1,214 @@
+name: Installers
+
+# Builds the installers, installs them on a clean machine and starts the app.
+# Publishes nothing: the files are kept with the run for a few days.
+# A release (release.yml) is built by this same file.
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: ['feature/m9-**']
+
+concurrency:
+  group: installers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macos-arm64, os: macos-latest, bundles: 'app,dmg' }
+          - { name: windows-x64, os: windows-latest, bundles: nsis }
+          # The oldest Ubuntu with WebKitGTK 4.1: what is built here also runs
+          # on newer systems, but not the other way round (ADR 0032).
+          - { name: linux-x64, os: ubuntu-22.04, bundles: deb }
+          # An AppImage carries the web view of the system it is built on, and
+          # the one of 22.04 is slow with NVIDIA's driver (ADR 0032).
+          - { name: linux-x64-appimage, os: ubuntu-24.04, bundles: appimage }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Linux system libraries for Tauri
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+            libayatana-appindicator3-dev librsvg2-dev libudev-dev file xdg-utils
+      - uses: dtolnay/rust-toolchain@stable
+      # A release is built from nothing but its own source.
+      - uses: Swatinem/rust-cache@v2
+        if: github.ref_type != 'tag'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: ${{ github.ref_type != 'tag' && 'npm' || '' }}
+      - run: npm ci
+      - run: npm run tauri build -- --bundles ${{ matrix.bundles }}
+      # Which libraries go into the AppImage is known only when it is packed:
+      # look up their licences, then pack it again with them (ADR 0036).
+      - name: Licences of the libraries in the AppImage
+        if: matrix.bundles == 'appimage'
+        run: |
+          mkdir installers
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          list="installers/DroneSail-GCS_${version}_linux-x64_AppImage-libraries.txt"
+          python3 tools/installers/appimage_notices.py target/release/bundle/appimage/*.AppDir "$PWD/notices" "$list"
+          npm run tauri bundle -- --bundles appimage \
+            --config "{\"bundle\":{\"linux\":{\"appimage\":{\"files\":{\"/usr/share/doc\":\"$PWD/notices\"}}}}}"
+          cmp "$list" target/release/bundle/appimage/*.AppDir/usr/share/doc/dronesail-gcs/LIBRARIES.txt
+      - name: Collect the installers under names without spaces
+        shell: bash
+        run: |
+          mkdir -p installers
+          system='${{ matrix.name }}'
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          cd target/release/bundle
+          for file in dmg/*.dmg nsis/*-setup.exe appimage/*.AppImage deb/*.deb; do
+            [ -e "$file" ] || continue
+            case "$file" in
+              *-setup.exe) end='-setup.exe' ;;
+              *) end=".${file##*.}" ;;
+            esac
+            cp "$file" "$GITHUB_WORKSPACE/installers/DroneSail-GCS_${version}_${system%-appimage}${end}"
+          done
+          # What an installed app on macOS downloads as an update.
+          if [ -d macos ]; then
+            COPYFILE_DISABLE=1 tar --no-mac-metadata --no-xattrs -C macos -czf \
+              "$GITHUB_WORKSPACE/installers/DroneSail-GCS_${version}_${system}.app.tar.gz" 'DroneSail GCS.app'
+          fi
+          ls -l "$GITHUB_WORKSPACE/installers"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installers-${{ matrix.name }}
+          path: installers/*
+          if-no-files-found: error
+          retention-days: 14
+
+  try-macos:
+    name: Install and start (macOS)
+    needs: build
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: installers-macos-arm64, path: installers }
+      - run: |
+          hdiutil attach -nobrowse -mountpoint /tmp/dmg installers/*.dmg
+          cp -R "/tmp/dmg/DroneSail GCS.app" /Applications/
+          hdiutil detach /tmp/dmg
+          codesign --verify --deep --strict --verbose=2 "/Applications/DroneSail GCS.app"
+          # The update must be the same app.
+          mkdir update && tar -xzf installers/*.app.tar.gz -C update
+          diff -r "update/DroneSail GCS.app" "/Applications/DroneSail GCS.app"
+          codesign --verify --deep --strict "update/DroneSail GCS.app"
+          python3 tools/installers/try_start.py --shot macos.png \
+            "/Applications/DroneSail GCS.app/Contents/MacOS/dronesail-gcs"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: picture-macos, path: '*.png', retention-days: 14 }
+
+  try-windows:
+    name: Install and start (${{ matrix.os }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-latest]
+    steps:
+      # The free space of a Full HD laptop at 150 %, which is what Windows sets on most of them.
+      - if: matrix.os == 'windows-2022'
+        shell: powershell
+        run: Set-DisplayResolution -Width 1280 -Height 720 -Force
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: installers-windows-x64, path: installers }
+      - shell: pwsh
+        run: |
+          $setup = Get-Item installers/*-setup.exe
+          $p = Start-Process $setup -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "setup ended with $($p.ExitCode)" }
+          $dir = "$env:LOCALAPPDATA\DroneSail GCS"
+          Get-ChildItem $dir
+          python tools/installers/try_start.py --shot windows.png --fits "DroneSail GCS" "$dir\dronesail-gcs.exe"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Start-Process "$dir\uninstall.exe" -ArgumentList '/S' -Wait
+          Start-Sleep 5
+          if (Test-Path "$dir\dronesail-gcs.exe") { throw 'the uninstaller left the app behind' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
+
+  try-linux:
+    name: Install and start (${{ matrix.os }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'installers-linux-x64*', merge-multiple: true, path: installers }
+      # A screen, and the graphics libraries that every desktop has. An AppImage
+      # always takes those from the system, because they belong to its driver.
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick dbus libegl1 libgl1 libgles2 libgl1-mesa-dri
+      # The AppImage first: the .deb installs WebKitGTK, which would hide a
+      # library missing in the AppImage.
+      - name: AppImage
+        # Needs a newer C library than 22.04 has.
+        if: matrix.os != 'ubuntu-22.04'
+        run: |
+          chmod +x installers/*.AppImage
+          xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- python3 tools/installers/try_start.py \
+            --shot appimage.png installers/*.AppImage --appimage-extract-and-run
+      - name: .deb
+        if: always()
+        run: |
+          dpkg-deb --info installers/*.deb
+          sudo apt-get install -y ./installers/*.deb
+          xvfb-run -a -s '-screen 0 1440x900x24' dbus-run-session -- python3 tools/installers/try_start.py \
+            --shot deb.png dronesail-gcs
+          sudo apt-get remove -y drone-sail-gcs
+          ! command -v dronesail-gcs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'picture-${{ matrix.os }}', path: '*.png', retention-days: 14 }
+
+  # Everything a release does with the files, with a key made for this run.
+  rehearse:
+    name: Rehearse a release
+    needs: build
+    if: github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: 'installers-*', merge-multiple: true, path: files }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm ci --ignore-scripts
+      - run: |
+          node tools/release/release.mjs check "v$(node -p "require('./package.json').version")"
+          npx tauri signer generate --ci -p rehearsal -w "$RUNNER_TEMP/key" > /dev/null
+          TAURI_SIGNING_PRIVATE_KEY="$(cat "$RUNNER_TEMP/key")" TAURI_SIGNING_PRIVATE_KEY_PASSWORD=rehearsal \
+            node tools/release/release.mjs sign files
+          node tools/release/release.mjs files files --pubkey "$RUNNER_TEMP/key.pub"
+          (cd files && sha256sum --check SHA256SUMS.txt && cat latest.json)

@@ -27,8 +27,8 @@ use gcs_types::{
     AccelPose, AccelStage, ActionResult, ActionUnavailable, CompassStage, FileChange, FileChangeResult,
     FileDownloadResult, FileError, FileListResult, FileRemoval, GcsSnapshot, GcsWarning, LinkConfig,
     LinkRequest, LinkState, LogDownloadResult, LogError, LogListResult, MissionFrame, MissionItem,
-    MissionResult, MissionType, OutputConfig, ParamResult, StreamGroup, StreamProfile, VehicleAction,
-    VehicleCalibration, VehicleClass, VehicleInfo,
+    MissionResult, MissionType, OutputConfig, ParamResult, StreamGroup, StreamProfile, UpdateBlocker,
+    VehicleAction, VehicleCalibration, VehicleClass, VehicleInfo,
 };
 use mavlink::types::CharArray;
 use tokio::net::UdpSocket;
@@ -352,6 +352,10 @@ async fn sitl_flight() {
     )
     .await;
     let (lat0, lon0) = position(&snapshot).unwrap();
+    wait_for(&mut rx, Duration::from_secs(30), "free for an update", |s| {
+        s.update_blocker.is_none()
+    })
+    .await;
     let flyer = class != VehicleClass::Rover;
 
     // Refused locally, before anything is sent: takeoff and fly-to need an armed vehicle.
@@ -473,6 +477,13 @@ async fn sitl_flight() {
             wait_for(&mut rx, Duration::from_secs(180), "landed and disarmed", |s| {
                 first_vehicle(s).is_some_and(|v| !v.armed)
             })
+            .await;
+            wait_for(
+                &mut rx,
+                Duration::from_secs(10),
+                "free for an update again",
+                |s| s.update_blocker.is_none(),
+            )
             .await;
             let (lat, lon) = position(&rx.borrow()).unwrap();
             let off = distance_m(lat, lon, lat0, lon0);
@@ -1211,6 +1222,8 @@ async fn sitl_motor_hold() {
     assert_eq!(act(&gcs, hold(1, 1, 20.0)).await, ActionResult::Accepted);
     renew_for(&gcs, renew(1, 1, 20.0), Duration::from_secs(4)).await;
     let a = motor_outputs(&rx.borrow().clone());
+    // The app must not be replaced now (ADR 0035).
+    assert_eq!(rx.borrow().update_blocker, Some(UpdateBlocker::MotorTest));
     println!("motor A held: {a:?}");
     renew_for(&gcs, renew(2, 1, 30.0), Duration::from_secs(1)).await;
     let b = motor_outputs(&rx.borrow().clone());
@@ -1277,6 +1290,27 @@ async fn sitl_motor_hold() {
     .await;
     println!("all four stopped after {:?}", pressed.elapsed());
     assert!(pressed.elapsed() < Duration::from_secs(1));
+    wait_for(&mut rx, Duration::from_secs(3), "disarmed", stopped).await;
+
+    // The app's window is no longer in front (ADR 0033): stopped at once, and
+    // a page that goes on renewing doesn't start it again.
+    assert_eq!(act(&gcs, hold(1, 1, 20.0)).await, ActionResult::Accepted);
+    renew_for(&gcs, renew(1, 1, 20.0), Duration::from_millis(1500)).await;
+    assert_eq!(spinning(&rx.borrow().clone()), 1);
+    let left = Instant::now();
+    gcs.stop_motor_tests().unwrap();
+    wait_for(&mut rx, Duration::from_secs(3), "stopped, not in front", |s| {
+        spinning(s) == 0
+    })
+    .await;
+    println!("not in front: stopped after {:?}", left.elapsed());
+    assert!(left.elapsed() < Duration::from_secs(1));
+    let end = Instant::now() + Duration::from_secs(2);
+    while Instant::now() < end {
+        assert_ne!(act(&gcs, renew(1, 1, 20.0)).await, ActionResult::Accepted);
+        assert_eq!(spinning(&rx.borrow().clone()), 0);
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
     wait_for(&mut rx, Duration::from_secs(3), "disarmed", stopped).await;
 
     // ArduPilot does nothing on a disarm during a motor test (it takes

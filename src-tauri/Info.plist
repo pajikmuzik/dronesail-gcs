@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into the app's Info.plist. macOS shows these texts when it asks the user for permission. -->
+<plist version="1.0">
+<dict>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>DroneSail GCS keeps telemetry recordings and downloaded logs in its folder in Documents.</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>DroneSail GCS talks to vehicles, radios and simulators on your network.</string>
+</dict>
+</plist>

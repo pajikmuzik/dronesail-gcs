@@ -3,9 +3,9 @@ resolver = "3"
 members = ["crates/gcs-types", "crates/gcs-proto", "crates/gcs-core", "crates/gcs-log", "crates/gcs-firmware", "crates/gcs-maps", "src-tauri"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.0-alpha"
 edition = "2024"
-rust-version = "1.88"
+rust-version = "1.95"
 license = "GPL-3.0-or-later"
 authors = ["Pavel Mužík"]
 publish = false
@@ -40,6 +40,10 @@ tauri-plugin-dialog = "2"
 # Opens the page for bug reports and the log folder (M8, ADR 0031). Used from
 # Rust only, with fixed addresses.
 tauri-plugin-opener = "2"
+# Updates from inside the app (M9, ADR 0035). Used from Rust only. Without its
+# default features: HTTPS comes from our own `reqwest`, and none of our update
+# files is a ZIP.
+tauri-plugin-updater = { version = "2.14.1", default-features = false }
 tempfile = "3"
 # HTTP for the map tile proxy; rustls only, no system OpenSSL (M2 decision).
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2"] }
@@ -61,6 +65,11 @@ bytes = "1.12"
 # were already in the app through Tauri.
 objc2 = "0.6.5"
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "bitflags", "NSObject", "NSProcessInfo", "NSString"] }
+# Windows only: which window is in front (ADR 0033). Safe wrappers, no `unsafe`
+# of our own.
+winsafe = { version = "0.0.29", features = ["user"] }
+# Linux only: the limit of open files (ADR 0034).
+rustix = { version = "1.1", features = ["process"] }
 fs4 = { version = "1.1", default-features = false, features = ["sync"] }
 
 [workspace.lints.rust]

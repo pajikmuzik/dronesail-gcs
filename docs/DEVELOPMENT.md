@@ -61,3 +61,13 @@ It also takes the pictures of the user guide (`tools/bench/pictures.py`). They s
 
 - Logs: `~/Library/Logs/io.github.pajikmuzik.dronesail/` (macOS), `%LOCALAPPDATA%\io.github.pajikmuzik.dronesail\logs\` (Windows), `~/.local/share/io.github.pajikmuzik.dronesail/logs/` (Linux). Set `RUST_LOG=debug` for more detail.
 - Settings: `settings.json` in the app config directory (`~/Library/Application Support/io.github.pajikmuzik.dronesail/` on macOS). A corrupt file is kept as `settings.json.corrupt` and defaults are used.
+
+## Installers
+
+`npm run tauri build` makes the installers of the system it runs on, in `target/release/bundle/`. The ones for users come from GitHub (`.github/workflows/installers.yml`, [ADR 0032](adr/0032-installers.md)), which also installs and starts each of them. To try a build the same way:
+
+```bash
+python3 tools/installers/try_start.py --needs-map "target/release/bundle/macos/DroneSail GCS.app/Contents/MacOS/dronesail-gcs"
+```
+
+How a version is released: [RELEASING.md](RELEASING.md).

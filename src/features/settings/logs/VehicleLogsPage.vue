@@ -85,7 +85,7 @@ const canRefresh = computed(() => readable.value && !logs.listing && logs.queue.
         }}</span>
         <AppButton :disabled="!canRefresh" data-testid="logs-refresh" @click="logs.refreshVehicle()">
           <template #icon>
-            <RefreshCw class="size-4" :class="{ 'animate-spin': logs.listing }" aria-hidden="true" />
+            <RefreshCw class="size-4" :class="{ 'icon-spin': logs.listing }" aria-hidden="true" />
           </template>
           {{ t('logs.vehicle.refresh') }}
         </AppButton>

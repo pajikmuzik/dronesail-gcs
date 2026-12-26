@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { CircleAlert, CircleCheck, CircleSlash, TriangleAlert, Usb } from '@lucide/vue'
 import { AppButton, ProgressBar } from '@/ui'
@@ -34,13 +34,36 @@ watch(
   },
   { immediate: true },
 )
+
+/** How long the message blinks: three times 0.45 s, as in `blink`. */
+const BLINK_MS = 1350
+const blinking = ref(false)
+let blinkTimer: ReturnType<typeof setTimeout> | undefined
+onBeforeUnmount(() => clearTimeout(blinkTimer))
+
+/** Someone pressed a control that waits for this message: show them where it is. */
+async function remind() {
+  clearTimeout(blinkTimer)
+  blinking.value = false
+  await nextTick()
+  const box = root.value
+  if (!box) return
+  // Reading the size makes the browser start the blinking anew.
+  void box.offsetWidth
+  blinking.value = true
+  blinkTimer = setTimeout(() => (blinking.value = false), BLINK_MS)
+  box.querySelector<HTMLElement>('[data-testid="flash-dismiss"]')?.focus({ preventScroll: true })
+  box.scrollIntoView({ block: 'nearest' })
+}
+defineExpose({ remind })
 </script>
 
 <template>
   <div
     ref="root"
     tabindex="-1"
-    class="flex min-h-24 flex-col justify-center rounded-sm"
+    class="-mx-2.5 flex min-h-24 scroll-my-6 flex-col justify-center rounded-sm px-2.5"
+    :class="{ blink: blinking }"
     data-testid="flash-progress"
   >
     <div v-if="status.state === 'running'" class="flex flex-col gap-3">
@@ -77,7 +100,12 @@ watch(
         <span class="font-semibold">{{ result.title }}</span>
         <p v-for="line in result.lines" :key="line" class="m-0 text-body-sm text-fg-muted">{{ line }}</p>
       </div>
-      <AppButton class="shrink-0" data-testid="flash-dismiss" @click="firmware.dismiss()">
+      <AppButton
+        class="shrink-0"
+        :variant="blinking ? 'primary' : 'secondary'"
+        data-testid="flash-dismiss"
+        @click="firmware.dismiss()"
+      >
         {{ t('firmware.done.ok') }}
       </AppButton>
     </div>

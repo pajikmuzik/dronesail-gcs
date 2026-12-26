@@ -2,10 +2,15 @@
 import { X, CircleCheck, CircleAlert, TriangleAlert, Info } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 import type { Toast } from '../toasts'
+import AppButton from './AppButton.vue'
 
 defineProps<{ toast: Toast }>()
-defineEmits<{ dismiss: [] }>()
+const emit = defineEmits<{ dismiss: [] }>()
 const { t } = useI18n()
+function act(run: () => void) {
+  emit('dismiss')
+  run()
+}
 const icon = { ok: CircleCheck, bad: CircleAlert, warn: TriangleAlert, info: Info } as const
 const iconClass = { ok: 'text-ok', bad: 'text-bad', warn: 'text-warn', info: 'text-accent' } as const
 </script>
@@ -24,12 +29,15 @@ const iconClass = { ok: 'text-ok', bad: 'text-bad', warn: 'text-warn', info: 'te
     <div class="min-w-0 flex-1" data-selectable>
       <p class="m-0 text-body-sm font-semibold">{{ toast.title }}</p>
       <p v-if="toast.description" class="m-0 mt-0.5 text-body-sm text-fg-muted">{{ toast.description }}</p>
+      <AppButton v-if="toast.action" class="mt-2" @click="act(toast.action.run)">{{
+        toast.action.label
+      }}</AppButton>
     </div>
     <button
       type="button"
       class="-m-2 inline-flex size-hit shrink-0 items-center justify-center rounded-sm text-fg-muted hover:bg-surface-2"
       :aria-label="t('common.dismiss')"
-      @click="$emit('dismiss')"
+      @click="emit('dismiss')"
     >
       <X class="size-4" aria-hidden="true" />
     </button>

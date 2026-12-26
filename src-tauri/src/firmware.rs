@@ -31,6 +31,7 @@ use crate::error::AppError;
 use crate::gcs::Gcs;
 use crate::logs::blocking;
 use crate::plan_io::{file_name, into_path};
+use crate::updates::Updates;
 use crate::whole_file;
 
 /// The list is about 2 MB, a firmware file 1 to 3 MB.
@@ -622,9 +623,14 @@ pub async fn firmware_pick(
 pub fn firmware_flash(
     gcs: State<'_, Gcs>,
     firmware: State<'_, Firmware>,
+    updates: State<'_, Updates>,
     request: FlashRequest,
 ) -> Option<FlashError> {
     tracing::info!(?request, "flash requested");
+    // The app is about to start again.
+    if updates.is_installing() {
+        return Some(FlashError::Busy);
+    }
     let apj = match firmware.begin(&request) {
         Ok(apj) => apj,
         Err(error) => return Some(error),

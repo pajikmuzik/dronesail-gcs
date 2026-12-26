@@ -16,6 +16,7 @@ use tokio::sync::broadcast::error::RecvError;
 use crate::error::AppError;
 use crate::firmware::Firmware;
 use crate::gcs::{self, Gcs};
+use crate::in_front::in_front;
 use crate::maps::Maps;
 use crate::settings::SettingsStore;
 use crate::sitl::{self, Sitl};
@@ -146,8 +147,24 @@ pub fn subscribe_gcs(gcs: State<'_, Gcs>, on_snapshot: Channel<GcsSnapshot>) {
 /// point, …) and returns once every command it takes was answered, refused or
 /// timed out.
 #[tauri::command]
-pub async fn vehicle_action(gcs: State<'_, Gcs>, request: ActionRequest) -> Result<ActionResult, AppError> {
+pub async fn vehicle_action(
+    window: tauri::WebviewWindow,
+    gcs: State<'_, Gcs>,
+    request: ActionRequest,
+) -> Result<ActionResult, AppError> {
     tracing::info!(?request, "vehicle action");
+    // A held test needs a renewal every second, so this check also ends one
+    // when the system never reported that the window lost the front (ADR 0033).
+    let spins = matches!(
+        request.action,
+        VehicleAction::MotorTestHold { .. } | VehicleAction::MotorTestUpdate { .. }
+    );
+    if spins && !in_front(&window) {
+        gcs.0.stop_motor_tests()?;
+        return Ok(ActionResult::Unavailable {
+            reason: ActionUnavailable::NotInFront,
+        });
+    }
     // A board in its bootloader stays there: only a flash, which starts it
     // again, may send it there.
     if matches!(request.action, VehicleAction::RebootToBootloader { .. }) {

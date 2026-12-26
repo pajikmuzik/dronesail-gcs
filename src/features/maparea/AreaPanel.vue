@@ -78,7 +78,7 @@ async function start() {
 </script>
 
 <template>
-  <div class="scroll-y flex h-full min-h-0 flex-col gap-3" data-testid="area-panel">
+  <div class="above-dock scroll-y flex h-full min-h-0 flex-col gap-3" data-testid="area-panel">
     <PanelCard :title="t('offlineMaps.area.title')">
       <p class="m-0 px-1 text-body-sm text-fg-muted">{{ t('offlineMaps.area.hint') }}</p>
       <TextField

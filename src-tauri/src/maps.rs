@@ -232,6 +232,10 @@ impl Maps {
         self.0.library.clone()
     }
 
+    pub fn watch(&self) -> watch::Receiver<OfflineMaps> {
+        self.0.state.subscribe()
+    }
+
     /// Takes the address of the publisher's file from new settings.
     pub fn apply(&self, settings: &Settings) {
         let address = settings.map_areas_url.as_deref().map(str::trim);

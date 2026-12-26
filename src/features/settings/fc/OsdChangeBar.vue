@@ -29,7 +29,7 @@ const { t } = useI18n()
   >
     <p class="m-0 flex min-w-0 flex-1 items-center gap-2" role="status">
       <template v-if="writing">
-        <LoaderCircle class="size-4 shrink-0 animate-spin" aria-hidden="true" />
+        <LoaderCircle class="size-4 shrink-0 icon-spin" aria-hidden="true" />
         {{ t('params.edit.writing') }}
       </template>
       <span v-else-if="waiting > 0" class="line-clamp-2 leading-tight" :class="armed ? 'text-bad' : ''">

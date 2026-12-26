@@ -154,6 +154,9 @@ pub enum ActionUnavailable {
     MotorTestRunning,
     /// The motor test to renew is over (the vehicle or the core ended it).
     MotorTestEnded,
+    /// A motor test runs only while the app's window is the one in front
+    /// (ADR 0033).
+    NotInFront,
     /// A sensor calibration is running.
     Calibrating,
     /// The vehicle does not wait for this calibration step (any more).

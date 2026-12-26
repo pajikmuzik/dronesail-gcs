@@ -12,6 +12,7 @@ import {
   type GcsSnapshot_Serialize,
   type LinkInfo_Serialize,
   type LinkRequest_Serialize,
+  type LinkType,
   type OutputConfig,
   type OutputInfo_Serialize,
   type SerialPortInfo_Serialize,
@@ -31,6 +32,7 @@ import { isTauri } from './tauri'
 
 /** The shapes the core sends (every field present, `null` for "unknown"). */
 export type GcsSnapshot = GcsSnapshot_Serialize
+export type { LinkType }
 export type LinkInfo = LinkInfo_Serialize
 export type VehicleInfo = VehicleInfo_Serialize
 export type OutputInfo = OutputInfo_Serialize
@@ -130,7 +132,7 @@ export type {
 } from '@/bindings'
 
 export function emptySnapshot(): GcsSnapshot {
-  return { links: [], outputs: [], vehicles: [], tlog: null, warnings: [] }
+  return { links: [], outputs: [], vehicles: [], tlog: null, warnings: [], update_blocker: null }
 }
 
 /**

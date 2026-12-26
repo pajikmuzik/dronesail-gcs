@@ -18,7 +18,7 @@ use gcs_types::{
     ActionResult, ActionUnavailable, AttitudeSample, CommandRejection, FileError, GcsSnapshot, GcsWarning,
     InspectorSnapshot, LinkConfig, LinkId, LinkInfo, LinkRequest, LogError, MessageDirection, MissionError,
     MissionResult, OsdMenuError, OsdMenuOp, OsdMenuResult, OutputConfig, OutputInfo, ParamError, ParamList,
-    ParamResult, ParamSetResult, StatusMessage, StreamGroup, VehicleAction, VehicleClass,
+    ParamResult, ParamSetResult, StatusMessage, StreamGroup, UpdateBlocker, VehicleAction, VehicleClass,
 };
 use mavlink::types::CharArray;
 use mavlink::{Message, MessageData};
@@ -120,6 +120,9 @@ pub enum Input {
         system_id: u8,
         action: VehicleAction,
     },
+    /// The app's window is no longer the one in front: stop every motor that
+    /// may run by a test of this GCS (ADR 0033).
+    StopMotorTests,
     /// The pilot asked for a mission transfer; answered with
     /// [`Action::MissionDone`].
     Mission {
@@ -547,6 +550,7 @@ impl Core {
                 system_id,
                 action,
             } => self.start_action(request_id, system_id, action, now),
+            Input::StopMotorTests => self.stop_motor_tests(now),
             Input::Mission {
                 request_id,
                 system_id,
@@ -609,6 +613,9 @@ impl Core {
 
     fn open_link(&mut self, id: LinkId, request: LinkRequest) {
         let mut sm = LinkStateMachine::new(self.config.heartbeat_timeout);
+        if matches!(request.config, LinkConfig::Serial { .. }) {
+            sm.retry_like_serial();
+        }
         // A replay that reached its end should stay finished.
         sm.open(!matches!(request.config, LinkConfig::Replay { .. }));
         let name = request
@@ -697,7 +704,10 @@ impl Core {
 
     fn failed(&mut self, id: LinkId, error: String, now: Instant) {
         if let Some(link) = self.links.get_mut(&id) {
-            tracing::warn!(link = id, %error, "link failed");
+            // A serial port that is unplugged fails every second.
+            if link.error.as_ref() != Some(&error) {
+                tracing::warn!(link = id, %error, "link failed");
+            }
             link.sm.failed(now);
             link.error = Some(error);
             self.forget_commands(id);
@@ -1535,6 +1545,23 @@ impl Core {
         self.motor_holds.remove(&system_id);
         tracing::info!(system_id, "motor test: stopped by the pilot");
         self.send_motor_stop(system_id, now)
+    }
+
+    /// Stops the motors of every vehicle, held or not. Nothing starts them
+    /// again: a later renewal finds no hold.
+    fn stop_motor_tests(&mut self, now: Instant) {
+        let systems: BTreeSet<u8> = self
+            .motor_holds
+            .keys()
+            .chain(self.motor_spun.keys())
+            .copied()
+            .filter(|&system_id| self.motor_may_run(system_id, now))
+            .collect();
+        for system_id in systems {
+            self.motor_holds.remove(&system_id);
+            tracing::info!(system_id, "motor test: stopped, the app is not in front");
+            self.send_motor_stop(system_id, now);
+        }
     }
 
     fn renew_motor_hold(&mut self, system_id: u8, target: HoldTarget, now: Instant) -> ActionResult {
@@ -2917,6 +2944,44 @@ impl Core {
             vehicles,
             tlog: None,
             warnings: self.warnings.clone(),
+            update_blocker: self.update_blocker(now),
+        }
+    }
+
+    /// What goes on that closing the app would cut off. A vehicle that was
+    /// armed when it was last heard counts as armed: it may still fly.
+    fn update_blocker(&self, now: Instant) -> Option<UpdateBlocker> {
+        let motor = || {
+            self.motor_holds
+                .keys()
+                .chain(self.motor_spun.keys())
+                .any(|&system_id| self.motor_may_run(system_id, now))
+        };
+        let armed =
+            || self.registry.vehicles().any(|v| v.armed()) || self.arming.values().any(|&until| now < until);
+        let calibration = || {
+            self.calibrations
+                .values()
+                .any(|c| c.busy(now) || c.compass_unfinished())
+        };
+        let transfer = !(self.transfers.is_empty()
+            && self.param_runs.is_empty()
+            && self.param_writes.is_empty()
+            && self.menu_runs.is_empty()
+            && self.log_runs.is_empty()
+            && self.file_runs.is_empty());
+        if motor() {
+            Some(UpdateBlocker::MotorTest)
+        } else if armed() {
+            Some(UpdateBlocker::Armed)
+        } else if calibration() {
+            Some(UpdateBlocker::Calibration)
+        } else if transfer {
+            Some(UpdateBlocker::Transfer)
+        } else if !self.runs.is_empty() {
+            Some(UpdateBlocker::Command)
+        } else {
+            None
         }
     }
 

@@ -27,6 +27,7 @@ pub mod settings;
 pub mod sitl;
 pub mod snapshot;
 pub mod telemetry;
+pub mod update;
 pub mod vehicle;
 
 pub use action::{ActionRequest, ActionResult, ActionUnavailable, CommandRejection, VehicleAction};
@@ -73,8 +74,8 @@ pub use param_meta::{
 };
 pub use quicktune::{QuickTuneError, QuickTuneOffer, QuickTuneResult, QuickTuneScript};
 pub use settings::{
-    CustomTileSource, LiveLayout, MapLayer, SavedLink, Settings, SetupConfirmation, ThemePreference,
-    UnitSystem,
+    CustomTileSource, LinkType, LiveLayout, MapLayer, SavedLink, Settings, SetupConfirmation,
+    ThemePreference, UnitSystem,
 };
 pub use sitl::{SitlExit, SitlInstanceInfo, SitlStartRequest, SitlStatus, SitlVehicle};
 pub use snapshot::GcsSnapshot;
@@ -84,4 +85,5 @@ pub use telemetry::{
     Rangefinder, RcInput, SensorHealth, ServoOutputs, Severity, StatusMessage, StreamGroup, SystemHealth,
     Terrain, VehicleTelemetry, Vfr, Vibration, Wind,
 };
+pub use update::{UpdateBlocker, UpdateError, UpdateState, UpdateStatus, UpdateWay};
 pub use vehicle::{GcsWarning, PeripheralInfo, SystemStatus, VehicleClass, VehicleInfo};

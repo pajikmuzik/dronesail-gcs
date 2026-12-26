@@ -19,7 +19,7 @@ const { t } = useI18n()
       <Hud />
     </PanelCard>
     <ActionsPanel />
-    <PanelCard :title="t('live.messages.title')">
+    <PanelCard class="above-dock" :title="t('live.messages.title')">
       <MessageList />
     </PanelCard>
   </div>

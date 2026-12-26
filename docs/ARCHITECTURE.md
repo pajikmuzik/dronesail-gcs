@@ -58,7 +58,7 @@ dronesail-gcs/
   tools/sitl/             start-copter.sh, start-plane.sh, start-rover.sh
   tools/bench/            test copy of the app that scripts drive, with a guard that blocks writes to a real drone
   tools/logs/             second log reader in Python; the parser tests compare with it
-  docs/                   ARCHITECTURE.md, CONTRIBUTING.md, DRONE_TESTING.md, ROADMAP.md, adr/, design/, user/
+  docs/                   ARCHITECTURE.md, COMPUTER_TESTING.md, CONTRIBUTING.md, DRONE_TESTING.md, ROADMAP.md, adr/, design/, user/
   .github/workflows/      ci.yml
 ```
 
@@ -179,6 +179,7 @@ Each service is a small module with a pure state machine (testable with a fake c
 - **Dangerous actions:** arm, force-arm, E-stop, reboot, parameter write, mission upload, calibration, motor test, firmware flash.
   - They go through a `ConfirmDialog`, except the E-stop: it is sent as soon as its button has been held for 1.5 s ([ADR 0026](adr/0026-e-stop-after-the-hold.md)).
   - Force-arm, motor test and flashing additionally need hold-to-confirm and a second explanation step.
+  - A motor test runs only while the app's window is in front ([ADR 0033](adr/0033-motors-stop-when-not-in-front.md)).
 - Every command result is shown (toast plus an inline state on the button). There are no silent failures.
 - Actions are disabled with an explanation when they are invalid for the current state (for example "Reboot: only while disarmed", "Takeoff: not available on Rover").
 - E-stop semantics: see [ADR 0005](adr/0005-emergency-stop.md) and [ADR 0026](adr/0026-e-stop-after-the-hold.md).

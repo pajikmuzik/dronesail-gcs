@@ -164,11 +164,12 @@ const status = computed(() => {
   if (linkLostDuringTest.value) return t('fc.motors.test.linkLostRunning')
   if (blocked.value) return blocked.value
   if (settling.value) return t('fc.motors.test.stopping')
+  if (ended.value === 'left_front') return t('fc.motors.test.leftFront')
   return ended.value ? t('fc.motors.test.ended') : t('fc.motors.test.ready')
 })
 const statusTone = computed(() => {
   if (held.value) return 'font-medium text-accent'
-  return linkLostDuringTest.value || blocked.value || (ended.value && !settling.value)
+  return linkLostDuringTest.value || blocked.value || (ended.value !== null && !settling.value)
     ? 'text-warn'
     : 'text-fg-muted'
 })
@@ -187,7 +188,7 @@ const hard = computed(() => (held.value?.pct ?? 0) > THROTTLE_WARN_PCT)
           <input
             v-model="enabled"
             type="checkbox"
-            class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+            class="size-5 shrink-0 cursor-pointer"
             data-testid="motor-test-enable"
           />
           {{ t('fc.motors.test.enable') }}
@@ -196,7 +197,7 @@ const hard = computed(() => (held.value?.pct ?? 0) > THROTTLE_WARN_PCT)
           <input
             v-model="propsOff"
             type="checkbox"
-            class="size-5 shrink-0 cursor-pointer accent-[var(--accent)]"
+            class="size-5 shrink-0 cursor-pointer"
             data-testid="motor-test-props"
           />
           {{ t('fc.motors.test.propsOff') }}

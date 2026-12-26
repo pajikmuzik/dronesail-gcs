@@ -41,7 +41,7 @@ function warning(row: ReviewRow): string | null {
   >
     <input
       type="checkbox"
-      class="size-5 cursor-pointer accent-[var(--accent)]"
+      class="size-5 cursor-pointer"
       :checked="ticked.has(row.name)"
       :disabled="disabled"
       @change="emit('tick', row.name, ($event.target as HTMLInputElement).checked)"

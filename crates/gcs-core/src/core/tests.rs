@@ -8,7 +8,7 @@ use gcs_proto::dialect::{
     MagCalStatus, MavParamType, PARAM_VALUE_DATA, RADIO_STATUS_DATA, SYSTEM_TIME_DATA,
 };
 use gcs_types::{AccelPose, AccelStage, CompassStage, LinkState, StreamProfile};
-use gcs_types::{FileChange, FileTask, VehicleLog};
+use gcs_types::{FileChange, FileTask, UpdateBlocker, VehicleLog};
 use mavlink::MessageData;
 
 const TCP: LinkId = 1;
@@ -1179,6 +1179,38 @@ fn a_motor_hold_stops_when_the_page_stops_renewing_it() {
     // Its second send and three keep-alives, then the stop at 1 s.
     let alive = (2.0, 10.0, 1.5);
     assert_eq!(idle(&mut core, t0, 40), [alive, alive, alive, alive, STOP]);
+}
+
+#[test]
+fn motors_stop_when_the_app_is_not_in_front() {
+    let t0 = Instant::now();
+    let at = |ms| t0 + Duration::from_millis(ms);
+    let (mut core, _) = holding_on_two_links(t0);
+    let out = core.handle(Input::StopMotorTests, at(100));
+    assert_eq!(motor_tests_on(&out, TCP), [STOP]);
+    assert_eq!(motor_tests_on(&out, UDP), [STOP]);
+    // The page may go on renewing: that starts nothing.
+    let out = act(&mut core, renew(2, 10.0), at(200));
+    assert!(motor_tests(&out).is_empty());
+    assert_eq!(done(&out), unavailable(ActionUnavailable::MotorTestEnded));
+    assert_eq!(idle(&mut core, at(200), 30), []);
+    // No motor can run any more: a stop would only start a test with no time.
+    assert!(motor_tests(&core.handle(Input::StopMotorTests, at(3500))).is_empty());
+}
+
+#[test]
+fn a_start_not_yet_answered_stops_when_the_app_is_not_in_front() {
+    let t0 = Instant::now();
+    let at = |ms| t0 + Duration::from_millis(ms);
+    let (mut core, mut v) = connected_core(t0);
+    act(&mut core, hold(2, 10.0), t0);
+    let out = core.handle(Input::StopMotorTests, at(20));
+    assert_eq!(motor_tests(&out), [STOP]);
+    // The answer to the start comes late, and wakes nothing.
+    let accepted = v.ack(MavCmd::MAV_CMD_DO_MOTOR_TEST, MavResult::MAV_RESULT_ACCEPTED);
+    let out = core.handle(rx(TCP, vec![accepted]), at(50));
+    assert!(motor_tests(&out).is_empty());
+    assert_eq!(idle(&mut core, at(50), 40), []);
 }
 
 #[test]
@@ -3414,4 +3446,78 @@ fn a_second_vehicle_on_the_same_link_is_asked_for_rates_too() {
     };
     assert_eq!(rates(&core.handle(rx(TCP, vec![heartbeat(0)]), t0)), 1);
     assert_eq!(rates(&core.handle(rx(TCP, vec![heartbeat(1)]), t0)), 0, "once");
+}
+
+// ---- updates of the app (ADR 0035) -----------------------------------------
+
+fn update_blocker(core: &Core, t: Instant) -> Option<UpdateBlocker> {
+    core.snapshot(t).update_blocker
+}
+
+#[test]
+fn an_armed_vehicle_blocks_an_update_also_when_it_is_not_heard_any_more() {
+    let t0 = Instant::now();
+    let (core, _) = connected_core(t0);
+    assert_eq!(update_blocker(&core, t0), None);
+    let (mut core, _) = armed_copter(t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::Armed));
+    let later = t0 + Duration::from_secs(600);
+    core.handle(Input::Tick, later);
+    assert!(core.snapshot(later).vehicles[0].stale);
+    assert_eq!(update_blocker(&core, later), Some(UpdateBlocker::Armed));
+}
+
+#[test]
+fn arming_blocks_an_update_before_the_vehicle_says_it_is_armed() {
+    let t0 = Instant::now();
+    let (mut core, mut v) = connected_core(t0);
+    act(&mut core, VehicleAction::Arm, t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::Armed));
+    let refused = v.ack(MavCmd::MAV_CMD_COMPONENT_ARM_DISARM, MavResult::MAV_RESULT_FAILED);
+    core.handle(rx(TCP, vec![refused]), t0);
+    assert_eq!(update_blocker(&core, t0), None);
+}
+
+#[test]
+fn a_motor_test_blocks_an_update_until_the_motor_must_have_stopped() {
+    let t0 = Instant::now();
+    let (mut core, mut v) = holding(t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::MotorTest));
+    act(&mut core, VehicleAction::MotorTestStop, t0);
+    v.armed = false;
+    core.handle(rx(TCP, vec![v.heartbeat()]), t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::MotorTest));
+    let stopped = t0 + crate::motor_hold::MAY_RUN;
+    assert_ne!(update_blocker(&core, stopped), Some(UpdateBlocker::MotorTest));
+}
+
+#[test]
+fn a_calibration_blocks_an_update_until_its_result_is_saved() {
+    let t = Instant::now();
+    let (mut core, mut v) = connected_core(t);
+    act(&mut core, VehicleAction::StartCompassCalibration, t);
+    let start = MavCmd::MAV_CMD_DO_START_MAG_CAL;
+    core.handle(rx(TCP, vec![v.ack(start, MavResult::MAV_RESULT_ACCEPTED)]), t);
+    assert_eq!(update_blocker(&core, t), Some(UpdateBlocker::Calibration));
+    let results = vec![
+        mag_report(&mut v, 0, MagCalStatus::MAG_CAL_SUCCESS),
+        mag_report(&mut v, 1, MagCalStatus::MAG_CAL_SUCCESS),
+    ];
+    core.handle(rx(TCP, results), t);
+    assert_eq!(compass_stage(&core, t), Some(CompassStage::Review));
+    assert_eq!(update_blocker(&core, t), Some(UpdateBlocker::Calibration));
+}
+
+#[test]
+fn a_transfer_and_an_unanswered_command_block_an_update() {
+    let t0 = Instant::now();
+    let (mut core, mut v) = connected_core(t0);
+    without_ftp(&mut core, &mut v, t0);
+    assert_eq!(update_blocker(&core, t0), None);
+    params_request(&mut core, crate::params::ParamOp::Download, t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::Transfer));
+    core.handle(rx(TCP, vec![v.frame(param_value("A", 1.0, 0, 1))]), t0);
+    assert_eq!(update_blocker(&core, t0), None);
+    act(&mut core, VehicleAction::Disarm, t0);
+    assert_eq!(update_blocker(&core, t0), Some(UpdateBlocker::Command));
 }

@@ -80,7 +80,7 @@ const status = computed<{ tone: 'ok' | 'warn' | 'muted' | 'busy'; text: string }
 </script>
 
 <template>
-  <PanelCard class="h-full" data-testid="plan-panel">
+  <PanelCard class="above-dock h-full" data-testid="plan-panel">
     <SegmentedControl v-model="active" :options="listOptions" :label="t('plan.listChoice')" size="sm" />
 
     <div class="grid grid-cols-2 gap-2">

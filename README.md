@@ -29,18 +29,20 @@ A desktop ground control station for [ArduPilot](https://ardupilot.org): multico
 
 ## What was tested
 
-The setup, the links and the motor functions were tested on **one real quadcopter on a bench, on macOS**. **Everything in the air was tested only in ArduPilot's simulator**, and so were planes, rovers and boats. On Windows and Linux only the automatic checks have run so far; nobody has used the app there with a vehicle yet. The details are in [What was tested, and on what](docs/user/tested.md).
+The setup, the links and the motor functions were tested on **one real quadcopter on a bench**, on macOS, and a shorter list of tests also on one Windows and one Ubuntu computer. **Everything in the air was tested only in ArduPilot's simulator**, and so were planes, rovers and boats. Nobody has flown with this app yet. The details are in [What was tested, and on what](docs/user/tested.md).
 
 ## Get it
 
-There is no release yet. Installers come with the first alpha; see the [roadmap](docs/ROADMAP.md). Until then, build it from the source.
+Installers for macOS (Apple Silicon), Windows and Linux are on the **[releases page](https://github.com/pajikmuzik/dronesail-gcs/releases/latest)**. macOS and Windows will warn you about an unknown developer; the **[install guide](docs/user/install.md)** shows what to do.
+
+## Build it yourself
 
 ### Requirements
 
 | Tool | Version | Notes |
 |---|---|---|
 | Node.js | 24 LTS or newer | `npm` comes with it |
-| Rust | stable (1.88+, edition 2024) | via `rustup` |
+| Rust | stable (1.95+, edition 2024) | via `rustup` |
 | macOS | Xcode Command Line Tools | `xcode-select --install` |
 | Windows | Microsoft C++ Build Tools, WebView2 | see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) |
 | Linux | `libwebkit2gtk-4.1-dev` and friends | see the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) |

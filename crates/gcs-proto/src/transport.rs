@@ -10,9 +10,9 @@ use std::net::SocketAddr;
 use std::time::Duration;
 
 use gcs_types::{LinkConfig, SerialPortHint, SerialPortInfo};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpStream, UdpSocket};
-use tokio::time::{Instant, sleep_until, timeout};
+use tokio::time::{Instant, sleep, sleep_until, timeout};
 use tokio_serial::{SerialPortBuilderExt, SerialPortType, SerialStream};
 
 use crate::tlog::{TlogReader, TlogRecord};
@@ -21,6 +21,15 @@ use crate::tlog::{TlogReader, TlogRecord};
 const TCP_CONNECT_TIMEOUT: Duration = Duration::from_secs(3);
 /// A UDP-listen peer that has been silent this long no longer gets our frames.
 const UDP_PEER_TIMEOUT: Duration = Duration::from_secs(10);
+/// Windows can end a serial read without any bytes while the port is fine, seen
+/// for up to a minute after a flight controller was plugged in. A port that is
+/// gone gives an error there instead.
+const EMPTY_SERIAL_READS_ARE_NORMAL: bool = cfg!(windows);
+/// Before reading again after an empty read, so that a port which only gives
+/// empty reads can't keep a processor busy.
+const EMPTY_READ_PAUSE: Duration = Duration::from_millis(20);
+/// Empty reads in a row, about 2 s, after which the port is opened again.
+const MAX_EMPTY_READS: u32 = 100;
 /// Largest UDP datagram we expect (MAVProxy packs several frames per datagram).
 pub const RECV_BUFFER_LEN: usize = 65_536;
 
@@ -55,7 +64,11 @@ pub enum Transport {
     UdpConnect {
         socket: UdpSocket,
     },
-    Serial(SerialStream),
+    Serial {
+        stream: SerialStream,
+        /// Empty reads since the last bytes.
+        empty_reads: u32,
+    },
     Replay(Replay),
 }
 
@@ -95,9 +108,12 @@ impl Transport {
                         .open_native_async()
                         .map_err(|e| OpenError::Serial {
                             port: port.clone(),
-                            message: e.description,
+                            message: serial_open_message(e, port),
                         })?;
-                Ok(Self::Serial(stream))
+                Ok(Self::Serial {
+                    stream,
+                    empty_reads: 0,
+                })
             }
             LinkConfig::Replay { path, speed } => {
                 let file = std::fs::File::open(path).map_err(io_err(format!("open {path}")))?;
@@ -111,7 +127,9 @@ impl Transport {
     pub async fn recv(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         match self {
             Self::Tcp(stream) => stream.read(buf).await,
-            Self::Serial(stream) => stream.read(buf).await,
+            Self::Serial { stream, empty_reads } => {
+                read_serial(stream, buf, empty_reads, EMPTY_SERIAL_READS_ARE_NORMAL).await
+            }
             Self::UdpListen { socket, peers } => {
                 let (n, from) = socket.recv_from(buf).await?;
                 let now = Instant::now();
@@ -137,7 +155,7 @@ impl Transport {
     pub async fn send(&mut self, data: &[u8]) -> io::Result<()> {
         match self {
             Self::Tcp(stream) => stream.write_all(data).await,
-            Self::Serial(stream) => stream.write_all(data).await,
+            Self::Serial { stream, .. } => stream.write_all(data).await,
             Self::UdpListen { socket, peers } => {
                 let now = Instant::now();
                 peers.retain(|(_, seen)| now.duration_since(*seen) < UDP_PEER_TIMEOUT);
@@ -154,6 +172,51 @@ impl Transport {
             // A replay is read-only: commands go nowhere.
             Self::Replay(_) => Ok(()),
         }
+    }
+}
+
+/// The system's words, and on Windows a hint: it only says "Access is denied"
+/// for a port that another program has open.
+fn serial_open_message(error: tokio_serial::Error, port: &str) -> String {
+    // The library gives the same kind for "denied" and "not found", and the
+    // words are in the system's language. A port that is listed was denied.
+    let denied = cfg!(windows)
+        && error.kind == tokio_serial::ErrorKind::NoDevice
+        && list_serial_ports().is_ok_and(|ports| ports.iter().any(|p| p.name.eq_ignore_ascii_case(port)));
+    if denied {
+        with_in_use_hint(&error.description)
+    } else {
+        error.description
+    }
+}
+
+fn with_in_use_hint(message: &str) -> String {
+    format!(
+        "{}. Another program may be using this port; close it there and try again.",
+        message.trim_end_matches('.')
+    )
+}
+
+/// Reads from a serial port. `Ok(0)` means the port is gone; with
+/// `empty_is_normal` only after [`MAX_EMPTY_READS`] in a row. Cancel-safe: the
+/// count is kept outside, and nothing is read before a pause.
+async fn read_serial<S: AsyncRead + Unpin>(
+    stream: &mut S,
+    buf: &mut [u8],
+    empty_reads: &mut u32,
+    empty_is_normal: bool,
+) -> io::Result<usize> {
+    loop {
+        let n = stream.read(buf).await?;
+        if n > 0 {
+            *empty_reads = 0;
+            return Ok(n);
+        }
+        *empty_reads += 1;
+        if !empty_is_normal || *empty_reads >= MAX_EMPTY_READS {
+            return Ok(0);
+        }
+        sleep(EMPTY_READ_PAUSE).await;
     }
 }
 
@@ -329,6 +392,62 @@ mod tests {
         assert_eq!(hint_for(0x0403, 0x6015), Some(SerialPortHint::TelemetryRadio));
         assert_eq!(hint_for(0x0483, 0x5740), Some(SerialPortHint::FlightController));
         assert_eq!(hint_for(0x046D, 0xC52B), None); // a Logitech receiver
+    }
+
+    /// Ends every read at once: with the next of its chunks, or with nothing.
+    struct Chunks(Vec<&'static [u8]>);
+
+    impl AsyncRead for Chunks {
+        fn poll_read(
+            mut self: std::pin::Pin<&mut Self>,
+            _: &mut std::task::Context<'_>,
+            buf: &mut tokio::io::ReadBuf<'_>,
+        ) -> std::task::Poll<io::Result<()>> {
+            if !self.0.is_empty() {
+                buf.put_slice(self.0.remove(0));
+            }
+            std::task::Poll::Ready(Ok(()))
+        }
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn empty_serial_reads_on_windows_do_not_end_the_link() {
+        let mut port = Chunks(vec![b"ab", b"", b"", b"cd"]);
+        let (mut buf, mut empty) = ([0; 8], 0);
+        assert_eq!(
+            read_serial(&mut port, &mut buf, &mut empty, true).await.unwrap(),
+            2
+        );
+        assert_eq!(
+            read_serial(&mut port, &mut buf, &mut empty, true).await.unwrap(),
+            2
+        );
+        assert_eq!(&buf[..2], b"cd");
+        assert_eq!(empty, 0, "bytes start the count again");
+        // Nothing but empty reads: the port is given up, but not at once.
+        let start = Instant::now();
+        assert_eq!(
+            read_serial(&mut port, &mut buf, &mut empty, true).await.unwrap(),
+            0
+        );
+        assert!(start.elapsed() >= Duration::from_millis(1900));
+    }
+
+    #[test]
+    fn a_denied_port_says_that_another_program_may_use_it() {
+        assert_eq!(
+            with_in_use_hint("Access is denied."),
+            "Access is denied. Another program may be using this port; close it there and try again."
+        );
+    }
+
+    #[tokio::test]
+    async fn an_empty_serial_read_elsewhere_means_the_port_is_gone() {
+        let mut port = Chunks(vec![b"", b"ab"]);
+        assert_eq!(
+            read_serial(&mut port, &mut [0; 8], &mut 0, false).await.unwrap(),
+            0
+        );
     }
 
     #[test]

@@ -26,7 +26,16 @@ pub fn client(timeout: Duration) -> reqwest::Result<reqwest::Client> {
 }
 
 /// The body of a successful answer, never more than `max` bytes.
-pub async fn body(mut response: reqwest::Response, max: u32) -> Result<Vec<u8>, DownloadError> {
+pub async fn body(response: reqwest::Response, max: u32) -> Result<Vec<u8>, DownloadError> {
+    body_with(response, max, |_, _| {}).await
+}
+
+/// The same, telling the bytes so far and all of them, if the server says.
+pub async fn body_with(
+    mut response: reqwest::Response,
+    max: u32,
+    mut progress: impl FnMut(u64, Option<u64>),
+) -> Result<Vec<u8>, DownloadError> {
     let too_large = || DownloadError::TooLarge { max_bytes: max };
     let status = response.status();
     if status == reqwest::StatusCode::NOT_FOUND {
@@ -38,12 +47,14 @@ pub async fn body(mut response: reqwest::Response, max: u32) -> Result<Vec<u8>, 
     if response.content_length().is_some_and(|n| n > u64::from(max)) {
         return Err(too_large());
     }
+    let total = response.content_length();
     let mut body = Vec::new();
     while let Some(chunk) = response.chunk().await.map_err(network)? {
         if body.len() + chunk.len() > max as usize {
             return Err(too_large());
         }
         body.extend_from_slice(&chunk);
+        progress(body.len() as u64, total);
     }
     Ok(body)
 }

@@ -24,7 +24,7 @@ body:
     attributes:
       label: App version
       description: Settings → Report a bug shows it. If you built the app yourself, add the commit.
-      placeholder: 0.1.0
+      placeholder: 0.1.0-alpha
     validations:
       required: true
   - type: dropdown

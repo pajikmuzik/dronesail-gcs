@@ -139,12 +139,7 @@ function confirm() {
       class="flex min-h-hit cursor-pointer items-center gap-3 rounded-md bg-surface-2 px-4 py-3 text-body-sm"
       data-testid="flash-step-confirm"
     >
-      <input
-        v-model="ticked"
-        type="checkbox"
-        class="size-5 shrink-0 accent-[var(--accent)]"
-        data-testid="flash-tick"
-      />
+      <input v-model="ticked" type="checkbox" class="size-5 shrink-0" data-testid="flash-tick" />
       {{ t('firmware.dialog.tick') }}
     </label>
     <template #footer>

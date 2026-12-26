@@ -37,7 +37,7 @@ const ICONS = {
 }
 const COLOURS = {
   done: 'text-ok',
-  running: 'animate-spin text-accent',
+  running: 'icon-spin text-accent',
   asks: 'text-warn',
   failed: 'text-bad',
   waiting: 'text-fg-subtle',

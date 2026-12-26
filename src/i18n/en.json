@@ -23,6 +23,8 @@
   "map": {
     "noBaseMap": "No base map loaded",
     "failedTitle": "The map couldn't start",
+    "restartTitle": "Restart DroneSail GCS soon",
+    "restartDescription": "A bug in the NVIDIA graphics driver, not in DroneSail GCS, makes the window freeze after long use. If a vehicle is flying, land first, then restart the app. A newer NVIDIA driver may fix this.",
     "failedDescription": "This usually means WebGL isn't available. Check the graphics drivers, then restart DroneSail GCS.",
     "home": "Home",
     "homeLetter": "H",
@@ -908,7 +910,7 @@
       },
       "about": {
         "title": "About",
-        "description": "Version, licence and the work of others in this app."
+        "description": "Version, updates, licence and the work of others in this app."
       },
       "firstSetup": {
         "overview": {
@@ -1169,6 +1171,7 @@
       "out_of_range": "A value is outside the allowed range.",
       "motor_test_running": "A motor test is still running. Stop it first.",
       "motor_test_ended": "The motor test is already over.",
+      "not_in_front": "Motors only turn while the app is the window in front.",
       "calibrating": "A calibration is running. Finish or stop it first.",
       "calibration_moved": "The calibration has moved on. Follow the step shown now.",
       "no_mission": "The vehicle has no mission. Write one in Plan first."
@@ -2124,7 +2127,8 @@
         "spinning": "{name} spinning at {pct} %.",
         "spinningAll": "All motors spinning at {pct} %.",
         "stopping": "Stopping…",
-        "ended": "The vehicle ended the test. Raise a slider to start again.",
+        "ended": "The test has ended. Raise a slider to start again.",
+        "leftFront": "Stopped, because the app was not the window in front. Raise a slider to start again.",
         "ready": "Ready. Raise a slider to spin a motor.",
         "locked": "Turn on the motor test and tick that the propellers are removed.",
         "armed": "Disarm the vehicle first.",
@@ -3666,6 +3670,66 @@
       "changed": "The drone has new gains. Make a short, careful hover first.",
       "unread": "Read the gains from the drone to compare them.",
       "read": "Read from the drone"
+    }
+  },
+  "updates": {
+    "title": "Updates",
+    "hint": "New versions come from the app's page on GitHub. Nothing is installed without your press.",
+    "check": "Check for updates",
+    "download": "Download",
+    "install": "Install and restart",
+    "restart": "Restart now",
+    "openPage": "Open the download page",
+    "notes": "What's new",
+    "progress": "Download of the update",
+    "stepFailed": "The update didn't work",
+    "status": {
+      "idle": "Not checked since the app started.",
+      "checking": "Checking…",
+      "up_to_date": "You have the newest version.",
+      "available": "Version {version} is available.",
+      "downloading": "Downloading version {version}: {done} of {total}",
+      "ready": "Version {version} is downloaded and its signature is right. Install it when you are ready.",
+      "installing": "Installing version {version}…",
+      "installed": "Version {version} is installed. It runs after a restart."
+    },
+    "blocker": {
+      "motor_test": "Not now: a motor test is running.",
+      "armed": "Not now: a vehicle is armed, or was when it was last heard.",
+      "calibration": "Not now: a calibration isn't finished.",
+      "transfer": "Not now: data is being exchanged with a vehicle.",
+      "command": "Not now: a vehicle hasn't answered a command yet.",
+      "flashing": "Not now: a board is being flashed.",
+      "map_download": "Not now: a map is being downloaded."
+    },
+    "way": {
+      "page": "Download the new version from its page and install it as you did this one.",
+      "move_app": "The app can't update itself from here. Move it to the Applications folder and open it there, or download the new version from its page."
+    },
+    "error": {
+      "not_published": "No version has been published yet.",
+      "no_package": "The new version has no file for this computer. See its page.",
+      "signature": "The downloaded file isn't the one the developer signed, so it was thrown away. Nothing was installed.",
+      "too_large": "The download is larger than expected, so it was stopped.",
+      "network": "Couldn't reach the update server: {message}",
+      "install": "The update couldn't be installed. You still have the old version. {message}"
+    },
+    "atStart": {
+      "label": "Check when the app starts",
+      "hint": "Asks GitHub for the newest version. Sends the version you have, nothing about you or your vehicles."
+    },
+    "confirm": {
+      "title": "Install and restart?",
+      "description": "The app closes, which ends all connections and simulators, and starts again as the new version. A plan you haven't saved or uploaded is lost."
+    },
+    "installing": {
+      "title": "Installing the update",
+      "description": "The app starts again by itself. Don't close it."
+    },
+    "notice": {
+      "title": "Version {version} is available",
+      "description": "You can update when it suits you.",
+      "show": "Show"
     }
   }
 }

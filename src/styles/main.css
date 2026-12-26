@@ -73,6 +73,57 @@
   overflow-y: scroll;
 }
 
+/*
+ * For the lowest card of a side panel. Below 1140 px the map is narrower than
+ * the dock, which then lies on the panels' bottom corners. The card still
+ * reaches as far down as the map, but its content ends above the dock. A
+ * border and not padding, because a scrolled list would show in the padding.
+ */
+@utility above-dock {
+  @media (width < 1140px) {
+    border-bottom: calc(var(--dock-height) + 1rem) solid transparent;
+  }
+}
+
+/*
+ * Points at something the user has to deal with first: three blinks, under
+ * three a second. Without motion it is a steady ring for as long as it is set.
+ */
+@utility blink {
+  box-shadow: 0 0 0 3px var(--accent);
+  animation: blink 0.45s steps(1, end) 3;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes blink {
+  0% {
+    box-shadow: 0 0 0 3px var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px transparent;
+  }
+}
+
+/*
+ * A turning icon, instead of Tailwind's `animate-spin`. It turns the shapes
+ * inside the icon: if the icon itself turns, the web view gives it a layer of
+ * its own on the graphics card, and on Linux with an NVIDIA card that one
+ * wobbled and showed a line at its edge.
+ */
+@utility icon-spin {
+  & > * {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: icon-spin 1s linear infinite;
+  }
+}
+@keyframes icon-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @layer base {
   /*
    * Scrollbars take their own room, never lie on top of the content. macOS
@@ -125,6 +176,61 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
+  }
+
+  /*
+   * Tick boxes and radio buttons are drawn here, not by the system: each web
+   * view has its own, and WebKitGTK's on Linux don't fit the app. The mark is
+   * a clipped box and not a picture, so it takes its colour from the theme.
+   */
+  input:is([type='checkbox'], [type='radio']) {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border: 1.5px solid var(--fg-subtle);
+    border-radius: 0.3rem;
+    background: var(--surface);
+    cursor: pointer;
+    appearance: none;
+  }
+  input[type='radio'] {
+    border-radius: 50%;
+  }
+  input:is([type='checkbox'], [type='radio']):is(:checked, :indeterminate) {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  /* A radio button is "indeterminate" while none of its group is chosen. */
+  input[type='radio']:not(:checked) {
+    border-color: var(--fg-subtle);
+    background: var(--surface);
+  }
+  input:is([type='checkbox'], [type='radio'])::before {
+    width: 0.75rem;
+    height: 0.75rem;
+    background: var(--on-accent);
+    content: '';
+    visibility: hidden;
+  }
+  input[type='checkbox']::before {
+    clip-path: polygon(13% 47%, 38% 71%, 87% 17%, 98% 28%, 38% 94%, 2% 58%);
+  }
+  input[type='checkbox']:indeterminate::before {
+    clip-path: inset(41% 8%);
+  }
+  input[type='radio']::before {
+    clip-path: circle(33%);
+  }
+  input[type='checkbox']:is(:checked, :indeterminate)::before,
+  input[type='radio']:checked::before {
+    visibility: visible;
+  }
+  input:is([type='checkbox'], [type='radio']):disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 
   /* Numbers line up in every telemetry readout. */

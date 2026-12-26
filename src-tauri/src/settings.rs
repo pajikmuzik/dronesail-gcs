@@ -77,7 +77,7 @@ impl SettingsStore {
     }
 }
 
-fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), AppError> {
+pub(crate) fn write_atomic(path: &Path, bytes: &[u8]) -> Result<(), AppError> {
     let tmp = path.with_extension("json.tmp");
     fs::write(&tmp, bytes)?;
     fs::rename(&tmp, path)?;

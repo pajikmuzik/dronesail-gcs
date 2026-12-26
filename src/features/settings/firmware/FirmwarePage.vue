@@ -33,6 +33,26 @@ onBeforeUnmount(() => (firmware.pageOpen = false))
 
 const locked = computed(() => firmware.status.state !== 'idle' || firmware.preparing)
 
+// Until the flash message is read the page is locked. A disabled control gives
+// no click, so the page takes it (`pointer-events: none`) and looks what is there.
+const hasMessage = computed(() => firmware.status.state !== 'idle')
+const progress = ref<InstanceType<typeof FlashProgress> | null>(null)
+function onPageClick(event: MouseEvent) {
+  // A button that works, such as Stop, is not a locked one.
+  if (!hasMessage.value || (event.target as Element).closest('button, a, input')) return
+  const page = event.currentTarget as HTMLElement
+  const onLocked = [...page.querySelectorAll(':disabled')].some((el) => {
+    const r = el.getBoundingClientRect()
+    return (
+      event.clientX >= r.left &&
+      event.clientX <= r.right &&
+      event.clientY >= r.top &&
+      event.clientY <= r.bottom
+    )
+  })
+  if (onLocked) void progress.value?.remind()
+}
+
 // ---- board --------------------------------------------------------------------
 function vehicleText(port: SerialPortInfo) {
   return vehiclesOnPort(port.name, gcs.links, gcs.vehicles)
@@ -126,7 +146,12 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-6" data-testid="firmware-page">
+  <div
+    class="flex flex-col gap-6"
+    :class="{ '[&_:disabled]:pointer-events-none': hasMessage }"
+    data-testid="firmware-page"
+    @click="onPageClick"
+  >
     <SettingsPageHeader
       :title="t('settings.categories.firmware.title')"
       :description="t('settings.categories.firmware.description')"
@@ -150,7 +175,7 @@ watch(
           <input
             type="radio"
             name="firmware-port"
-            class="size-5 shrink-0 accent-[var(--accent)]"
+            class="size-5 shrink-0"
             :checked="firmware.port === p.name"
             :data-testid="`firmware-port-${p.name}`"
             @change="firmware.pickedPort = p.name"
@@ -170,7 +195,7 @@ watch(
           <input
             type="radio"
             name="firmware-port"
-            class="size-5 shrink-0 accent-[var(--accent)]"
+            class="size-5 shrink-0"
             :checked="firmware.port === null"
             data-testid="firmware-port-wait"
             @change="firmware.pickedPort = null"
@@ -326,7 +351,7 @@ watch(
         </AppButton>
       </template>
       <p class="sr-only" role="status">{{ spoken }}</p>
-      <FlashProgress v-if="firmware.status.state !== 'idle'" />
+      <FlashProgress v-if="hasMessage" ref="progress" />
       <WarningNote
         v-else-if="blockerText"
         :title="t('firmware.flash.blocker.title')"

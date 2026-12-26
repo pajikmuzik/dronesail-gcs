@@ -88,6 +88,26 @@ function press(key: string, init: KeyboardEventInit = {}) {
 describe('ShellLayout', () => {
   beforeEach(() => mapConstructed.mockClear())
 
+  it('keeps the size of the map under Settings', async () => {
+    const { router, wrapper } = await mountApp('/live')
+    const columns = () => wrapper.get('main').element.parentElement!.style.gridTemplateColumns
+    const live = columns()
+    expect(live).toContain('--panel-left')
+    await router.push('/settings/connection')
+    await flushPromises()
+    expect(columns()).toBe(live)
+    expect(wrapper.findAll('aside')).toHaveLength(2)
+    // From a place without a left panel too.
+    await router.push('/map-area')
+    await flushPromises()
+    const area = columns()
+    expect(area).not.toBe(live)
+    await router.push('/settings/connection')
+    await flushPromises()
+    expect(columns()).toBe(area)
+    wrapper.unmount()
+  })
+
   it('creates the map exactly once across Live, Plan and Settings', async () => {
     const { router, wrapper } = await mountApp('/live')
     expect(wrapper.find('[data-testid="map-controls"]').exists()).toBe(true)
@@ -202,6 +222,20 @@ describe('ShellLayout', () => {
       const layer = wrapper.get('[data-testid="dock-layer"]')
       expect(layer.element.closest('main')).toBeNull()
       expect(layer.classes()).toEqual(expect.arrayContaining(['absolute', 'inset-x-0', 'justify-center']))
+    }
+    wrapper.unmount()
+  })
+
+  it('gives the lowest card of every side panel room for the dock', async () => {
+    const { router, wrapper } = await mountApp('/live')
+    for (const path of ['/live', '/plan', '/map-area']) {
+      await router.push(path)
+      await flushPromises()
+      for (const panel of wrapper.findAll('aside')) {
+        const cards = [panel.element.firstElementChild!, ...panel.element.firstElementChild!.children]
+        const kept = cards.filter((card) => /(^|:)above-dock$/m.test([...card.classList].join('\n')))
+        expect(kept, path).toHaveLength(1)
+      }
     }
     wrapper.unmount()
   })

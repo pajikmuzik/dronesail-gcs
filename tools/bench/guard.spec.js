@@ -31,9 +31,9 @@ describe('bench guard', () => {
     app = page()
   })
 
-  const blocked = async (cmd) => {
+  const blocked = async (cmd, args = {}) => {
     app.invoke.mockClear()
-    await expect(app.call(cmd, {})).rejects.toMatchObject({ message: expect.stringContaining(cmd) })
+    await expect(app.call(cmd, args)).rejects.toMatchObject({ message: expect.stringContaining(cmd) })
     expect(app.invoke).not.toHaveBeenCalled()
   }
 
@@ -61,16 +61,29 @@ describe('bench guard', () => {
     for (const cmd of WRITES) await blocked(cmd)
   })
 
-  it.each([
-    'firmware_flash',
-    'motor_test_hold',
-    'emergency_stop',
-    'osd_menu_set',
-    'vehicle_file_upload',
-    'new_one',
-  ])('never lets %s through, not even to a simulator', async (cmd) => {
+  it.each(['firmware_flash', 'osd_menu_set', 'vehicle_file_upload', 'new_one'])(
+    'never lets %s through, not even to a simulator',
+    async (cmd) => {
+      await app.connect(SIMULATOR)
+      await blocked(cmd)
+    },
+  )
+
+  it.each(['emergency_stop', 'force_arm', 'reboot_to_bootloader'])(
+    'never lets the action %s through, not even to a simulator',
+    async (kind) => {
+      await app.connect(SIMULATOR)
+      await blocked('vehicle_action', { request: { system_id: 1, action: { kind } } })
+    },
+  )
+
+  it('lets a motor test through to a simulator only', async () => {
+    const test = { request: { system_id: 1, action: { kind: 'motor_test_hold', motor: 1 } } }
+    await app.connect(USB)
+    await blocked('vehicle_action', test)
+    app = page()
     await app.connect(SIMULATOR)
-    await blocked(cmd)
+    await expect(app.call('vehicle_action', test)).resolves.toEqual({ outcome: 'done' })
   })
 
   it('reads over USB', async () => {

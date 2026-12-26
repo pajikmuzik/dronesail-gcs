@@ -61,6 +61,8 @@ app = json.loads((BENCH.parents[1] / 'src-tauri/tauri.conf.json').read_text())
             }],
         },
     },
+    # The bench must not become the released app.
+    'plugins': {'updater': {'pubkey': '', 'endpoints': []}},
     'build': {'beforeBuildCommand': '', 'frontendDist': str(DIST)},
 }, indent=2))
 if not app['app']['security']['csp'].split(';')[-1].strip().startswith('connect-src'):

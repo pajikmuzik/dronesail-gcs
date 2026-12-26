@@ -108,6 +108,17 @@ pub struct SavedLink {
     pub request: LinkRequest,
 }
 
+/// The kinds of connection the connection form offers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
+#[serde(rename_all = "snake_case")]
+pub enum LinkType {
+    Serial,
+    Udp,
+    Tcp,
+    /// A simulator on this computer, started by the app or running already.
+    Sitl,
+}
+
 /// Persisted user preferences.
 ///
 /// `#[serde(default)]` lets older files that miss newer fields load with
@@ -123,6 +134,8 @@ pub struct Settings {
     pub gcs_system_id: u8,
     /// Connections saved from the Connect popover.
     pub saved_links: Vec<SavedLink>,
+    /// What the pilot connected with last; the connection form starts there.
+    pub last_link_type: Option<LinkType>,
     /// Record every session to a `.tlog` file.
     pub tlog_enabled: bool,
     /// Folder for `.tlog` files; `None` means the app's folder in Documents.
@@ -146,6 +159,8 @@ pub struct Settings {
     pub favourite_params: Vec<String>,
     /// The user pressed "I understand" on the safety notice (ADR 0031).
     pub safety_notice_accepted: bool,
+    /// Ask GitHub for a new version when the app starts (ADR 0035).
+    pub update_check_at_start: bool,
     /// The first-run guide was read or skipped.
     pub first_run_guide_done: bool,
     /// What the pilot confirmed in the first-setup guide: by flight controller
@@ -161,6 +176,7 @@ impl Default for Settings {
             units: UnitSystem::default(),
             gcs_system_id: DEFAULT_GCS_SYSTEM_ID,
             saved_links: Vec::new(),
+            last_link_type: None,
             tlog_enabled: true,
             tlog_dir: None,
             sitl_ardupilot_dir: None,
@@ -172,6 +188,7 @@ impl Default for Settings {
             live_layouts: BTreeMap::new(),
             favourite_params: Vec::new(),
             safety_notice_accepted: false,
+            update_check_at_start: true,
             first_run_guide_done: false,
             setup_confirmations: BTreeMap::new(),
         }

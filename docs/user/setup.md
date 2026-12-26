@@ -31,7 +31,7 @@ Planes and rovers don't have their own setup pages yet. Use **Parameters** toget
 
 Tick that the propellers are removed and switch the test on. Raise a slider to spin that motor, and check its place and direction. **ALL** spins them all. Above 20 % the motors pull hard: hold the frame down and keep clear.
 
-**To stop, press Stop in the app.** The arm switch on the transmitter does nothing during a motor test. If the vehicle no longer hears the app, the motor stops by itself after about 1.5 s. Keep only one link open: with two, the test goes on when one of them is lost. A transmitter switch stops the motors only if its channel is set to motor emergency stop (`RCn_OPTION` 31), and only while the radio works. We tried that on one real drone.
+**To stop, press Stop in the app.** The motors also stop when the app is no longer the window in front: minimised, another window active, or the screen locked. The arm switch on the transmitter does nothing during a motor test. If the vehicle no longer hears the app, the motor stops by itself after about 1.5 s. Keep only one link open: with two, the test goes on when one of them is lost. A transmitter switch stops the motors only if its channel is set to motor emergency stop (`RCn_OPTION` 31), and only while the radio works. We tried that on one real drone.
 
 ![The motor test: the motors and their direction, a slider for each, and Stop](images/motors.webp)
 
