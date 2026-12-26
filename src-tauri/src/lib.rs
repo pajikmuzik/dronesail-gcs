@@ -28,6 +28,7 @@ mod start_time;
 mod support;
 mod tiles;
 mod whole_file;
+mod window_state;
 
 use tauri::webview::PageLoadEvent;
 use tauri::{Manager, RunEvent, WindowEvent};
@@ -180,6 +181,7 @@ pub fn run() {
             WindowEvent::CloseRequested { api, .. } if firmware::keeps_app_open(window.app_handle()) => {
                 api.prevent_close();
             }
+            WindowEvent::Resized(_) | WindowEvent::CloseRequested { .. } => window_state::remember(window),
             // Minimised, or another window is in front (ADR 0033).
             WindowEvent::Focused(false) => {
                 if let Some(gcs) = window.try_state::<gcs::Gcs>() {
@@ -212,6 +214,11 @@ pub fn run() {
             let config_dir = app.path().app_config_dir()?;
             identity::adopt_old_settings(&config_dir);
             let store = settings::SettingsStore::load(&config_dir)?;
+            let window = window_state::WindowState::load(&config_dir);
+            if let Some(main) = app.get_webview_window("main") {
+                window.restore(&main);
+            }
+            app.manage(window);
             let gcs = gcs::start(app.handle(), &store.get());
             let firmware = firmware::Firmware::new(app.path().app_cache_dir()?.join("firmware"));
             background::spawn(&gcs.0, firmware.watch());

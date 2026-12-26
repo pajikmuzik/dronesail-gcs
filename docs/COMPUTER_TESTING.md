@@ -51,7 +51,7 @@ Use the `.deb` for the rest if you have it.
 | A.6 | Look at the window right after the start | All of it is on the screen, also the bar at the bottom. Text is sharp |
 | A.7 | Make it as small as it goes, then maximise it. Open Live, Plan, and some pages in Settings each time | Nothing overlaps or is out of reach. No scrollbar lies on top of text |
 | A.8 | Move and zoom the map for a minute; try the wheel, and a touch screen or touchpad if there is one | Smooth, no black or empty areas that stay |
-| A.9 | Settings → Preferences: switch light and dark, change a unit. Close and start the app | Your choices are still there |
+| A.9 | Settings → Preferences: switch light and dark, change a unit. Maximise the window. Close and start the app | Your choices are still there, and the window is maximised again |
 | A.10 | Settings → Logs → Saved Logs. Then **Report a bug** at the bottom left: **Open log folder**, and the button for GitHub | Folder and web page open. Send nothing |
 | A.11 | Plan: press the open button (folder), then cancel | The system's own window opens and closes; the app goes on |
 | A.12 | Turn the internet off, start the app, choose the layer **Offline map** | It starts; the world map shows |
