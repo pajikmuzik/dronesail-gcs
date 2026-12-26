@@ -52,7 +52,7 @@ const backLabel = computed(() =>
 </script>
 
 <template>
-  <div class="grid h-full grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[17rem_minmax(0,1fr)]">
+  <div class="grid h-full grid-cols-[var(--settings-nav)_minmax(0,1fr)]">
     <nav
       class="flex min-h-0 flex-col scroll-y gap-4 border-r border-line bg-surface p-3 pr-0.5"
       :aria-label="t('settings.navAriaLabel')"

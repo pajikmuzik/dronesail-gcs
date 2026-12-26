@@ -7,6 +7,7 @@ import MissionLayer from '@/features/plan/MissionLayer.vue'
 import Dock from './Dock.vue'
 import FirstRunGuide from '@/features/guide/FirstRunGuide.vue'
 import SafetyNotice from '@/features/guide/SafetyNotice.vue'
+import { LOG_COLUMNS } from './toastPlace'
 import { useShortcuts } from './useShortcuts'
 import { useUiStore } from '@/stores/ui'
 import { DEFAULT_CATEGORY } from '@/features/settings/categories'
@@ -48,8 +49,6 @@ watch(
 const hasLeft = computed(() => beside.value.left)
 const hasRight = computed(() => beside.value.right)
 const hasBottom = computed(() => route.matched.some((r) => r.components?.bottom))
-/** The plots of a log get more room than its map. */
-const LOG_COLUMNS = 'minmax(0, 1.9fr) minmax(0, 1fr)'
 const columns = computed(() => {
   if (mode.value === 'log') return LOG_COLUMNS
   return [

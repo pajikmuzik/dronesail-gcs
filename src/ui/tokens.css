@@ -36,6 +36,7 @@
   --scrollbar: 0.625rem; /* room a scrollbar takes beside its content */
   --panel-left: 22rem;
   --panel-right: 19rem;
+  --settings-nav: 13rem; /* 17rem from 1280 px, below */
   --dock-height: 3.5rem;
 
   /* Radius ------------------------------------------------------------- */
@@ -109,6 +110,12 @@
   --chart-6: #008a17;
 
   color-scheme: light;
+}
+
+@media (width >= 80rem) {
+  :root {
+    --settings-nav: 17rem;
+  }
 }
 
 :root[data-theme='dark'] {
