@@ -28,7 +28,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBFM0EwMEMxMDlFQzQzRUMKUldUc1Erd0p3UUE2RG5IaS8zcXRMaU5tVUFGM2RtQ003Sk8xUG5MSWFDMlF1bzBLY2M1R2RJbGgK",
       "endpoints": ["https://github.com/pajikmuzik/dronesail-gcs/releases/latest/download/latest.json"],
       "requireSignedVersion": true,
       "windows": { "installMode": "passive" }
