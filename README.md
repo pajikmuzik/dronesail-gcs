@@ -33,7 +33,9 @@ The setup, the links and the motor functions were tested on **one real quadcopte
 
 ## Get it
 
-There is no release yet. Installers come with the first alpha; see the [roadmap](docs/ROADMAP.md). Until then, build it from the source.
+Installers for macOS (Apple Silicon), Windows and Linux are on the **[releases page](https://github.com/pajikmuzik/dronesail-gcs/releases/latest)**. macOS and Windows will warn you about an unknown developer; the **[install guide](docs/user/install.md)** shows what to do.
+
+## Build it yourself
 
 ### Requirements
 
