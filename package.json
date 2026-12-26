@@ -1,7 +1,7 @@
 {
   "name": "dronesail-gcs",
   "private": true,
-  "version": "0.1.0-alpha",
+  "version": "0.1.1-alpha",
   "type": "module",
   "description": "DroneSail GCS — desktop Ground Control Station for ArduPilot",
   "license": "GPL-3.0-or-later",

@@ -139,7 +139,9 @@ watch([() => params.vehicle?.system_id, () => params.outdated], () => params.ens
     <!-- Top bar: title and counts on the left, actions on the right. To keep
          the bar on one line, Reboot and Download show their labels from
          1280 px and the file buttons (Compare, Save as .param) from 1536 px;
-         below that they are icons with an accessible name. -->
+         below that they are icons with an accessible name. The count of
+         changes that wait for a reboot sits on the button's corner, so the
+         row doesn't move when it appears. -->
     <header class="flex min-h-hit shrink-0 items-center gap-3">
       <h1 class="m-0 shrink-0 text-title-sm font-semibold">
         {{ t('settings.categories.parameters.title') }}
@@ -152,6 +154,17 @@ watch([() => params.vehicle?.system_id, () => params.outdated], () => params.ens
       </span>
       <div class="ml-auto flex shrink-0 items-center gap-2">
         <AppButton
+          variant="primary"
+          :disabled="!params.vehicle || params.vehicle.stale"
+          :loading="params.busy"
+          :aria-label="t('params.download')"
+          @click="params.download()"
+        >
+          <Download v-if="!params.busy" class="size-4" aria-hidden="true" />
+          <span class="hidden xl:inline">{{ t('params.download') }}</span>
+        </AppButton>
+        <AppButton
+          class="relative"
           :disabled="!canReboot"
           :title="canReboot ? undefined : t('params.reboot.disarmedOnly')"
           :aria-label="
@@ -170,7 +183,7 @@ watch([() => params.vehicle?.system_id, () => params.outdated], () => params.ens
           <span class="hidden xl:inline">{{ t('params.reboot.short') }}</span>
           <span
             v-if="params.pendingReboot.length > 0"
-            class="rounded-pill bg-warn-soft px-1.5 text-caption font-semibold text-warn tabular-nums"
+            class="absolute -top-1 -right-1 rounded-pill bg-warn px-1.5 text-caption font-semibold text-canvas tabular-nums"
             >{{ params.pendingReboot.length }}</span
           >
         </AppButton>
@@ -186,16 +199,6 @@ watch([() => params.vehicle?.system_id, () => params.outdated], () => params.ens
         <AppButton :disabled="!list" :aria-label="t('params.export')" @click="params.exportFile()">
           <FileDown class="size-4" aria-hidden="true" />
           <span class="hidden 2xl:inline">{{ t('params.export') }}</span>
-        </AppButton>
-        <AppButton
-          variant="primary"
-          :disabled="!params.vehicle || params.vehicle.stale"
-          :loading="params.busy"
-          :aria-label="t('params.download')"
-          @click="params.download()"
-        >
-          <Download v-if="!params.busy" class="size-4" aria-hidden="true" />
-          <span class="hidden xl:inline">{{ t('params.download') }}</span>
         </AppButton>
       </div>
     </header>

@@ -848,7 +848,7 @@ dependencies = [
 
 [[package]]
 name = "dronesail-gcs"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "bytes",
  "flate2",
@@ -1211,7 +1211,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-core"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "gcs-proto",
  "gcs-types",
@@ -1229,7 +1229,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-firmware"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "base64 0.22.1",
  "flate2",
@@ -1245,7 +1245,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-log"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "gcs-core",
  "gcs-proto",
@@ -1257,7 +1257,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-maps"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "bytes",
  "flate2",
@@ -1274,7 +1274,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-proto"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "gcs-types",
  "mavlink",
@@ -1286,7 +1286,7 @@ dependencies = [
 
 [[package]]
 name = "gcs-types"
-version = "0.1.0-alpha"
+version = "0.1.1-alpha"
 dependencies = [
  "serde",
  "serde_json",

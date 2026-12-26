@@ -74,6 +74,14 @@ describe('ParametersPage', () => {
     expect(wrapper.findAll('[role="row"]').length).toBe(2) // header + one row
   })
 
+  it('has Download first in the row of actions', async () => {
+    const wrapper = mountWith(null)
+    await flushPromises()
+    const names = wrapper.findAll('header button').map((button) => button.attributes('aria-label'))
+    expect(names[0]).toBe('Download parameters')
+    expect(names).toHaveLength(4)
+  })
+
   it('fetches the list again when the vehicle reports a new revision', async () => {
     download.mockResolvedValue({ outcome: 'done', list: paramList() })
     get.mockResolvedValue({ outcome: 'done', list: paramList(1, 6000) })
