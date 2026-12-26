@@ -22,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   takeoff_alt_m: 10,
   live_layouts: {},
   favourite_params: [],
+  update_check_at_start: true,
   safety_notice_accepted: true,
   first_run_guide_done: true,
   setup_confirmations: {},

@@ -8,6 +8,8 @@ export interface Toast {
   tone: ToastTone
   title: string
   description?: string
+  /** A button in the toast; pressing it also closes the toast. */
+  action?: { label: string; run: () => void }
 }
 
 /** Default lifetimes: errors stay until dismissed, the rest fade. */
@@ -23,7 +25,13 @@ export const useToastStore = defineStore('toasts', () => {
 
   function push(toast: Omit<Toast, 'id'> & { timeoutMs?: number | null }): number {
     const id = nextId++
-    items.value.push({ id, tone: toast.tone, title: toast.title, description: toast.description })
+    items.value.push({
+      id,
+      tone: toast.tone,
+      title: toast.title,
+      description: toast.description,
+      action: toast.action,
+    })
     const timeout = toast.timeoutMs === undefined ? DEFAULT_TIMEOUT_MS[toast.tone] : toast.timeoutMs
     if (timeout !== null) setTimeout(() => dismiss(id), timeout)
     return id

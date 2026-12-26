@@ -132,7 +132,7 @@ export type {
 } from '@/bindings'
 
 export function emptySnapshot(): GcsSnapshot {
-  return { links: [], outputs: [], vehicles: [], tlog: null, warnings: [] }
+  return { links: [], outputs: [], vehicles: [], tlog: null, warnings: [], update_blocker: null }
 }
 
 /**

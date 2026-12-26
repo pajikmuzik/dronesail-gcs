@@ -4,10 +4,11 @@ import { useI18n } from 'vue-i18n'
 import { AppButton, AppDialog, StateView, TextField } from '@/ui'
 import { version } from '../../../../package.json'
 import SettingsCard from '../shared/SettingsCard.vue'
+import UpdateCard from './UpdateCard.vue'
 import { loadLicence, loadThirdParty, type ThirdPartyPackage } from './thirdParty'
 
 /**
- * Preferences › About: version, the app's licence (GPL-3.0-or-later, ADR 0030),
+ * Preferences › About: version, updates, the app's licence (GPL-3.0-or-later, ADR 0030),
  * and the packages and data of others with their licences.
  */
 const { t } = useI18n()
@@ -61,6 +62,8 @@ async function showLicence() {
           t('preferences.about.readLicence')
         }}</AppButton>
       </SettingsCard>
+
+      <UpdateCard />
 
       <SettingsCard :title="t('preferences.about.thanks.title')">
         <p class="m-0 text-body-sm">{{ t('preferences.about.thanks.centre') }}</p>

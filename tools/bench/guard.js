@@ -5,6 +5,7 @@
   const READS = new Set([
     ...['get_settings', 'set_settings', 'list_serial_ports', 'open_link', 'close_link'],
     ...['subscribe_gcs', 'subscribe_sitl', 'subscribe_flash', 'subscribe_maps', 'subscribe_attitude'],
+    ...['subscribe_updates'],
     ...['subscribe_messages', 'set_page_streams', 'mission_download', 'mission_cancel'],
     ...['params_download', 'params_get', 'param_meta_get', 'osd_menu_read', 'flight_modes'],
     ...['vehicle_files', 'vehicle_files_search', 'vehicle_files_cancel'],
